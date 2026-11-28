@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>אמסלם משימות</title>
+<meta name="theme-color" content="#e8442e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a shared home list
+   IDEA a fridge note pad: tear-off sheet, strong header strip, tick boxes
+   PICTURE the list itself, grouped by when, with a daily progress ring in the header strip
+   COLOUR white ground, ink #1b1d22, tomato #e8442e leading, green #1f9d55 for done, WhatsApp green on its button
+   TYPE Secular One display + Heebo text
+   LAYOUT header strip with title and ring; add form; brain; filters; grouped list; side panel (WhatsApp + Excel) beside on laptop, below on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15161a);--ink:light-dark(#1b1d22,#f1f1f3);--mute:light-dark(#5f6470,#a3a7b2);--line:light-dark(#e6e3df,#2c2e35);--card:light-dark(#fbf8f5,#1d1f24);--red:light-dark(#e8442e,#ff6a52);--redInk:#fff;--ok:light-dark(#1f9d55,#3ccf7d);--wa:#1faa59;--chip:light-dark(#fff0ed,#3a1f1b);--blue:light-dark(#2f5fd0,#8fb0ff);--bluechip:light-dark(#eaf0ff,#1e2846)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,Arial,sans-serif;margin:0;overflow-x:clip}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--red);color:var(--redInk);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:28px}
+.topin{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+h1{font:400 clamp(34px,6vw,52px)/1.05 "Secular One",Heebo,sans-serif;letter-spacing:-.01em;margin:0}
+.sub{margin:6px 0 0;font-size:16px;opacity:.92}
+.ring{display:flex;align-items:center;gap:14px}
+.ring svg{width:84px;height:84px;flex:none}
+.ring b{font:400 28px/1 "Secular One",sans-serif;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding-block:28px 90px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}
+form.add{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+#t{grid-column:1/-1}
+@media(max-width:700px){form.add{grid-template-columns:1fr 1fr}form.add button{grid-column:1/-1}}
+input,select{font:16px Heebo,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+input:focus,select:focus,textarea:focus,button:focus-visible,.tt:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+button{font:700 16px Heebo,sans-serif;border:0;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.go{background:var(--red);color:var(--redInk)}
+.go:hover{filter:brightness(1.06)}
+.ghost{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:18px 0 4px}
+.filters+.filters{margin-top:6px}
+.filters span{font-size:13px;color:var(--mute);margin-inline-end:4px}
+.filters button{background:transparent;color:var(--mute);border:1px solid var(--line);font-weight:500;padding:6px 14px;min-height:36px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grp{display:flex;justify-content:space-between;align-items:baseline;font:400 19px/1.2 "Secular One",sans-serif;margin:22px 0 2px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.grp small{font:500 13px Heebo,sans-serif;color:var(--mute)}
+.grp.late{color:var(--red);border-color:var(--red)}
+ul{list-style:none;margin:0;padding:0}
+li.task{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.chk{width:30px;height:30px;border-radius:8px;border:2px solid var(--mute);background:transparent;padding:0;min-height:0;display:grid;place-items:center;justify-self:center}
+.chk svg{width:18px;height:18px;opacity:0}
+li.done .chk{background:var(--ok);border-color:var(--ok)}
+li.done .chk svg{opacity:1}
+li.done .tt{text-decoration:line-through;color:var(--mute)}
+.tt{font-size:17px;font-weight:500;overflow-wrap:anywhere;cursor:pointer;border-radius:4px}
+.tt:hover{color:var(--red)}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px;font-size:13px;color:var(--mute)}
+.tag{background:var(--chip);color:var(--red);border-radius:20px;padding:1px 9px;font-weight:700}
+.rep{background:var(--bluechip);color:var(--blue);border-radius:20px;padding:1px 9px;font-weight:700}
+.lateTxt{color:var(--red);font-weight:700}
+.cal{color:var(--red);font-weight:700;text-decoration:none;border:1px solid currentColor;border-radius:20px;padding:0 9px}
+.cal:hover{background:var(--chip)}
+.del{background:transparent;color:var(--mute);padding:6px 10px;font-size:20px;line-height:1}
+.del:hover{color:var(--red)}
+li.edit{display:block;padding:12px;margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.eg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.eg input,.eg select{width:100%}
+@media(max-width:600px){.eg{grid-template-columns:1fr 1fr}}
+li.edit .et{width:100%}
+.eb{display:flex;gap:8px;margin-top:10px}
+.ok{background:var(--ok);color:#fff}
+.empty{padding:36px 10px;text-align:center;color:var(--mute)}
+.empty b{display:block;font:400 22px "Secular One",sans-serif;color:var(--ink);margin-bottom:4px}
+.hint{font-size:13px;color:var(--mute);margin:10px 0 0}
+aside{display:grid;gap:16px;position:sticky;top:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel h2{font:400 22px/1.2 "Secular One",sans-serif;margin:0 0 6px}
+.panel p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.panel label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}
+.panel input{width:100%}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;min-height:48px;margin-top:12px}
+.wa[aria-disabled=true]{opacity:.45;pointer-events:none}
+.note{font-size:14px;margin-top:10px;padding:8px 10px;border-radius:8px;background:var(--chip);color:var(--ink)}
+.note.okn{background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.xl{width:100%;background:var(--ink);color:var(--bg)}
+.status{font-size:13px;color:var(--mute);margin-top:8px;min-height:1em}
+.brain{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.brain h2{font:400 20px/1.2 "Secular One",sans-serif;margin:0 0 2px}
+.brain>p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.brow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:stretch}
+.mic{width:56px;min-height:56px;border-radius:50%;background:var(--red);color:#fff;padding:0;display:grid;place-items:center;align-self:start}
+.mic svg{width:26px;height:26px}
+.mic.on{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 50%,transparent)}50%{box-shadow:0 0 0 10px transparent}}
+@media(prefers-reduced-motion:reduce){.mic.on{animation:none;outline:3px solid var(--red);outline-offset:3px}}
+textarea{font:16px/1.5 Heebo,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:80px;resize:vertical}
+.bact{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.bact .go{flex:1 1 auto}
+.reply{margin-top:12px;padding:10px 14px;border-radius:14px 14px 4px 14px;background:var(--bluechip);color:var(--ink);white-space:pre-line}
+.sugs{display:grid;gap:8px;margin-top:12px}
+.sugs h3{font:700 14px Heebo,sans-serif;margin:4px 0 0;color:var(--mute)}
+.sug{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+.sug input,.sug select{min-height:40px;padding:6px 8px}
+.sug .stl{grid-column:1/-1}
+.sug .ok,.op .ok{padding:6px 14px;min-height:40px}
+.sug .x,.op .x{background:transparent;color:var(--mute);font-size:20px;padding:4px 10px;min-height:40px}
+@media(max-width:600px){.sug{grid-template-columns:1fr 1fr}}
+.op{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.op b{color:var(--red)}
+.toast{position:fixed;inset-inline:0;bottom:0;display:flex;justify-content:center;padding:0 16px calc(16px + env(safe-area-inset-bottom,0px));pointer-events:none;z-index:9}
+.toast div{pointer-events:auto;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;padding-inline-start:16px;font-weight:500;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.toast button{background:transparent;color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 40%,transparent);min-height:38px;padding:4px 14px}
+.setup{background:#fff7d6;color:#3d3200;border:1px solid #e9d27a;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:15px}
+.linkbox{display:flex;gap:8px}
+.linkbox input{flex:1 1 auto;font-size:13px}
+.panel .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.panel .row2>*{flex:1 1 auto}
+.small{font-size:13px;color:var(--mute);margin-top:6px}
+.small a{color:var(--red)}
+</style>
+</head>
+<body>
+
+<header class="top pad">
+  <div class="topin">
+    <div>
+      <h1>אמסלם משימות</h1>
+      <p class="sub">הרשימה המשותפת של הבית</p>
+    </div>
+    <div class="ring" aria-live="polite">
+      <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="10"/><circle id="arc" cx="42" cy="42" r="34" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 214" transform="rotate(-90 42 42)"/></svg>
+      <div><b id="cnt">0/0</b><span>משימות בוצעו</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap pad">
+  <section>
+    <div class="setup" id="setup" hidden></div>
+    <form class="add" id="addForm" autocomplete="off">
+      <input id="t" placeholder="מה צריך לעשות?" aria-label="משימה חדשה" maxlength="200" required>
+      <select id="who" aria-label="של מי">
+        <option value="both">שנינו</option>
+        <option value="me">שמעון</option>
+        <option value="her">שירן</option>
+      </select>
+      <input id="due" type="date" aria-label="תאריך יעד">
+      <input id="tm" type="time" aria-label="שעה">
+      <select id="rep" aria-label="חוזר">
+        <option value="">חד פעמי</option>
+        <option value="daily">כל יום</option>
+        <option value="weekly">כל שבוע</option>
+        <option value="monthly">כל חודש</option>
+      </select>
+      <button class="go" type="submit">הוספה</button>
+    </form>
+
+    <div class="brain" id="brain">
+      <h2>המוח</h2>
+      <p>מדברים או כותבים חופשי: להוסיף משימות, לשאול מה יש, או לבקש לסמן, להזיז ולמחוק.</p>
+      <div class="brow">
+        <button class="mic" id="mic" type="button" aria-label="התחלת הקלטה" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <textarea id="bt" placeholder="למשל: מה יש לנו מחר? · סמן שקניתי חלב · תזיז את החוג ליום חמישי · כל יום שלישי שמעון מוציא זבל" aria-label="טקסט למוח"></textarea>
+      </div>
+      <div class="bact">
+        <button class="go" id="think" type="button">שלח למוח</button>
+        <button class="ghost" id="bclear" type="button">ניקוי</button>
+      </div>
+      <p class="status" id="bst"></p>
+      <div class="reply" id="reply" hidden></div>
+      <div class="sugs" id="sugs"></div>
+      <div class="bact" id="allrow" hidden><button class="go ok" id="addall" type="button">אשר הכל</button></div>
+    </div>
+
+    <div class="filters" role="group" aria-label="סינון לפי מצב">
+      <button type="button" data-f="open" aria-pressed="true">פתוחות</button>
+      <button type="button" data-f="all" aria-pressed="false">הכל</button>
+      <button type="button" data-f="done" aria-pressed="false">בוצעו</button>
+    </div>
+    <div class="filters" role="group" aria-label="סינון לפי אדם">
+      <span>של מי:</span>
+      <button type="button" data-p="all" aria-pressed="true">כולם</button>
+      <button type="button" data-p="me" aria-pressed="false">שמעון</button>
+      <button type="button" data-p="her" aria-pressed="false">שירן</button>
+    </div>
+    <div id="list"></div>
+    <div class="empty" id="empty"><b>אין משימות כרגע</b>כתבו משימה בשורה למעלה, או ספרו למוח.</div>
+    <p class="hint" id="hint" hidden>לחיצה על שם משימה פותחת אותה לעריכה.</p>
+    <p class="status" id="st">טוען…</p>
+  </section>
+
+  <aside>
+    <div class="panel">
+      <h2>סיכום יומי בוואטסאפ</h2>
+      <p>פעם ביום לוחצים על הכפתור, וואטסאפ נפתח עם רשימת המשימות הפתוחות מוכנה לשליחה.</p>
+      <label for="herName">שם</label>
+      <input id="herName" placeholder="למשל: שירן">
+      <label for="phone">מספר וואטסאפ</label>
+      <input id="phone" type="tel" inputmode="tel" dir="ltr" placeholder="050-1234567">
+      <a class="wa" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.300 1.200-1.8 1.200-.5.1-1 .2-3.3-.7-2.8-1.100-4.500-3.900-4.700-4.100-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.1.5.1.6-.1l.9-1.100c.2-.3.4-.2.6-.1l1.900.9c.3.1.5.2.5.3.1.1.1.6-.1 1.200z"/></svg>
+        שליחת הסיכום של היום
+      </a>
+      <div class="note" id="daily">עוד לא נשלח סיכום היום.</div>
+    </div>
+    <div class="panel">
+      <h2>הקישור המשפחתי</h2>
+      <p>מי שיש לו את הקישור הזה רואה ועורך את הרשימה. שלחו אותו לשירן ושמרו אותו במסך הבית.</p>
+      <div class="linkbox"><input id="famLink" readonly dir="ltr" aria-label="הקישור המשפחתי"><button class="ghost" type="button" id="copyLink">העתקה</button></div>
+      <a class="wa" id="waLink" href="#" target="_blank" rel="noopener">שליחת הקישור בוואטסאפ</a>
+    </div>
+    <div class="panel">
+      <h2>הגדרות המוח</h2>
+      <p>המוח משתמש ב-Gemini של Google בחינם. מדביקים כאן פעם אחת מפתח, והוא נשמר לשניכם.</p>
+      <label for="gkey">מפתח Gemini</label>
+      <input id="gkey" type="password" dir="ltr" autocomplete="off" placeholder="AIza...">
+      <p class="small">מקבלים מפתח חינמי ב-<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></p>
+    </div>
+    <div class="panel">
+      <h2>קובץ אקסל</h2>
+      <p>כל המשימות, פתוחות וסגורות, בטבלה אחת.</p>
+      <button class="xl" type="button" id="xl">הורדת קובץ אקסל</button>
+      <p class="status" id="xlst"></p>
+      <div class="row2"><label class="small" for="imp" style="margin:0">ייבוא משימות מקובץ JSON:</label><input id="imp" type="file" accept="application/json,.json"></div>
+    </div>
+  </aside>
+</main>
+<div class="toast" id="toast" hidden aria-live="polite"><div><span id="toastMsg"></span><button type="button" id="toastUndo">בטל</button></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, doc, addDoc, updateDoc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { firebaseConfig } from "./firebase-config.js";
+{
+/* ---- קוד משפחה: נמצא בקישור אחרי #f= ---- */
+function famCode(){
+  const m = location.hash.match(/f=([a-z0-9]{24,64})/);
+  let code = m && m[1];
+  if (!code) { try { code = localStorage.getItem('amsalem-family'); } catch(e){} }
+  let fresh = false;
+  if (!code) { const a = crypto.getRandomValues(new Uint8Array(20)); code = Array.from(a, b => (b % 36).toString(36)).join('') + Date.now().toString(36); fresh = true; }
+  try { localStorage.setItem('amsalem-family', code); } catch(e){}
+  if (!m) history.replaceState(null, '', location.pathname + location.search + '#f=' + code);
+  return {code, fresh};
+}
+const FAM = famCode();
+const configured = !String(firebaseConfig.apiKey).startsWith('PASTE');
+let fs = null;
+if (configured) { try { fs = getFirestore(initializeApp(firebaseConfig)); } catch(e){ console.error(e); } }
+function makeDb(){
+  if (!fs) return null;
+  const base = ['families', FAM.code];
+  const docRef = path => doc(fs, ...base, ...path.split('/'));
+  const wrapDoc = ref => ({
+    id: ref.id,
+    update: p => updateDoc(ref, p), set: d => setDoc(ref, d), delete: () => deleteDoc(ref),
+    onSnapshot: (next, err) => onSnapshot(ref, s => next({id: s.id, exists: s.exists(), data: () => s.data()}), err)
+  });
+  return {
+    collection: name => { const col = collection(fs, ...base, name); return {
+      add: async d => { const r = await addDoc(col, d); return {id: r.id}; },
+      doc: id => wrapDoc(doc(col, id)),
+      onSnapshot: (next, err) => onSnapshot(col, s => next({docs: s.docs.map(d => ({id: d.id, data: () => d.data()}))}), err)
+    }; },
+    doc: path => wrapDoc(docRef(path))
+  };
+}
+/* ---- Gemini ---- */
+const gemini = {
+  async json(prompt){
+    const key = settings.geminiKey;
+    if (!key) throw {code: 'no_key'};
+    let r;
+    try {
+      r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {
+        method: 'POST', headers: {'Content-Type': 'application/json', 'x-goog-api-key': key},
+        body: JSON.stringify({contents: [{role: 'user', parts: [{text: prompt}]}], generationConfig: {responseMimeType: 'application/json', temperature: 0.2}})
+      });
+    } catch(e){ throw {code: 'network'}; }
+    if (r.status === 429) throw {code: 'rate_limited'};
+    if (r.status === 400 || r.status === 401 || r.status === 403) throw {code: 'bad_key'};
+    if (!r.ok) throw {code: 'error'};
+    const j = await r.json();
+    const txt = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
+    return JSON.parse(txt.replace(/^```(json)?|```$/g, '').trim());
+  }
+};
+/* ---- הקלטה דרך הדפדפן ---- */
+function makeDict(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return null;
+  let rec = null, on = false; const h = {partial: [], final: [], state: []};
+  const emit = (k, v) => h[k].forEach(f => f(v));
+  return {
+    active: () => on,
+    onPartial: f => h.partial.push(f), onFinal: f => h.final.push(f), onState: f => h.state.push(f),
+    start(opts){
+      return new Promise((res, rej) => {
+        rec = new SR(); rec.lang = 'he-IL'; rec.continuous = true; rec.interimResults = true;
+        rec.onstart = () => { on = true; emit('state', {state: 'listening'}); res(); };
+        rec.onresult = e => { let p = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i]; if (r.isFinal) emit('final', {text: r[0].transcript.trim()}); else p += r[0].transcript; } emit('partial', {text: p.trim()}); };
+        rec.onerror = e => { const code = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'not_granted' : e.error === 'language-not-supported' ? 'unavailable' : e.error; if (!on) rej({code}); };
+        rec.onend = () => { on = false; emit('partial', {text: ''}); emit('state', {state: 'idle'}); };
+        try { rec.start(); } catch(e){ rej({code: 'error'}); }
+      });
+    },
+    stop(){ return new Promise(res => { if (!rec || !on) return res(); const prev = rec.onend; rec.onend = ev => { prev && prev(ev); res(); }; rec.stop(); }); }
+  };
+}
+const $ = id => document.getElementById(id);
+const WHO = {both:'שנינו', me:'שמעון', her:'שירן'};
+const REP = {daily:'כל יום', weekly:'כל שבוע', monthly:'כל חודש'};
+const DAYS = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const SD = ['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const GUESTS = ['shimonamsale@gmail.com', 'shirangueta1988@gmail.com'];
+const p2 = n => String(n).padStart(2,'0');
+const isoOf = x => x.getFullYear() + '-' + p2(x.getMonth()+1) + '-' + p2(x.getDate());
+const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const today = () => isoOf(new Date());
+const addDays = (s, n) => { const x = parse(s); x.setDate(x.getDate() + n); return isoOf(x); };
+function nextDate(s, rep){
+  if (rep === 'daily') return addDays(s, 1);
+  if (rep === 'weekly') return addDays(s, 7);
+  const [y,m,d] = s.split('-').map(Number);
+  const last = new Date(y, m + 1, 0).getDate();
+  return isoOf(new Date(y, m, Math.min(d, last)));
+}
+const key = t => (t.due || '9999') + (t.time || '99');
+const fmt = s => s ? s.split('-').reverse().slice(0,2).join('/') : '';
+const whoLabel = w => WHO[w] || '';
+function calUrl(t){
+  const d = t.due.replace(/-/g,'');
+  const ymd = x => x.getFullYear() + p2(x.getMonth()+1) + p2(x.getDate());
+  let dates;
+  if (t.time){ const [y,mo,da] = t.due.split('-').map(Number); const [h,m] = t.time.split(':').map(Number); const e = new Date(y, mo-1, da, h+1, m); dates = d + 'T' + p2(h) + p2(m) + '00/' + ymd(e) + 'T' + p2(e.getHours()) + p2(e.getMinutes()) + '00'; }
+  else { const [y,mo,da] = t.due.split('-').map(Number); dates = d + '/' + ymd(new Date(y, mo-1, da+1)); }
+  const prm = {action:'TEMPLATE', text: t.title, dates, ctz:'Asia/Jerusalem', details:'משימה מאמסלם משימות · ' + whoLabel(t.who), add: GUESTS.join(',')};
+  if (t.repeat) prm.recur = 'RRULE:FREQ=' + ({daily:'DAILY', weekly:'WEEKLY', monthly:'MONTHLY'})[t.repeat];
+  return 'https://calendar.google.com/calendar/render?' + new URLSearchParams(prm).toString();
+}
+function groupOf(t, t0){
+  if (t.done) return 'done';
+  if (!t.due) return 'none';
+  if (t.due < t0) return 'late';
+  if (t.due === t0) return 'today';
+  if (t.due === addDays(t0, 1)) return 'tomorrow';
+  if (t.due <= addDays(t0, 7)) return 'week';
+  return 'later';
+}
+const GROUPS = [['late','באיחור'],['today','היום'],['tomorrow','מחר'],['week','השבוע'],['later','בהמשך'],['none','בלי תאריך'],['done','בוצעו']];
+
+let tasks = [], filter = 'open', person = 'all', editId = null, db = null, settings = {};
+try { person = localStorage.getItem('amsalem-person') || 'all'; } catch(e){}
+
+function taskRow(t, t0){
+  const li = document.createElement('li');
+  if (editId === t.id) return editRow(li, t);
+  li.className = 'task' + (t.done ? ' done' : '');
+  li.innerHTML = '<button class="chk" type="button"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><div class="tt" tabindex="0" role="button"></div><div class="meta"></div></div><button class="del" type="button">×</button>';
+  const tt = li.querySelector('.tt');
+  tt.textContent = t.title;
+  tt.setAttribute('aria-label', 'עריכה: ' + t.title);
+  tt.onclick = () => { editId = t.id; render(); };
+  tt.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tt.click(); } };
+  const chk = li.querySelector('.chk');
+  chk.setAttribute('aria-label', (t.done ? 'סמן כלא בוצע: ' : 'סמן כבוצע: ') + t.title);
+  chk.onclick = () => toggle(t);
+  const del = li.querySelector('.del');
+  del.setAttribute('aria-label', 'מחיקה: ' + t.title);
+  del.onclick = () => delTask(t);
+  const m = li.querySelector('.meta');
+  const add = (cls, txt) => { const s = document.createElement('span'); if (cls) s.className = cls; s.textContent = txt; m.append(s); return s; };
+  add('tag', whoLabel(t.who));
+  if (t.due){
+    let txt = 'יום ' + SD[parse(t.due).getDay()] + ' ' + fmt(t.due);
+    if (t.time) txt += ' · ' + t.time;
+    add(!t.done && t.due < t0 ? 'lateTxt' : '', txt);
+  } else if (t.time) add('', 'בשעה ' + t.time);
+  if (t.repeat) add('rep', '↻ ' + REP[t.repeat]);
+  if (t.due && !t.done){ const c = document.createElement('a'); c.className = 'cal'; c.href = calUrl(t); c.target = '_blank'; c.rel = 'noopener'; c.textContent = 'זימון ביומן'; c.setAttribute('aria-label', 'זימון ביומן לשמעון ולשירן: ' + t.title); m.append(c); }
+  return li;
+}
+function editRow(li, t){
+  li.className = 'edit';
+  li.innerHTML = '<input class="et" aria-label="שם המשימה" maxlength="200"><div class="eg"><select aria-label="של מי"><option value="both">שנינו</option><option value="me">שמעון</option><option value="her">שירן</option></select><input type="date" aria-label="תאריך"><input type="time" aria-label="שעה"><select aria-label="חוזר"><option value="">חד פעמי</option><option value="daily">כל יום</option><option value="weekly">כל שבוע</option><option value="monthly">כל חודש</option></select></div><div class="eb"><button class="ok" type="button">שמירה</button><button class="ghost" type="button">ביטול</button></div>';
+  const [ti, wh, du, tm, rp] = li.querySelectorAll('input,select');
+  ti.value = t.title; wh.value = t.who || 'both'; du.value = t.due || ''; tm.value = t.time || ''; rp.value = t.repeat || '';
+  const [save, cancel] = li.querySelectorAll('.eb button');
+  save.onclick = () => {
+    const title = ti.value.trim(); if (!title) { ti.focus(); return; }
+    const patch = {title, who: wh.value, due: du.value || '', time: tm.value || '', repeat: rp.value || ''};
+    if (patch.repeat && !patch.due) patch.due = today();
+    editId = null; render(); write(t.id, patch);
+  };
+  cancel.onclick = () => { editId = null; render(); };
+  li.onkeydown = e => { if (e.key === 'Escape') cancel.click(); if (e.key === 'Enter' && e.target.tagName === 'INPUT') save.click(); };
+  setTimeout(() => ti.focus(), 0);
+  return li;
+}
+
+function render(){
+  const done = tasks.filter(t => t.done).length, n = tasks.length;
+  $('cnt').textContent = done + '/' + n;
+  $('arc').setAttribute('stroke-dasharray', (n ? done / n * 213.6 : 0) + ' 214');
+  const t0 = today();
+  const mine = t => person === 'all' || t.who === person || t.who === 'both';
+  const shown = tasks.filter(t => mine(t) && (filter === 'all' || (filter === 'done' ? t.done : !t.done)))
+    .sort((a,b) => (a.done - b.done) || (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0) || (b.created||0) - (a.created||0));
+  if (filter === 'done') shown.sort((a,b) => (b.doneAt||0) - (a.doneAt||0));
+  const box = $('list'); box.textContent = '';
+  if (filter === 'done'){ const ul = document.createElement('ul'); shown.forEach(t => ul.append(taskRow(t, t0))); box.append(ul); }
+  else for (const [g, label] of GROUPS){
+    const items = shown.filter(t => groupOf(t, t0) === g);
+    if (!items.length) continue;
+    const h = document.createElement('h3'); h.className = 'grp' + (g === 'late' ? ' late' : '');
+    h.textContent = label;
+    const c = document.createElement('small'); c.textContent = items.length; h.append(c);
+    const ul = document.createElement('ul'); items.forEach(t => ul.append(taskRow(t, t0)));
+    box.append(h, ul);
+  }
+  $('empty').hidden = shown.length > 0;
+  $('hint').hidden = !shown.length;
+  if (!shown.length && n){
+    const e = $('empty'); e.textContent = '';
+    const b = document.createElement('b');
+    if (filter === 'done') { b.textContent = 'עוד לא בוצעה משימה'; e.append(b, 'סמנו משימה כשהיא נעשית.'); }
+    else { b.textContent = person === 'all' ? 'הכל בוצע' : 'אין משימות פתוחות ל' + WHO[person]; e.append(b, 'כל הכבוד!'); }
+  }
+  document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === filter));
+  document.querySelectorAll('[data-p]').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === person));
+  updateWa();
+}
+
+/* ---- ביטול טעות ---- */
+let toastTimer, undoFn = null;
+function toast(msg, undo){
+  $('toastMsg').textContent = msg; undoFn = undo; $('toast').hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('toast').hidden = true; undoFn = null; }, 6000);
+}
+$('toastUndo').onclick = async () => { const f = undoFn; undoFn = null; $('toast').hidden = true; if (f) { try { await f(); } catch(e){ status('הביטול נכשל'); } } };
+
+function status(msg){ $('st').textContent = msg || ''; }
+async function write(id, patch){ if (!db) return status('אין חיבור לשמירה'); try { await db.collection('tasks').doc(id).update(patch); } catch(e){ status('השמירה נכשלה: ' + (e.message||e.code)); } }
+async function remove(id){ try { await db.collection('tasks').doc(id).delete(); } catch(e){ status('המחיקה נכשלה'); } }
+async function toggle(t){
+  if (!db) return status('אין חיבור לשמירה');
+  const was = {done: !!t.done, doneAt: t.doneAt ?? null};
+  await write(t.id, {done: !t.done, doneAt: !t.done ? Date.now() : null});
+  if (t.done) return;
+  let nextId = null, msg = 'סומן כבוצע';
+  if (t.repeat){
+    try { const ref = await db.collection('tasks').add({title: t.title, who: t.who, due: nextDate(t.due || today(), t.repeat), time: t.time || '', repeat: t.repeat, done: false, created: Date.now(), doneAt: null}); nextId = ref.id; msg += ' · הבאה נוספה'; } catch(e){ status('לא הצלחתי ליצור את המשימה הבאה'); }
+  }
+  toast(msg, async () => { await write(t.id, was); if (nextId) await remove(nextId); });
+}
+async function delTask(t){
+  if (!db) return status('אין חיבור לשמירה');
+  const {id, ...old} = t;
+  await remove(id);
+  toast('המשימה נמחקה', () => db.collection('tasks').doc(id).set(old));
+}
+async function addTask(s){
+  if (!db) { status('אין חיבור לשמירה. נסו לרענן את הדף.'); return false; }
+  const title = (s.title || '').trim(); if (!title) return false;
+  const row = {title, who: s.who || 'both', due: s.due || '', time: s.time || '', repeat: s.repeat || '', done: false, created: Date.now(), doneAt: null};
+  if (row.repeat && !row.due) row.due = today();
+  try { await db.collection('tasks').add(row); return true; } catch(e){ status('ההוספה נכשלה: ' + (e.message||e.code)); return false; }
+}
+
+function summary(){
+  const open = tasks.filter(t => !t.done).sort((a,b) => key(a) < key(b) ? -1 : 1);
+  const t0 = today();
+  const doneToday = tasks.filter(t => t.done && t.doneAt && isoOf(new Date(t.doneAt)) === t0).length;
+  let s = 'אמסלם משימות · ' + fmt(t0) + '\n';
+  if (settings.herName) s = 'היי ' + settings.herName + ' ❤️\n' + s;
+  s += '\n';
+  if (!open.length) s += 'אין משימות פתוחות היום 🎉\n';
+  open.forEach((t,i) => { s += (i+1) + '. ' + t.title + ' (' + whoLabel(t.who) + (t.due ? ', עד ' + fmt(t.due) + (t.time ? ' ' + t.time : '') + (t.due < t0 ? ' - באיחור' : '') : (t.time ? ', בשעה ' + t.time : '')) + ')\n'; });
+  if (doneToday) s += '\nבוצעו היום: ' + doneToday;
+  return s;
+}
+function phoneIntl(p){ let d = (p||'').replace(/\D/g,''); if (d.startsWith('0')) d = '972' + d.slice(1); return d.length >= 11 ? d : ''; }
+function updateWa(){
+  const ph = phoneIntl(settings.phone);
+  const a = $('wa');
+  a.href = ph ? 'https://wa.me/' + ph + '?text=' + encodeURIComponent(summary()) : '#';
+  a.setAttribute('aria-disabled', ph ? 'false' : 'true');
+  const n = $('daily');
+  if (!ph) { n.className = 'note'; n.textContent = 'כדי לשלוח, הכניסו מספר וואטסאפ.'; }
+  else if (settings.lastSent === today()) { n.className = 'note okn'; n.textContent = 'הסיכום של היום כבר נשלח ✓'; }
+  else { n.className = 'note'; n.textContent = 'עוד לא נשלח סיכום היום.'; }
+}
+let setTimer;
+function saveSettings(patch){ Object.assign(settings, patch); updateWa(); if (!db) return; clearTimeout(setTimer); setTimer = setTimeout(() => db.doc('meta/settings').set({...settings}).catch(() => status('שמירת ההגדרות נכשלה')), 600); }
+
+$('addForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const s = {title: $('t').value.trim(), who: $('who').value, due: $('due').value, time: $('tm').value, repeat: $('rep').value};
+  if (!s.title) return;
+  $('t').value = ''; $('due').value = ''; $('tm').value = ''; $('rep').value = ''; $('t').focus();
+  if (!await addTask(s)) $('t').value = s.title;
+});
+document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filter = b.dataset.f; render(); });
+document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { person = b.dataset.p; try { localStorage.setItem('amsalem-person', person); } catch(e){} render(); });
+$('herName').addEventListener('input', e => saveSettings({herName: e.target.value.trim()}));
+$('phone').addEventListener('input', e => saveSettings({phone: e.target.value.trim()}));
+$('wa').addEventListener('click', () => { if (phoneIntl(settings.phone)) saveSettings({lastSent: today()}); });
+
+$('xl').onclick = async () => {
+  const st = $('xlst');
+  if (!window.XLSX) return st.textContent = 'ספריית האקסל לא נטענה.';
+  const head = {'משימה':'','של מי':'','תאריך יעד':'','שעה':'','חוזר':'','סטטוס':'','נוצרה':'','בוצעה':''};
+  const rows = [...tasks].sort((a,b) => (a.created||0) - (b.created||0)).map(t => ({'משימה': t.title, 'של מי': whoLabel(t.who), 'תאריך יעד': t.due ? t.due.split('-').reverse().join('/') : '', 'שעה': t.time || '', 'חוזר': REP[t.repeat] || '', 'סטטוס': t.done ? 'בוצע' : 'פתוח', 'נוצרה': t.created ? new Date(t.created).toLocaleDateString('he-IL') : '', 'בוצעה': t.doneAt ? new Date(t.doneAt).toLocaleDateString('he-IL') : ''}));
+  const ws = XLSX.utils.json_to_sheet(rows.length ? rows : [head]);
+  ws['!cols'] = [{wch:40},{wch:10},{wch:12},{wch:7},{wch:10},{wch:8},{wch:12},{wch:12}];
+  const wb = XLSX.utils.book_new(); wb.Workbook = {Views:[{RTL:true}]};
+  XLSX.utils.book_append_sheet(wb, ws, 'משימות');
+  const name = 'amsalem-tasks-' + today() + '.xlsx';
+  try { XLSX.writeFile(wb, name); st.textContent = 'הקובץ ' + name + ' ירד.'; } catch(e){ st.textContent = 'ההורדה נכשלה.'; }
+};
+
+/* ---- המוח ---- */
+let sugs = [], ops = [], dict = null, sampler = null, partial = '', baseText = '';
+const bst = m => { $('bst').textContent = m || ''; };
+const okDate = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v : '';
+const okTime = v => /^([01]\d|2[0-3]):[0-5]\d$/.test(v || '') ? v : '';
+function clean(arr){
+  if (!Array.isArray(arr)) arr = [];
+  return arr.map(x => ({
+    title: String(x && x.title || '').trim().slice(0,200),
+    who: ['me','her','both'].includes(x && x.who) ? x.who : 'both',
+    due: okDate(x && x.due), time: okTime(x && x.time),
+    repeat: REP[x && x.repeat] ? x.repeat : ''
+  })).filter(x => x.title);
+}
+function cleanBrain(o, byId){
+  o = o && typeof o === 'object' && !Array.isArray(o) ? o : {add: Array.isArray(o) ? o : []};
+  const out = {reply: typeof o.reply === 'string' ? o.reply.trim().slice(0,800) : '', add: clean(o.add), ops: []};
+  for (const u of Array.isArray(o.update) ? o.update : []){
+    const t = u && byId.get(u.id); if (!t) continue;
+    const patch = {};
+    if (u.done === true && !t.done) patch.done = true;
+    if (typeof u.title === 'string' && u.title.trim()) patch.title = u.title.trim().slice(0,200);
+    if (['me','her','both'].includes(u.who)) patch.who = u.who;
+    if ('due' in u && (u.due === '' || okDate(u.due))) patch.due = u.due;
+    if ('time' in u && (u.time === '' || okTime(u.time))) patch.time = u.time;
+    if ('repeat' in u && (u.repeat === '' || REP[u.repeat])) patch.repeat = u.repeat;
+    for (const k of Object.keys(patch)) if (k !== 'done' && patch[k] === (t[k] ?? '')) delete patch[k];
+    if (Object.keys(patch).length) out.ops.push({kind:'update', id: t.id, patch});
+  }
+  for (const id of Array.isArray(o.remove) ? o.remove : []) if (byId.has(id) && !out.ops.some(x => x.kind === 'remove' && x.id === id)) out.ops.push({kind:'remove', id});
+  return out;
+}
+function opText(op){
+  const t = tasks.find(x => x.id === op.id); const name = t ? t.title : '';
+  if (op.kind === 'remove') return ['למחוק', name];
+  const p = op.patch, parts = [];
+  if (p.done) parts.push('לסמן כבוצע');
+  if (p.title) parts.push('שם חדש: ' + p.title);
+  if (p.who) parts.push('של ' + WHO[p.who]);
+  if ('due' in p) parts.push(p.due ? 'תאריך ' + fmt(p.due) : 'בלי תאריך');
+  if ('time' in p) parts.push(p.time ? 'שעה ' + p.time : 'בלי שעה');
+  if ('repeat' in p) parts.push(p.repeat ? REP[p.repeat] : 'חד פעמי');
+  return [parts.join(' · '), name];
+}
+async function applyOp(op){
+  const t = tasks.find(x => x.id === op.id); if (!t) return;
+  if (op.kind === 'remove') return delTask(t);
+  const {done, ...rest} = op.patch;
+  if (Object.keys(rest).length) await write(t.id, rest);
+  if (done) await toggle({...t, ...rest});
+}
+function renderSugs(){
+  const box = $('sugs'); box.textContent = '';
+  if (ops.length){ const h = document.createElement('h3'); h.textContent = 'שינויים לאישור'; box.append(h); }
+  ops.forEach(op => {
+    const d = document.createElement('div'); d.className = 'op';
+    const [what, name] = opText(op);
+    const tx = document.createElement('div'); const b = document.createElement('b'); b.textContent = what; tx.append(b, ': ' + name);
+    const ok = document.createElement('button'); ok.type = 'button'; ok.className = 'ok'; ok.textContent = 'אישור';
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '×'; x.setAttribute('aria-label', 'ביטול');
+    ok.onclick = async () => { ops.splice(ops.indexOf(op), 1); renderSugs(); await applyOp(op); };
+    x.onclick = () => { ops.splice(ops.indexOf(op), 1); renderSugs(); };
+    d.append(tx, ok, x); box.append(d);
+  });
+  if (sugs.length){ const h = document.createElement('h3'); h.textContent = 'משימות חדשות'; box.append(h); }
+  sugs.forEach(s => {
+    const d = document.createElement('div'); d.className = 'sug';
+    d.innerHTML = '<input class="stl" aria-label="שם המשימה"><select aria-label="של מי"><option value="both">שנינו</option><option value="me">שמעון</option><option value="her">שירן</option></select><input type="date" aria-label="תאריך"><input type="time" aria-label="שעה"><select aria-label="חוזר"><option value="">חד פעמי</option><option value="daily">כל יום</option><option value="weekly">כל שבוע</option><option value="monthly">כל חודש</option></select><button class="ok" type="button">הוספה</button><button class="x" type="button" aria-label="ביטול">×</button>';
+    const [ti, wh, du, tm, rp] = d.querySelectorAll('input,select');
+    ti.value = s.title; wh.value = s.who; du.value = s.due; tm.value = s.time; rp.value = s.repeat;
+    ti.oninput = () => s.title = ti.value; wh.onchange = () => s.who = wh.value; du.onchange = () => s.due = du.value; tm.onchange = () => s.time = tm.value; rp.onchange = () => s.repeat = rp.value;
+    d.querySelector('.ok').onclick = async () => { if (await addTask(s)) { sugs.splice(sugs.indexOf(s), 1); renderSugs(); } };
+    d.querySelector('.x').onclick = () => { sugs.splice(sugs.indexOf(s), 1); renderSugs(); };
+    box.append(d);
+  });
+  $('allrow').hidden = sugs.length + ops.length < 2;
+}
+$('addall').onclick = async () => {
+  const o = [...ops], s = [...sugs]; ops = []; renderSugs();
+  for (const op of o) await applyOp(op);
+  for (const x of s) if (await addTask(x)) sugs.splice(sugs.indexOf(x), 1);
+  renderSugs(); if (!sugs.length) bst('הכל בוצע ✓');
+};
+$('bclear').onclick = () => { $('bt').value = ''; baseText = ''; sugs = []; ops = []; renderSugs(); $('reply').hidden = true; bst(''); };
+function brainPrompt(text){
+  const now = new Date(), t0 = today();
+  const week = Array.from({length: 8}, (_, i) => { const d = addDays(t0, i); return 'יום ' + DAYS[parse(d).getDay()] + ' = ' + d; }).join(', ');
+  const list = tasks.filter(t => !t.done).map(t => ({id: t.id, title: t.title, who: t.who, due: t.due || '', time: t.time || '', repeat: t.repeat || ''}));
+  const doneRecent = tasks.filter(t => t.done && t.doneAt && Date.now() - t.doneAt < 7*864e5).map(t => t.title);
+  return 'אתה "המוח" של רשימת המשימות של הזוג שמעון ושירן אמסלם. ענה בעברית, בחום ובקצרה.\n' +
+    'עכשיו: ' + t0 + ', יום ' + DAYS[now.getDay()] + ', השעה ' + p2(now.getHours()) + ':' + p2(now.getMinutes()) + ' (שעון ישראל). הימים הקרובים: ' + week + '.\n' +
+    'המשימות הפתוחות (JSON): ' + JSON.stringify(list) + '\n' +
+    'בוצעו בשבוע האחרון: ' + JSON.stringify(doneRecent) + '\n\n' +
+    'החזר רק אובייקט JSON בצורה:\n{"reply":"תשובה קצרה למשתמש","add":[{"title","who","due","time","repeat"}],"update":[{"id", ושדות לשינוי מתוך: "done":true,"title","who","due","time","repeat"}],"remove":["id"]}\n' +
+    'כללים: who הוא me (שמעון), her (שירן) או both (שניהם או לא צוין; "אני" בלי הקשר = both). due הוא YYYY-MM-DD או "". time הוא HH:MM או "". repeat הוא daily, weekly, monthly או "".\n' +
+    '"מחר", "ביום שישי" (הקרוב הבא), "שבוע הבא" הופכים לתאריך לפי רשימת הימים. "בחמש" בלי בוקר = 17:00; "בבוקר" 09:00, "בצהריים" 13:00, "בערב" 19:00 רק אם לא נאמרה שעה. שעה בלי תאריך = היום. "כל יום שלישי" = weekly עם due של יום שלישי הקרוב.\n' +
+    'משימה חדשה מקבלת כותרת קצרה בלי השם ובלי התאריך. כמה דברים לקנייה אחת הם משימה אחת.\n' +
+    'כדי לסמן, לשנות או למחוק משימה קיימת השתמש רק ב-id מהרשימה למעלה, ורק כשברור לאיזו משימה הכוונה. אם לא ברור, שאל ב-reply ואל תשנה כלום.\n' +
+    'לשאלה (למשל "מה יש מחר?") ענה ב-reply לפי הרשימה, עם שעות, בלי לשנות כלום. ב-reply תאר בקצרה גם מה הצעת לעשות. שדות ריקים: החזר מערכים ריקים.\n\n' +
+    'מה המשתמש אמר:\n' + text;
+}
+$('think').onclick = async () => {
+  const text = $('bt').value.trim();
+  if (!text) return bst('קודם ספרו או כתבו משהו.');
+  sampler = gemini;
+  if (!settings.geminiKey) return bst('כדי שהמוח יעבוד, הדביקו מפתח Gemini ב"הגדרות המוח".');
+  if (dict && dict.active()) { try { await dict.stop(); } catch(e){} }
+  $('think').disabled = true; bst('המוח חושב…'); $('reply').hidden = true;
+  try {
+    const res = cleanBrain(await sampler.json(brainPrompt(text)), new Map(tasks.map(t => [t.id, t])));
+    if (res.reply) { $('reply').textContent = res.reply; $('reply').hidden = false; }
+    sugs = sugs.concat(res.add); ops = ops.concat(res.ops); renderSugs();
+    const n = res.add.length + res.ops.length;
+    bst(n ? 'בדקו ולחצו "אישור" או "הוספה". שום דבר לא משתנה בלי אישור.' : (res.reply ? '' : 'לא הבנתי. נסו לנסח שוב.'));
+    $('bt').value = ''; baseText = '';
+  } catch(e){
+    if (e && e.code === 'bad_key') bst('מפתח ה-Gemini לא תקין. בדקו אותו ב"הגדרות המוח".');
+    else if (e && e.code === 'network') bst('אין חיבור לאינטרנט.');
+    else if (e && e.code === 'rate_limited') bst('נסו שוב בעוד רגע.');
+    else bst('לא הצלחתי להבין. נסו לנסח שוב.');
+  } finally { $('think').disabled = false; }
+};
+function micUi(on){ const m = $('mic'); m.classList.toggle('on', on); m.setAttribute('aria-label', on ? 'עצירת הקלטה' : 'התחלת הקלטה'); }
+$('mic').onclick = () => {
+  if (!dict) return;
+  if (dict.active()) { dict.stop().catch(() => {}); return; }
+  baseText = $('bt').value; partial = '';
+  dict.start({language:'he'}).catch(e => {
+    micUi(false);
+    if (e && e.code === 'not_granted') bst('אין הרשאה למיקרופון. אפשרו אותה בהגדרות הדפדפן, או הקלידו.');
+    else if (e && e.code === 'unavailable') bst('הקלטה בעברית לא זמינה כאן. אפשר להקליד.');
+    else if (e && e.code !== 'dismissed') bst('ההקלטה לא התחילה.');
+  });
+};
+(async () => {
+  dict = makeDict();
+  if (!dict) return;
+  $('mic').hidden = false;
+  const show = () => { $('bt').value = baseText + (baseText && partial ? ' ' : '') + partial; };
+  dict.onPartial(({text}) => { partial = text; show(); });
+  dict.onFinal(({text}) => { baseText = (baseText ? baseText + ' ' : '') + text; partial = ''; show(); });
+  dict.onState(({state}) => { micUi(state === 'listening' || state === 'starting'); if (state === 'listening') bst('מקשיב… לחצו שוב כדי לעצור.'); else if (state === 'idle' && $('bst').textContent.startsWith('מקשיב')) bst(''); });
+})();
+
+function showSetup(){
+  const el = $('setup'); el.hidden = false;
+  el.textContent = 'האתר עוד לא מחובר למאגר הנתונים. צריך להדביק את הגדרות Firebase בקובץ firebase-config.js (ההוראות ב-README).';
+}
+const famUrl = () => location.origin + location.pathname + '#f=' + FAM.code;
+$('famLink').value = famUrl();
+$('copyLink').onclick = async () => { try { await navigator.clipboard.writeText(famUrl()); $('copyLink').textContent = 'הועתק ✓'; } catch(e){ $('famLink').select(); $('copyLink').textContent = 'סמנו והעתיקו'; } setTimeout(() => $('copyLink').textContent = 'העתקה', 2500); };
+function updateWaLink(){ const ph = phoneIntl(settings.phone); $('waLink').href = (ph ? 'https://wa.me/' + ph : 'https://wa.me/') + '?text=' + encodeURIComponent('הקישור לאמסלם משימות 📝\n' + famUrl()); }
+$('waLink').addEventListener('click', updateWaLink);
+updateWaLink();
+$('gkey').addEventListener('input', e => saveSettings({geminiKey: e.target.value.trim()}));
+$('imp').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  const st = $('xlst');
+  try {
+    const arr = JSON.parse(await f.text()); let n = 0;
+    for (const x of clean(Array.isArray(arr) ? arr : arr.tasks || [])) if (await addTask(x)) n++;
+    st.textContent = 'יובאו ' + n + ' משימות.';
+  } catch(err){ st.textContent = 'הקובץ לא תקין.'; }
+  e.target.value = '';
+});
+if (FAM.fresh && configured) { const el = $('setup'); el.hidden = false; el.textContent = 'נוצרה רשימה משפחתית חדשה. שמרו את הקישור הזה ושלחו אותו לשירן (בלוח "הקישור המשפחתי").'; }
+
+render();
+const timer = setTimeout(() => status('החיבור לנתונים לוקח זמן… בדקו את החיבור לאינטרנט.'), 10000);
+(async () => {
+  db = makeDb();
+  if (!db){ clearTimeout(timer); status(''); showSetup(); return; }
+  db.collection('tasks').onSnapshot(snap => { clearTimeout(timer); status(''); tasks = snap.docs.map(d => ({id: d.id, ...d.data()})); if (editId && !tasks.some(t => t.id === editId)) editId = null; if (!editId) render(); else { const ae = document.activeElement; if (!ae || !ae.closest || !ae.closest('li.edit')) render(); } }, e => { clearTimeout(timer); status('שגיאה בטעינת המשימות'); });
+  db.doc('meta/settings').onSnapshot(s => { const d = s.data() || {}; settings = {...d}; if (document.activeElement !== $('herName')) $('herName').value = d.herName || ''; if (document.activeElement !== $('phone')) $('phone').value = d.phone || ''; if (document.activeElement !== $('gkey')) $('gkey').value = d.geminiKey || ''; updateWa(); });
+})();
+}
+</script>
+</body>
+</html>

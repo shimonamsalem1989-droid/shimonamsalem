@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // כל משפחה שמורה תחת קוד אקראי ארוך שנמצא רק בקישור.
+    // אי אפשר להציג את רשימת המשפחות, ולכן בלי הקישור המלא אי אפשר להגיע לנתונים.
+    match /families/{code}/{document=**} {
+      allow read, write: if code.size() >= 24;
+    }
+  }
+}
