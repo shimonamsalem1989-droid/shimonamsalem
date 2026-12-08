@@ -876,6 +876,7 @@ li.done{background:#faf7f0}
 .edp .eb button{min-height:48px;padding:0 22px;font-size:17px}
 .edp .eb .ghost{background:#fff;color:#13213f;box-shadow:none;border:1px solid #ebe2cf}
 .edp .eb .danger{background:#fff;color:#b3261e;box-shadow:none;border:1px solid #b3261e;margin-inline-start:auto}
+.kids .kc .kedx{min-height:32px;min-width:32px;padding:0 6px;font-size:14px;align-self:center}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -2544,6 +2545,15 @@ let kidAdd = '', kidUnlock = 0, kidPinUi = '', kidPinMsg = '';
 const kidOpen = () => Date.now() < kidUnlock;
 async function pinHash(p){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('amsalem-kids:' + p)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
 async function kidApprove(t){ await finish(t, true); await write(t.id, {kidOk: true, kidDone: false}); toast('⭐ כוכב ל' + (WHO[t.who] || ''), async () => { await write(t.id, {done: false, doneAt: null, kidOk: false, kidDone: true}); }); }
+
+function kidAsk(){ kidPinUi = 'open'; kidPinMsg = 'כדי לערוך מטלה מקלידים את קוד ההורה 🔒'; render(); setTimeout(() => { const i = document.querySelector('.kids .klock input'); if (i) { i.scrollIntoView({behavior: 'smooth', block: 'center'}); i.focus(); } }, 0); }
+function kidEdBtn(t, m){
+  const b = edBtn(t.title, () => {
+    if (!kidOpen()) return kidAsk();
+    editPop('מטלה של ' + m.name, [{label: 'מה צריך לעשות', value: t.title, max: 200}, {label: 'למי', type: 'select', options: members().map(x => [x.id, x.name]), value: t.who}, {label: 'חוזר', type: 'select', options: [['', 'פעם אחת'], ...Object.entries(REP)], value: t.repeat || ''}], async ([v, w, r]) => { if (!v) return false; await write(t.id, {title: v.slice(0, 200), who: members().some(x => x.id === w) ? w : t.who, repeat: REP[r] ? r : ''}); toast('המטלה עודכנה ✓'); return true; }, async () => { const u = await removeTask(t); if (u) toast('המטלה נמחקה', u); });
+  });
+  b.classList.add('kedx'); return b;
+}
 function renderKids(t0){
   const box = $('kidsCard'), ms = members();
   if ((view !== 'list' && view !== 'month') || !ms.length) { box.hidden = true; return; }
@@ -2587,9 +2597,9 @@ function renderKids(t0){
       if (t.kidDone) { b.className = 'pend'; b.textContent = '⏳ ' + t.title + late; b.setAttribute('aria-label', 'מחכה לאישור. לחיצה מבטלת: ' + t.title); b.onclick = () => write(t.id, {kidDone: false}); }
       else { b.textContent = '◯ ' + t.title + late; b.setAttribute('aria-label', m.name + ' סיימה: ' + t.title); b.onclick = () => parent ? kidApprove(t) : write(t.id, {kidDone: true, kidDoneAt: Date.now()}).then(() => toast('נשלח לאישור של ' + WHO.me + ' ⏳', () => write(t.id, {kidDone: false}))); }
       kc.append(b);
-      if (parent) kc.append(edBtn(t.title, () => editPop('מטלה של ' + m.name, [{label: 'מה צריך לעשות', value: t.title, max: 200}, {label: 'חוזר', type: 'select', options: [['', 'פעם אחת'], ...Object.entries(REP)], value: t.repeat || ''}], async ([v, r]) => { if (!v) return false; await write(t.id, {title: v.slice(0, 200), repeat: REP[r] ? r : ''}); return true; }, async () => { const u = await removeTask(t); if (u) toast('המטלה נמחקה', u); })));
+      kc.append(kidEdBtn(t, m));
     });
-    did.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.className = 'dn'; b.textContent = '⭐ ' + t.title; b.disabled = !parent; if (parent) { b.setAttribute('aria-label', 'ביטול הכוכב: ' + t.title); b.onclick = () => write(t.id, {done: false, doneAt: null, kidOk: false}); } kc.append(b); });
+    did.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.className = 'dn'; b.textContent = '⭐ ' + t.title; b.disabled = !parent; if (parent) { b.setAttribute('aria-label', 'ביטול הכוכב: ' + t.title); b.onclick = () => write(t.id, {done: false, doneAt: null, kidOk: false}); } kc.append(b, kidEdBtn(t, m)); });
     if (parent) { const ab = document.createElement('button'); ab.type = 'button'; ab.className = 'add'; ab.textContent = '+ מטלה'; ab.onclick = () => { kidAdd = kidAdd === m.id ? '' : m.id; render(); setTimeout(() => { const i = box.querySelector('.kadd input'); if (i) i.focus(); }, 0); }; kc.append(ab); }
     k.append(kc);
     if (parent && kidAdd === m.id) {
