@@ -1,7 +1,7 @@
-// הגדרות Firebase של האתר.
-// את הערכים מעתיקים מ-Firebase Console > Project settings > Your apps > Web app > SDK setup and configuration > Config.
-// הערכים האלה לא סודיים: מה שמגן על הנתונים הוא חוקי Firestore (firestore.rules) והקישור המשפחתי.
-export const firebaseConfig = {
+// הגדרות Firebase של האפליקציה.
+// מעתיקים מ-Firebase Console > Project settings > Your apps > Web app > Config.
+// הערכים האלה לא סודיים. מה שמגן על הנתונים הוא הקוד הארוך שבקישור המשפחתי (וחוקי firestore.rules).
+window.AMSALEM_FIREBASE = {
   apiKey: "PASTE_API_KEY",
   authDomain: "PASTE_PROJECT.firebaseapp.com",
   projectId: "PASTE_PROJECT",
