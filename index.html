@@ -724,6 +724,49 @@ li.task.star{border-color:color-mix(in srgb,#d4a017 45%,var(--line))}
 .kids .klock input{width:110px;min-width:0;letter-spacing:.3em;text-align:center}
 .kids .klock .lk{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;min-height:36px;padding:0 14px;font:600 14px Heebo,sans-serif}
 .kids .pendnote{font-size:14px;font-weight:600;color:#5c4500;background:#fff8e1;border-radius:12px;padding:6px 10px;margin:8px 0 0}
+/* ---- מצב ילדים + חנות פרסים ---- */
+body:has(.kmode:not([hidden])) .toast{z-index:950;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.kmode{position:fixed;inset:0;z-index:900;background:var(--bg);overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 16px 40px}
+.kmode .kmin{max-width:640px;margin:0 auto}
+.kmode .kmh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.kmode .kmh h2{font:700 28px/1.2 "Frank Ruhl Libre",Georgia,serif;margin:0}
+.kmode .kmh button{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:999px;min-height:40px;padding:0 14px;font:600 14px Heebo,sans-serif}
+.kmode .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.kmode .kname{background:var(--card);border:3px solid var(--mc);border-radius:24px;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:700 22px Heebo,sans-serif;color:var(--ink);box-shadow:var(--soft);cursor:pointer;padding:10px}
+.kmode .kname small{font-size:16px;font-weight:600;color:var(--mute)}
+.kmode .kme{background:var(--card);border-radius:24px;padding:16px;box-shadow:var(--soft);border-top:8px solid var(--mc)}
+.kmode .kme h3{font:700 30px/1.2 "Frank Ruhl Libre",Georgia,serif;margin:0 0 4px}
+.kmode .kstat{display:flex;gap:16px;flex-wrap:wrap;font-size:18px;font-weight:700;margin:6px 0 10px}
+.kmode .kbar{height:12px;border-radius:999px;background:var(--bg);overflow:hidden;margin-bottom:14px}
+.kmode .kbar>div{height:100%;background:var(--mc)}
+.kmode .ksec{font-size:16px;font-weight:700;color:var(--mute);margin:16px 0 8px}
+.kmode .kch{display:grid;gap:10px}
+.kmode .kch button{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--bg);border:2px solid var(--line);border-radius:18px;min-height:64px;padding:8px 16px;font:600 19px Heebo,sans-serif;color:var(--ink)}
+.kmode .kch button .ic{font-size:26px;width:32px;text-align:center;flex:none}
+.kmode .kch button.pend{border-color:#d9a400;background:#fff8e1;color:#5c4500}
+.kmode .kch button.ok{border-color:var(--mc);border-style:dashed;color:var(--mute);background:transparent}
+.kmode .kch .empty{color:var(--mute);font-size:16px;padding:6px 2px}
+.kmode .kpz{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.kmode .kpz button{background:var(--bg);border:2px solid var(--line);border-radius:18px;min-height:86px;padding:10px;font:600 17px Heebo,sans-serif;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.kmode .kpz button b{font-size:15px;color:var(--mute)}
+.kmode .kpz button:disabled{opacity:.45}
+.kmode .kpz button.pend{border-color:#d9a400;background:#fff8e1;opacity:1}
+.kmode .kexit{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:24px;justify-content:center;color:var(--mute);font-size:14px}
+.kmode .kexit input{width:110px;letter-spacing:.3em;text-align:center}
+.kmode .kexit button{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:999px;min-height:40px;padding:0 14px;font:600 14px Heebo,sans-serif}
+.kids .kmbtn{display:block;width:100%;margin:10px 0 2px;background:var(--navy,#0c1a36);color:#fff;border:0;border-radius:999px;min-height:44px;font:700 15px Heebo,sans-serif}
+.kids .kshop{border-top:1px solid var(--line);padding:10px 0 4px;font-size:14px}
+.kids .kshop h4{margin:0 0 6px;font-size:15px}
+.kids .kshop .pz{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:2px 4px 2px 12px;margin:0 0 6px 6px;background:var(--bg)}
+.kids .kshop .pz button{background:transparent;border:0;color:var(--mute);min-height:30px;padding:0 6px;font-size:16px}
+.kids .kshop form{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.kids .kshop form input{min-width:0;flex:1 1 140px}
+.kids .kshop form input[type=number]{flex:0 0 80px}
+.kids .kreq{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#fff8e1;color:#5c4500;border-radius:12px;padding:6px 10px;margin:0 0 6px;font-weight:600}
+.kids .kreq span{flex:1 1 auto}
+.kids .kreq button{min-height:32px;padding:0 10px;border-radius:999px;font:600 13px Heebo,sans-serif;border:0}
+.kids .kreq .y{background:var(--navy,#0c1a36);color:#fff}
+.kids .kreq .n{background:transparent;color:#5c4500}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -772,6 +815,7 @@ li.task.star{border-color:color-mix(in srgb,#d4a017 45%,var(--line))}
   <div class="closeday" id="closeDay" hidden></div>
   <div class="nextcard" id="nextCard" hidden></div>
   <div class="kids" id="kidsCard" hidden></div>
+  <div class="kmode" id="kidsMode" hidden></div>
   <div class="instbar" id="instBar" hidden><span>📲 להוסיף את אמסלם משימות למסך הבית, כמו אפליקציה?</span><button type="button" id="instHow">איך?</button><button type="button" class="x" id="instX" aria-label="סגירה">×</button></div>
   <div class="instcard" id="instCard" hidden></div>
   <p class="swhint" id="swHint" hidden>👆 טיפ: מחליקים משימה ימינה ✓ בוצע, שמאלה ⏭ למחר. נגיעה פותחת לעריכה.</p>
@@ -1294,7 +1338,7 @@ function editRow(li, t){
 
 let editDrawn = false;
 function render(){
-  editDrawn = false;
+  editDrawn = false; renderKidsMode();
   const t0 = today();
   const mine = t => person === 'all' || t.who === person || t.who === 'both';
   const gi = t => GROUPS.findIndex(g => g[0] === groupOf(t, t0)); const open = tasks.filter(t => !t.done && mine(t)).sort((a,b) => gi(a) - gi(b) || (b.star ? 1 : 0) - (a.star ? 1 : 0) || (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : (b.created||0) - (a.created||0)));
@@ -2305,11 +2349,13 @@ function renderKids(t0){
   hb.append(hb1, hb2); hb.onclick = () => { try { localStorage.setItem('amsalem-kids', open ? '0' : '1'); } catch(e){} render(); };
   box.append(hb); box.hidden = false;
   if (!open) return;
+  { const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'kmbtn'; mb.textContent = '🧒 מעבר למצב ילדים'; mb.onclick = () => setKidsMode(true); box.append(mb); }
+  drawRewardReqs(box, parent);
   if (pend.length && !parent) { const pn = document.createElement('p'); pn.className = 'pendnote'; pn.textContent = '⏳ ' + (pend.length === 1 ? 'מטלה אחת מחכה' : pend.length + ' מטלות מחכות') + ' לאישור של ' + WHO.me + '. הכוכב נכנס רק אחרי האישור.'; box.append(pn); }
   ms.forEach(m => {
     const k = document.createElement('div'); k.className = 'kid'; k.style.setProperty('--mc', m.color);
     const st = starsOf(m.id);
-    const kn = document.createElement('div'); kn.className = 'kn'; const dot = document.createElement('i'); const nm = document.createElement('span'); nm.textContent = m.name; const ks = document.createElement('span'); ks.className = 'ks'; ks.textContent = '⭐ ' + st + ' / ' + goal; kn.append(dot, nm, ks);
+    const kn = document.createElement('div'); kn.className = 'kn'; const dot = document.createElement('i'); const nm = document.createElement('span'); nm.textContent = m.name; const ks = document.createElement('span'); ks.className = 'ks'; ks.textContent = '⭐ ' + st + ' / ' + goal + ' · 💰 ' + balanceOf(m.id); kn.append(dot, nm, ks);
     const bar = document.createElement('div'); bar.className = 'kbar'; const fill = document.createElement('div'); fill.style.width = Math.min(100, Math.round(st / goal * 100)) + '%'; bar.append(fill);
     k.append(kn, bar);
     if (st >= goal) { const p = document.createElement('p'); p.className = 'prize'; p.textContent = '🎉 הגיעה ליעד השבועי!' + (prize ? ' 🎁 ' + prize : ''); k.append(p); }
@@ -2350,6 +2396,7 @@ function renderKids(t0){
     pz.onchange = () => { saveSettings({kidPrize: pz.value.trim().slice(0, 60)}); pz.blur(); render(); };
     ks.append('🎁 יעד שבועי:', g, 'כוכבים · פרס:', pz);
     box.append(ks);
+    drawPrizeEditor(box);
   }
   const lk = document.createElement('div'); lk.className = 'klock';
   if (parent) {
@@ -2384,6 +2431,110 @@ function renderKids(t0){
     }
   }
   box.append(lk);
+}
+
+/* ---- חנות פרסים ---- */
+var rewards = [], kidsMode = false, kmSel = '', kmPin = false, kmMsg = '';
+try { const v = localStorage.getItem('amsalem-kidsmode'); kidsMode = v === '1' || (v === null && localStorage.getItem('amsalem-role') === 'kids'); } catch(e){}
+const prizes = () => (Array.isArray(settings.kidPrizes) ? settings.kidPrizes : []).filter(p => p && p.t && +p.c > 0).slice(0, 20);
+const earnedOf = id => tasks.filter(t => t.done && t.who === id && t.kidOk).length;
+const spentOf = id => rewards.filter(r => r.who === id && r.status !== 'no').reduce((a, r) => a + (+r.cost || 0), 0);
+const balanceOf = id => Math.max(0, earnedOf(id) - spentOf(id));
+function drawRewardReqs(box, parent){
+  const reqs = rewards.filter(r => r.status === 'pending' && members().some(m => m.id === r.who)).sort((a, b) => (a.at || 0) - (b.at || 0));
+  if (!reqs.length) return;
+  const w = document.createElement('div'); w.className = 'kshop';
+  const h = document.createElement('h4'); h.textContent = '🎁 בקשות לפרסים'; w.append(h);
+  reqs.forEach(r => {
+    const row = document.createElement('div'); row.className = 'kreq'; const sp = document.createElement('span'); sp.textContent = (WHO[r.who] || '') + ' רוצה: ' + r.prize + ' (' + r.cost + ' ⭐)'; row.append(sp);
+    if (parent) {
+      const y = document.createElement('button'); y.type = 'button'; y.className = 'y'; y.textContent = '✓ מאשר'; y.onclick = async () => { await db.collection('rewards').doc(r.id).update({status: 'ok', doneAt: Date.now()}); toast('🎁 ' + r.prize + ' ל' + (WHO[r.who] || ''), () => db.collection('rewards').doc(r.id).update({status: 'pending'})); };
+      const n = document.createElement('button'); n.type = 'button'; n.className = 'n'; n.textContent = 'לא עכשיו'; n.onclick = () => db.collection('rewards').doc(r.id).update({status: 'no'});
+      row.append(y, n);
+    }
+    w.append(row);
+  });
+  box.append(w);
+}
+function drawPrizeEditor(box){
+  const w = document.createElement('div'); w.className = 'kshop';
+  const h = document.createElement('h4'); h.textContent = '🛍 חנות הפרסים (כמה כוכבים עולה כל פרס)'; w.append(h);
+  prizes().forEach((p, i) => { const sp = document.createElement('span'); sp.className = 'pz'; sp.append(p.t + ' · ' + p.c + ' ⭐'); const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'הסרת ' + p.t); x.onclick = () => { saveSettings({kidPrizes: prizes().filter((_, j) => j !== i)}); render(); }; sp.append(x); w.append(sp); });
+  const f = document.createElement('form'); f.autocomplete = 'off';
+  const ti = document.createElement('input'); ti.placeholder = 'פרס חדש (למשל: גלידה)'; ti.maxLength = 40; ti.setAttribute('aria-label', 'שם הפרס');
+  const ci = document.createElement('input'); ci.type = 'number'; ci.min = '1'; ci.max = '999'; ci.inputMode = 'numeric'; ci.placeholder = '⭐'; ci.setAttribute('aria-label', 'מחיר בכוכבים');
+  const go = document.createElement('button'); go.type = 'submit'; go.className = 'ok'; go.textContent = 'הוספה';
+  f.onsubmit = e => { e.preventDefault(); const t = ti.value.trim(), c = Math.round(+ci.value || 0); if (!t || c < 1) { (t ? ci : ti).focus(); return; } ti.blur(); ci.blur(); saveSettings({kidPrizes: [...prizes(), {t: t.slice(0, 40), c: Math.min(999, c)}]}); render(); };
+  f.append(ti, ci, go); w.append(f); box.append(w);
+}
+
+/* ---- מצב ילדים ---- */
+function setKidsMode(on){ kidsMode = on; kmSel = ''; kmPin = false; kmMsg = ''; try { localStorage.setItem('amsalem-kidsmode', on ? '1' : '0'); } catch(e){} if (on) kidUnlock = 0; render(); }
+function renderKidsMode(){
+  const box = $('kidsMode'); if (!box) return;
+  const ms = members();
+  if (!kidsMode || !ms.length) { box.hidden = true; document.documentElement.style.overflow = ''; return; }
+  if (box.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;
+  box.hidden = false; document.documentElement.style.overflow = 'hidden'; box.textContent = '';
+  const t0 = today(), ws = addDays(t0, -parse(t0).getDay()), wsMs = parse(ws).getTime(), dayMs = parse(t0).getTime();
+  const goal = Math.max(1, Math.min(99, +settings.kidGoal || 10));
+  const weekOf = id => tasks.filter(t => t.done && t.who === id && t.kidOk && (t.doneAt || 0) >= wsMs).length;
+  const inn = document.createElement('div'); inn.className = 'kmin'; box.append(inn);
+  const hd = document.createElement('div'); hd.className = 'kmh'; const h2 = document.createElement('h2');
+  const m = ms.find(x => x.id === kmSel);
+  h2.textContent = m ? m.name : '⭐ מי את?';
+  hd.append(h2);
+  if (m) { const bk = document.createElement('button'); bk.type = 'button'; bk.textContent = '→ חזרה'; bk.onclick = () => { kmSel = ''; render(); }; hd.append(bk); }
+  inn.append(hd);
+  if (!m) {
+    const g = document.createElement('div'); g.className = 'kgrid';
+    ms.forEach(x => { const b = document.createElement('button'); b.type = 'button'; b.className = 'kname'; b.style.setProperty('--mc', x.color); const open = tasks.filter(t => !t.done && !t.kidDone && t.who === x.id && (!t.due || t.due <= t0)).length; b.append(x.name); const sm = document.createElement('small'); sm.textContent = '⭐ ' + weekOf(x.id) + (open ? ' · ' + open + ' לעשות' : ' · הכל בוצע 🎉'); b.append(sm); b.onclick = () => { kmSel = x.id; render(); }; g.append(b); });
+    inn.append(g);
+  } else {
+    const card = document.createElement('div'); card.className = 'kme'; card.style.setProperty('--mc', m.color);
+    const wk = weekOf(m.id), bal = balanceOf(m.id);
+    const stt = document.createElement('div'); stt.className = 'kstat'; stt.append('⭐ השבוע: ' + wk + ' / ' + goal); const s2 = document.createElement('span'); s2.textContent = '💰 בקופה שלי: ' + bal; stt.append(s2);
+    const bar = document.createElement('div'); bar.className = 'kbar'; const fl = document.createElement('div'); fl.style.width = Math.min(100, Math.round(wk / goal * 100)) + '%'; bar.append(fl);
+    card.append(stt, bar);
+    if (wk >= goal) { const p = document.createElement('p'); p.style.cssText = 'font-size:18px;font-weight:700;color:var(--mc);margin:0 0 8px'; p.textContent = '🎉 הגעת ליעד השבועי!' + (settings.kidPrize ? ' 🎁 ' + settings.kidPrize : ''); card.append(p); }
+    const s1 = document.createElement('div'); s1.className = 'ksec'; s1.textContent = 'המטלות שלי להיום'; card.append(s1);
+    const ch = document.createElement('div'); ch.className = 'kch';
+    const todo = tasks.filter(t => !t.done && t.who === m.id && (!t.due || t.due <= t0 || t.kidDone)).sort((a, b) => key(a) < key(b) ? -1 : 1);
+    const did = tasks.filter(t => t.done && t.who === m.id && t.kidOk && (t.doneAt || 0) >= dayMs);
+    todo.forEach(t => { const b = document.createElement('button'); b.type = 'button'; const ic = document.createElement('span'); ic.className = 'ic'; const tx = document.createElement('span');
+      if (t.kidDone) { b.className = 'pend'; ic.textContent = '⏳'; tx.textContent = t.title + ' · מחכה לאישור'; b.onclick = () => write(t.id, {kidDone: false}); }
+      else { ic.textContent = '◯'; tx.textContent = t.title; b.onclick = () => write(t.id, {kidDone: true, kidDoneAt: Date.now()}).then(() => toast('כל הכבוד! נשלח לאישור ⏳', () => write(t.id, {kidDone: false}))); }
+      b.append(ic, tx); ch.append(b); });
+    did.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.className = 'ok'; b.disabled = true; const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = '⭐'; const tx = document.createElement('span'); tx.textContent = t.title; b.append(ic, tx); ch.append(b); });
+    if (!todo.length && !did.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'אין מטלות להיום 🎉'; ch.append(e); }
+    card.append(ch);
+    const pz = prizes();
+    if (pz.length) {
+      const s3 = document.createElement('div'); s3.className = 'ksec'; s3.textContent = '🛍 חנות הפרסים'; card.append(s3);
+      const g = document.createElement('div'); g.className = 'kpz';
+      pz.forEach(p => { const b = document.createElement('button'); b.type = 'button'; const mine = rewards.find(r => r.who === m.id && r.status === 'pending' && r.prize === p.t);
+        b.append(p.t); const bb = document.createElement('b'); bb.textContent = mine ? '⏳ מחכה לאישור' : p.c + ' ⭐'; b.append(bb);
+        if (mine) { b.className = 'pend'; b.onclick = () => db.collection('rewards').doc(mine.id).delete(); }
+        else { b.disabled = bal < p.c; b.onclick = async () => { if (balanceOf(m.id) < p.c) return; try { const r = await db.collection('rewards').add({who: m.id, prize: p.t, cost: p.c, status: 'pending', at: Date.now()}); toast('🎁 ביקשת: ' + p.t, () => db.collection('rewards').doc(r.id).delete()); } catch(e){ status('השמירה נכשלה'); } }; }
+        g.append(b); });
+      card.append(g);
+      const got = rewards.filter(r => r.who === m.id && r.status === 'ok').sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0)).slice(0, 3);
+      if (got.length) { const p = document.createElement('p'); p.style.cssText = 'color:var(--mute);font-size:14px;margin:10px 0 0'; p.textContent = 'קיבלתי: ' + got.map(r => r.prize).join(', '); card.append(p); }
+    }
+    inn.append(card);
+  }
+  const ex = document.createElement('div'); ex.className = 'kexit';
+  if (!kmPin) { const b = document.createElement('button'); b.type = 'button'; b.textContent = '🔒 יציאה (הורים)'; b.onclick = () => { if (!settings.kidPin) return setKidsMode(false); kmPin = true; kmMsg = ''; render(); setTimeout(() => { const i = box.querySelector('.kexit input'); if (i) i.focus(); }, 0); }; ex.append(b); }
+  else {
+    const f = document.createElement('form'); f.className = 'kexit'; f.style.margin = '0'; f.autocomplete = 'off';
+    const i = document.createElement('input'); i.type = 'password'; i.inputMode = 'numeric'; i.maxLength = 8; i.setAttribute('aria-label', 'קוד הורה');
+    const go = document.createElement('button'); go.type = 'submit'; go.textContent = 'יציאה';
+    const x = document.createElement('button'); x.type = 'button'; x.textContent = 'ביטול'; x.onclick = () => { kmPin = false; render(); };
+    f.onsubmit = async e => { e.preventDefault(); const v = i.value.trim(); i.blur(); if ((await pinHash(v)) === settings.kidPin) setKidsMode(false); else { kmMsg = 'קוד שגוי'; render(); } };
+    f.append('קוד הורה:', i, go, x); if (kmMsg) { const sp = document.createElement('span'); sp.style.color = 'var(--red)'; sp.textContent = kmMsg; f.append(sp); }
+    ex.append(f);
+  }
+  inn.append(ex);
 }
 $('gear').onclick = () => { if (view !== 'settings') prevView = view; view = 'settings'; render(); window.scrollTo({top: 0, behavior: 'smooth'}); };
 $('sBack').onclick = () => { view = prevView || 'list'; render(); };
@@ -2448,6 +2599,7 @@ const timer = setTimeout(() => status('החיבור לוקח זמן… ודאו 
     const ae = document.activeElement;
     if (!editId || !ae || !ae.closest || !ae.closest('li.edit')) render();
   }, () => { clearTimeout(timer); status('שגיאה בטעינת המשימות'); });
+  db.collection('rewards').onSnapshot(sn => { rewards = sn.docs.map(d => ({id: d.id, ...d.data()})); render(); }, () => {});
   db.collection('docs').onSnapshot(sn => { docs = sn.docs.map(d => ({id: d.id, ...d.data()})); if (view === 'info') renderDocs(); }, () => {});
   db.collection('info').onSnapshot(sn => { infos = sn.docs.map(d => ({id: d.id, ...d.data()})); if (view === 'info') renderInfo(); }, () => {});
   db.collection('dates').onSnapshot(sn => { dates = sn.docs.map(d => ({id: d.id, ...d.data()})); if (view === 'month') render(); }, () => {});
