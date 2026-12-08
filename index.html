@@ -859,6 +859,10 @@ li.done{background:#faf7f0}
 .alrt button{background:#13213f;color:#fff;border-radius:999px;min-height:52px;padding:0 34px;font:700 18px Heebo,sans-serif;box-shadow:inset 0 -2px 0 #d2ad62}
 @keyframes apop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.alrt .ab{animation:none}}
+.chip.urn{background:#f8f0dd;color:#13213f;font-weight:700;box-shadow:inset 0 0 0 1px #d2ad62}
+.chip .bell{font-size:.9em}
+.meta .rem{color:#9c7426;font-weight:700}
+@media(max-width:560px){.day .chip.urn{display:block;font-size:0;background:none;box-shadow:none;padding:0;line-height:1}.day .chip.urn::before{content:'🫖';font-size:15px}}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -1142,9 +1146,10 @@ function renderMonth(list, t0){
     const dots = document.createElement('span'); dots.className = 'dots';
     items.forEach((t, k) => {
       const cls = t.done ? 'done' : (!t.done && iso < t0 ? 'late' : t.who);
-      if (k < 3) { const ch = document.createElement('span'); ch.className = 'chip task ' + cls; ch.setAttribute('role', 'button'); ch.onclick = ev => { ev.stopPropagation(); selDay = iso; editId = t.id; render(); setTimeout(() => { const e = document.querySelector('li.edit'); if (e) e.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 60); }; ch.textContent = t.title + (t.time ? ' · ' + t.time : ''); ch.title = t.title + (t.time ? ' · ' + t.time : ''); c.append(ch); }
+      if (k < 3) { const ch = document.createElement('span'); ch.className = 'chip task ' + cls; ch.setAttribute('role', 'button'); ch.onclick = ev => { ev.stopPropagation(); selDay = iso; editId = t.id; render(); setTimeout(() => { const e = document.querySelector('li.edit'); if (e) e.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 60); }; ch.textContent = (!t.done && t.time && remOf(t) > 0 ? '🔔 ' : '') + t.title + (t.time ? ' · ' + t.time : ''); ch.title = t.title + (t.time ? ' · ' + t.time : ''); c.append(ch); }
       if (k < 6) { const d = document.createElement('i'); d.className = cls; dots.append(d); }
     });
+    { const u = urnAt(iso); if (u) { const ch = document.createElement('span'); ch.className = 'chip urn'; ch.textContent = '🫖 מיחם ' + u; c.prepend(ch); c.prepend(dn); } }
     const dts = datesOn(iso); dts.forEach(e => { const ch = document.createElement('span'); ch.className = 'chip dt'; ch.textContent = (KIND[e.kind] || '⭐') + ' ' + e.name; c.prepend(ch); c.prepend(dn); const dd = document.createElement('i'); dd.className = 'dt'; dots.append(dd); });
     const evs = calOn ? (events[iso] || []) : []; let shown = Math.min(items.length, 3);
     evs.forEach(ev => { if (shown < 3) { const ch = document.createElement('span'); ch.className = 'chip ev'; ch.textContent = ev.title + (ev.time ? ' · ' + ev.time : ''); c.append(ch); shown++; } if (dots.children.length < 6) { const d = document.createElement('i'); d.className = 'ev'; dots.append(d); } });
@@ -1166,6 +1171,7 @@ function renderMonth(list, t0){
     const addB = document.createElement('button'); addB.type = 'button'; addB.textContent = '+ משימה ליום הזה';
     addB.onclick = () => { if ($('det').hidden) $('detBtn').click(); $('due').value = selDay; $('t').focus(); window.scrollTo({top: 0, behavior: 'smooth'}); };
     h.append(addB); p.append(h);
+    { const u = urnAt(selDay); if (u) { const ux = document.createElement('div'); ux.className = 'dx'; const sp = document.createElement('span'); sp.textContent = '🫖 🔔 התראה ב-' + u + ': להדליק את המיחם (חצי שעה לפני כניסת שבת)'; ux.append(sp); p.append(ux); } }
     const items = map[selDay] || [];
     const dayEv = calOn ? (events[selDay] || []) : [];
     if (!items.length && !dayEv.length) { const e = document.createElement('p'); e.className = 'none'; e.textContent = 'אין משימות ביום הזה.'; p.append(e); }
@@ -1367,7 +1373,7 @@ function taskRow(t, t0){
   if (t.repeat) add('rep', '↻ ' + REP[t.repeat]);
   if (!t.done && isEvent(t)) add('evt', '📅 אירוע'); if (t.done && t.auto) add('evt', 'נסגר לבד');
   if (t.rotate && t.repeat) add('rot', '🔄 תורנות');
-  if (+t.remind > 0) add('rem', '🔔 ' + REMS[t.remind]);
+  { const rm = remOf(t); if (!t.done && rm > 0 && t.time) { const at = new Date(new Date((t.due || '2000-01-01') + 'T' + t.time).getTime() - rm * 6e4); add('rem', '🔔 התראה ' + (rm >= 1440 ? 'יום לפני, ' : '') + String(at.getHours()).padStart(2, '0') + ':' + String(at.getMinutes()).padStart(2, '0')); } else if (+t.remind > 0) add('rem', '🔔 ' + REMS[t.remind]); }
   if (Array.isArray(t.photos) && t.photos.length) add('', t.photos.length === 1 ? 'תמונה' : t.photos.length + ' תמונות');
   if (t.note) { const nn = document.createElement('div'); nn.className = 'tnote'; nn.textContent = t.note; m.after(nn); }
   { const st = cleanSteps(t.steps); if (st.length) add('stc', '☑ ' + st.filter(x => x.d).length + '/' + st.length); const qa = !t.done && quickActs(t); if (qa) m.after(qa); const sl2 = stepsList(t); if (sl2) m.after(sl2); }
@@ -1463,7 +1469,7 @@ function render(){
     }
     for (let i = 0; i < 7; i++) {
       const d = addDays(t0, i), items = open.filter(t => t.due === d);
-      const extra = [shabbat(d), ...datesOn(d).map(e => dateLabel(e, d)), menu[d] ? '🍽 ' + menu[d] : ''].filter(Boolean);
+      const extra = [shabbat(d), urnAt(d) ? '🫖 🔔 מיחם ב-' + urnAt(d) : '', ...datesOn(d).map(e => dateLabel(e, d)), menu[d] ? '🍽 ' + menu[d] : ''].filter(Boolean);
       if (!items.length && !extra.length && i > 0) continue;
       const wrap = document.createElement('div'); if (i === 0) wrap.className = 'todayblock';
       const h = document.createElement('h3'); h.className = 'grp';
@@ -2001,6 +2007,7 @@ function shabbat(iso){
 Object.keys(CITIES).forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; $('sCity').append(o); });
 $('sCity').addEventListener('change', e => change({city: e.target.value}));
 /* ---- התראות: חצי שעה לפני משימה, ומיחם לפני שבת ---- */
+function urnAt(iso){ if (settings.urn === false || parse(iso).getDay() !== 5) return ''; const [lat, lon, off] = CITIES[cityName()], ss = sunUTC(iso, lat, lon, -0.833); return ss ? hhmm(new Date(ss.getTime() - (off + 30) * 6e4)) : ''; }
 function remOf(t){ return +t.remind > 0 ? +t.remind : (t && t.time && settings.rem30 !== false ? 30 : 0); }
 $('sRem30').addEventListener('change', e => change({rem30: e.target.checked}));
 $('sUrn').addEventListener('change', e => change({urn: e.target.checked}));
