@@ -849,6 +849,16 @@ li.done{background:#faf7f0}
 .kmode{background:var(--bg)}
 .toast div{background:var(--navy);color:#fff}
 .toast button{color:#fff}
+
+/* ---- התראות קופצות ---- */
+.alrt{position:fixed;inset:0;z-index:1000;background:rgba(19,33,63,.45);display:grid;place-items:center;padding:20px;backdrop-filter:blur(3px)}
+.alrt .ab{background:linear-gradient(160deg,#fffdf7,#f6ecd4);color:#13213f;border-radius:26px;padding:26px 22px 20px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(19,33,63,.35),inset 0 0 0 2px #d2ad62;animation:apop .25s ease-out}
+.alrt .ai{font-size:54px;line-height:1}
+.alrt h3{font:900 26px/1.25 "Frank Ruhl Libre",Georgia,serif;margin:10px 0 6px;overflow-wrap:anywhere}
+.alrt p{font-size:18px;font-weight:600;margin:0 0 18px;color:#4d5670}
+.alrt button{background:#13213f;color:#fff;border-radius:999px;min-height:52px;padding:0 34px;font:700 18px Heebo,sans-serif;box-shadow:inset 0 -2px 0 #d2ad62}
+@keyframes apop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.alrt .ab{animation:none}}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -938,6 +948,11 @@ li.done{background:#faf7f0}
       <h3 class="sh">זמני שבת</h3>
       <label class="fl">העיר שלכם<select id="sCity"></select></label>
       <p class="small">כניסת השבת וצאתה יופיעו בלוח, בימי שישי ושבת. הזמנים מחושבים בקירוב, בטווח של דקה או שתיים.</p>
+      <h3 class="sh">התראות</h3>
+      <label class="tg"><input type="checkbox" id="sRem30"><span>🔔 התראה חצי שעה לפני כל משימה עם שעה</span></label>
+      <label class="tg"><input type="checkbox" id="sUrn"><span>🫖 התראה להדליק את המיחם חצי שעה לפני כניסת שבת</span></label>
+      <div class="eb"><button class="ghost" type="button" id="notifBtn">🔔 הפעלת התראות במכשיר הזה</button><button class="ghost" type="button" id="notifTest">בדיקת התראה</button></div>
+      <p class="small" id="notifSt"></p>
       <h3 class="sh">אפליקציה בטלפון</h3>
       <button class="ghost" type="button" id="instSet">📲 התקנה במסך הבית</button>
       <h3 class="sh">נתונים</h3>
@@ -1166,7 +1181,7 @@ const CAL = 'Google Calendar', PREVIEW = false;
 let mcp = null, calOn = false, calErr = '', events = {}, calKey = '', calUnsub = null, syncing = false, calTimer = null;
 try { calOn = localStorage.getItem('amsalem-cal') === '1'; } catch(e){}
 const calst = m => { $('calst').textContent = m || ''; };
-const sig = t => [t.title, t.due, t.time, t.repeat, t.who].join('|') + (+t.remind > 0 ? '|r' + t.remind : '');
+const sig = t => [t.title, t.due, t.time, t.repeat, t.who].join('|') + (remOf(t) > 0 ? '|r' + remOf(t) : '');
 const FREQ = {daily:'DAILY', weekly:'WEEKLY', monthly:'MONTHLY'};
 function evTimes(t){
   if (!t.time) return {allDay: true, startTime: t.due + 'T00:00:00', endTime: addDays(t.due, 1) + 'T00:00:00'};
@@ -1177,7 +1192,7 @@ function evTimes(t){
 function evInput(t){
   const o = {summary: t.title, description: 'אמסלם משימות · ' + WHO[t.who] + '\n' + PAGE, timeZone: 'Asia/Jerusalem', ...evTimes(t)};
   if ((t.who === 'her' || t.who === 'both') && settings.calInvite !== false) o.attendees = [{email: herEmail()}];
-  const rm = +t.remind; if (rm > 0) { o.useDefaultReminders = false; o.overrideReminders = [{method: 'popup', minutes: rm}]; }
+  const rm = remOf(t); if (rm > 0) { o.useDefaultReminders = false; o.overrideReminders = [{method: 'popup', minutes: rm}]; }
   if (t.repeat) o.recurrenceData = ['RRULE:FREQ=' + FREQ[t.repeat]];
   return o;
 }
@@ -1257,7 +1272,7 @@ async function syncCal(){
           await write(t.id, {calEventId: id, calSig: sig(t), calRep: t.repeat || ''});
           continue;
         }
-        const o = evInput(t); delete o.attendees; delete o.recurrenceData; if (!(+t.remind > 0)) o.useDefaultReminders = true;
+        const o = evInput(t); delete o.attendees; delete o.recurrenceData; if (!(remOf(t) > 0)) o.useDefaultReminders = true;
         const old = (t.calSig || '').split('|')[4];
         if (t.who !== 'me' && old === 'me') o.addedAttendees = [{email: herEmail()}];
         if (t.who === 'me' && old && old !== 'me') o.removedAttendeeEmails = [herEmail()];
@@ -1868,7 +1883,7 @@ function fillSettings(){
   set('sMe', settings.meName); set('sHer', settings.herName); set('sHerEmail', settings.herEmail || 'shirangueta1988@gmail.com');
   $('sCity').value = cityName(); drawFam();
   set('sMeEmail', settings.meEmail || 'shimonamsale@gmail.com'); set('sPhone', settings.phone);
-  $('sDaily').checked = settings.dailyOn !== false; $('sVoice').checked = settings.voiceReply !== false; $('sWeekly').checked = settings.weeklyOn !== false; $('sInvite').checked = settings.calInvite !== false;
+  $('sDaily').checked = settings.dailyOn !== false; $('sVoice').checked = settings.voiceReply !== false; $('sWeekly').checked = settings.weeklyOn !== false; $('sInvite').checked = settings.calInvite !== false; $('sRem30').checked = settings.rem30 !== false; $('sUrn').checked = settings.urn !== false;
   const box = $('sColors'); box.textContent = '';
   COLORS.forEach(([c, name], i) => {
     const b = document.createElement('button'); b.type = 'button'; b.style.background = c; b.setAttribute('aria-label', name);
@@ -1985,6 +2000,76 @@ function shabbat(iso){
 }
 Object.keys(CITIES).forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; $('sCity').append(o); });
 $('sCity').addEventListener('change', e => change({city: e.target.value}));
+/* ---- התראות: חצי שעה לפני משימה, ומיחם לפני שבת ---- */
+function remOf(t){ return +t.remind > 0 ? +t.remind : (t && t.time && settings.rem30 !== false ? 30 : 0); }
+$('sRem30').addEventListener('change', e => change({rem30: e.target.checked}));
+$('sUrn').addEventListener('change', e => change({urn: e.target.checked}));
+let alertRole = '';
+(async () => {
+  let r = ''; try { r = localStorage.getItem('amsalem-role') || ''; } catch(e){}
+  if (r === 'kids') { alertRole = 'kids'; return; }
+  try { const u = window.claude ? await claude.use('user') : null; alertRole = u && !(await u.isOwner().catch(() => true)) ? 'her' : 'me'; } catch(e){ alertRole = 'me'; }
+})();
+function firstAlert(k){
+  try {
+    const m = JSON.parse(localStorage.getItem('amsalem-alerted') || '{}'); if (m[k]) return false;
+    m[k] = Date.now(); const cut = Date.now() - 3 * 864e5; for (const x in m) if (m[x] < cut) delete m[x];
+    localStorage.setItem('amsalem-alerted', JSON.stringify(m)); return true;
+  } catch(e){ const S = firstAlert.s || (firstAlert.s = new Set()); if (S.has(k)) return false; S.add(k); return true; }
+}
+function chime(){
+  try { const A = window.AudioContext || window.webkitAudioContext; const a = new A(); [0, .28].forEach((d, i) => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = i ? 880 : 660; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.0001, a.currentTime + d); g.gain.exponentialRampToValueAtTime(.25, a.currentTime + d + .02); g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + d + .5); o.start(a.currentTime + d); o.stop(a.currentTime + d + .55); }); } catch(e){}
+}
+function popAlert(key, icon, title, body){
+  if (!firstAlert(key)) return;
+  const w = document.createElement('div'); w.className = 'alrt'; w.setAttribute('role', 'alertdialog'); w.setAttribute('aria-modal', 'true');
+  const b = document.createElement('div'); b.className = 'ab';
+  const i = document.createElement('div'); i.className = 'ai'; i.textContent = icon;
+  const h = document.createElement('h3'); h.textContent = title;
+  const pp = document.createElement('p'); pp.textContent = body;
+  const ok = document.createElement('button'); ok.type = 'button'; ok.textContent = 'הבנתי ✓'; ok.onclick = () => w.remove();
+  b.append(i, h, pp, ok); w.append(b); document.body.append(w); ok.focus();
+  try { navigator.vibrate && navigator.vibrate([300, 150, 300, 150, 300]); } catch(e){}
+  chime();
+  try {
+    if (window.Notification && Notification.permission === 'granted') {
+      const o = {body, tag: key, icon: 'icon-192.png', badge: 'icon-192.png', requireInteraction: true, vibrate: [300, 150, 300]};
+      if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then(r => r.showNotification(icon + ' ' + title, o)).catch(() => {});
+      else new Notification(icon + ' ' + title, o);
+    }
+  } catch(e){}
+}
+function alertTick(){
+  if (PREVIEW || !alertRole || alertRole === 'kids' || !db) return;
+  const now = Date.now();
+  if (settings.rem30 !== false || tasks.some(t => +t.remind > 0)) for (const t of tasks) {
+    if (t.done || !t.due || !t.time) continue;
+    if (t.who && t.who !== 'both' && t.who !== alertRole) continue;
+    const rem = remOf(t); if (!rem) continue;
+    const start = new Date(t.due + 'T' + t.time).getTime(); if (!(start > now)) continue;
+    if (now >= start - rem * 6e4) popAlert('t|' + t.id + '|' + t.due + '|' + t.time, '🔔', t.title, (rem >= 60 ? 'בעוד ' + (REMS[rem] || rem + ' דק׳').replace(' לפני', '') : 'בעוד ' + Math.max(1, Math.round((start - now) / 6e4)) + ' דקות') + ' · ' + t.time);
+  }
+  if (settings.urn !== false) {
+    const t0 = today();
+    if (parse(t0).getDay() === 5) {
+      const [lat, lon, off] = CITIES[cityName()], ss = sunUTC(t0, lat, lon, -0.833);
+      if (ss) { const cand = ss.getTime() - off * 6e4; if (now >= cand - 30 * 6e4 && now < cand) popAlert('urn|' + t0, '🫖', 'להדליק את המיחם', 'שבת נכנסת ב-' + hhmm(new Date(cand)) + ' (' + cityName() + '). שבת שלום!'); }
+    }
+  }
+}
+setInterval(alertTick, 20000); setTimeout(alertTick, 4000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) alertTick(); });
+function notifUi(){
+  const st = $('notifSt'), bt = $('notifBtn');
+  if (!window.Notification) { bt.hidden = true; st.textContent = 'כאן ההתראה קופצת בתוך האפליקציה כשהיא פתוחה. באייפון: מתקינים למסך הבית ופותחים משם, ואז אפשר להפעיל התראות.'; return; }
+  const p = Notification.permission;
+  bt.hidden = p === 'granted';
+  st.textContent = p === 'granted' ? '✓ ההתראות פעילות במכשיר הזה.' : p === 'denied' ? 'ההתראות חסומות. מאפשרים אותן בהגדרות הטלפון, תחת האפליקציה או הדפדפן.' : 'ההתראה תקפוץ גם בתוך האפליקציה. כדי לקבל אותה גם כשהטלפון ברקע, לוחצים כאן.';
+}
+$('notifBtn').addEventListener('click', async () => { try { await Notification.requestPermission(); } catch(e){} notifUi(); });
+notifUi();
+$('notifTest').addEventListener('click', () => popAlert('test|' + Date.now(), '🫖', 'להדליק את המיחם', 'ככה תיראה ההתראה. שבת נכנסת בעוד חצי שעה.'));
+
 /* ---- ימי הולדת ותאריכים ---- */
 let dates = [];
 const KIND = {'יום הולדת': '🎂', 'יום נישואין': '💍', 'אזכרה': '🕯', 'אחר': '⭐'};
