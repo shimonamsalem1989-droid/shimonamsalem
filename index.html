@@ -196,6 +196,23 @@
   });
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+  /* ---- התראות גם כשהאפליקציה סגורה: רישום המכשיר ---- */
+  const b64u = x => { const p = '='.repeat((4 - x.length % 4) % 4), b = atob((x + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+  async function pushSetup(){
+    try {
+      if (!configured || !FAM || !('serviceWorker' in navigator) || !('PushManager' in window) || !window.Notification || Notification.permission !== 'granted') return;
+      const reg = await navigator.serviceWorker.ready, db = await getDb(); if (!db) return;
+      const m = await db.doc('meta/push').get(); const pk = m.exists && (m.data() || {}).publicKey; if (!pk) return;
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64u(pk)});
+      let id = LS.get('amsalem-dev'); if (!id) { id = 'd' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36); LS.set('amsalem-dev', id); }
+      await db.doc('devices/' + id).set({sub: JSON.parse(JSON.stringify(sub)), role: role(), ua: navigator.userAgent.slice(0, 120), updated: Date.now()});
+      const st = document.getElementById('notifSt'); if (st) st.textContent = '✓ ההתראות פעילות במכשיר הזה, גם כשהאפליקציה סגורה.';
+    } catch(e){ console.warn('push', e); }
+  }
+  setTimeout(pushSetup, 3000);
+  document.addEventListener('click', e => { if (e.target && e.target.closest && e.target.closest('#notifBtn')) { let n = 0; const iv = setInterval(() => { n++; if (window.Notification && Notification.permission === 'granted') { clearInterval(iv); pushSetup(); } else if (n > 40 || (window.Notification && Notification.permission === 'denied')) clearInterval(iv); }, 1500); } }, true);
 })();
 
 </script>
