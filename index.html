@@ -767,6 +767,56 @@ body:has(.kmode:not([hidden])) .toast{z-index:950;padding-bottom:calc(16px + env
 .kids .kreq button{min-height:32px;padding:0 10px;border-radius:999px;font:600 13px Heebo,sans-serif;border:0}
 .kids .kreq .y{background:var(--navy,#0c1a36);color:#fff}
 .kids .kreq .n{background:transparent;color:#5c4500}
+/* ---- זהב וניגודיות: שכבה אחרונה ---- */
+:root{--gold:light-dark(#9a7633,#dcbc78);--gold2:light-dark(#c9a45c,#e8cf98);--goldsoft:light-dark(#f7f0e1,#2a2416);--ink:light-dark(#08112a,#f6f8fd);--mute:light-dark(#3f4a63,#c3cbdc);--line:light-dark(#dfe3ec,#263453);--card:light-dark(#f5f6f9,#101b31);--bg:light-dark(#ffffff,#08101f)}
+body{font-size:17px;line-height:1.6;color:var(--ink);font-weight:450}
+.top{box-shadow:inset 0 -3px 0 var(--gold2),0 6px 20px rgba(8,17,42,.18)}
+h1{font-weight:900;letter-spacing:.015em;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.tagline{color:var(--gold2);font-size:14px;font-weight:500;letter-spacing:.12em}
+#count{color:#e7ecf6;font-weight:500;font-size:16px}
+.logo{border:1.5px solid var(--gold2)}
+.share,#gear{border-color:var(--gold2);color:#fff;font-weight:600}
+.share:hover,#gear:hover{background:rgba(220,188,120,.14);border-color:var(--gold2)}
+#t{font-size:19px;font-weight:500;color:var(--ink);border:1.5px solid var(--line)}
+#t::placeholder{color:var(--mute);opacity:1}
+#t:focus{border-color:var(--gold)}
+input:focus,select:focus,button:focus-visible,.tt:focus-visible{outline-color:var(--gold)}
+.go{font-weight:700;font-size:17px;box-shadow:inset 0 -2px 0 var(--gold2)}
+.mic{box-shadow:0 0 0 2px var(--gold2)}
+.saynote,.vhint,.status{color:var(--mute);font-size:15px}
+.more-l{color:var(--ink);font-size:15px;font-weight:600}
+.who button{color:var(--mute);font-weight:600;font-size:16px}
+.who button[aria-pressed=true]{color:var(--navy);box-shadow:0 1px 3px rgba(8,17,42,.18),inset 0 -2px 0 var(--gold2)}
+.grp{font-size:24px;font-weight:900;color:var(--ink);padding-bottom:6px;border-bottom:2px solid var(--gold2)}
+.grp small{font-size:14px;font-weight:700;color:var(--ink);background:var(--goldsoft)}
+.grp.late{border-bottom-color:var(--warn)}
+li.task{border:1px solid var(--line);border-inline-start:4px solid var(--gold2);box-shadow:0 1px 3px rgba(8,17,42,.07)}
+li.done{border-inline-start-color:var(--ok)}
+.tt{font-size:19px;font-weight:700;color:var(--ink);line-height:1.4}
+li.done .tt{color:var(--mute);font-weight:500}
+.meta{font-size:15px;color:var(--mute);font-weight:500}
+.tag{font-size:14px;font-weight:700;color:var(--ink);background:var(--goldsoft);border-color:var(--gold2)}
+.rep{color:var(--red);font-weight:700}
+.lateTxt{font-weight:800}
+.chk{border-width:2px;border-color:var(--gold);width:30px;height:30px}
+.edbtn{color:var(--ink);font-weight:600}
+.empty{color:var(--mute);font-size:17px}
+.empty b{font-size:26px;color:var(--ink)}
+.mhead h3{font-size:28px;font-weight:900}
+.mgrid .dow{color:var(--ink);font-size:14px;font-weight:700}
+.day .n{font-size:15px;font-weight:800}
+.day.today .n{box-shadow:0 0 0 2px var(--gold2)}
+.chip{font-size:13px;font-weight:600}
+.extra h2,.dayp h3,.brain h2,.bhead h3,.mh h3,.rcard h3,.icat h3,.closeday h3,.dochead h3,.instcard h3{color:var(--ink);font-weight:900}
+.extra p{color:var(--mute);font-size:15px}
+details>summary{color:var(--ink);font-weight:700;font-size:17px}
+.nextcard{box-shadow:0 10px 26px rgba(8,17,42,.25),inset 0 0 0 1px rgba(220,188,120,.45)}
+.nextcard h3{font-weight:900;color:#fff}
+.nextcard .big{box-shadow:inset 0 -2px 0 var(--gold2)}
+.btotal{box-shadow:inset 0 0 0 1px rgba(220,188,120,.45)}
+.reply{font-size:17px;color:var(--ink)}
+.toast div{font-size:16px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.25),inset 0 -2px 0 var(--gold2)}
+label{color:var(--ink)}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
