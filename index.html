@@ -817,6 +817,38 @@ details>summary{color:var(--ink);font-weight:700;font-size:17px}
 .reply{font-size:17px;color:var(--ink)}
 .toast div{font-size:16px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.25),inset 0 -2px 0 var(--gold2)}
 label{color:var(--ink)}
+/* ---- שנהב וזהב: בהיר ויוקרתי ---- */
+:root,:root[data-theme=dark]{color-scheme:light;--bg:#fbf8f1;--card:#ffffff;--ink:#13213f;--mute:#4d5670;--line:#ebe2cf;--chip:#f6efe0;--bluechip:#f3ecdc;--gold:#9c7426;--gold2:#d2ad62;--goldsoft:#f8f0dd;--navy:#13213f;--navy2:#24365f;--silver:#8a7444;--red:#23407e;--soft:0 1px 2px rgba(80,60,20,.05),0 6px 18px rgba(80,60,20,.06)}
+body{background:radial-gradient(1200px 500px at 50% -120px,#fffdf7,transparent),var(--bg)}
+.top{background:linear-gradient(180deg,#fffefa,#f7f0e0);color:var(--ink);box-shadow:inset 0 -2px 0 var(--gold2),0 4px 16px rgba(80,60,20,.08)}
+h1{color:var(--ink);text-shadow:none}
+.tagline{color:var(--gold)}
+#count{color:var(--mute)}
+.logo{background:#fff;border:1.5px solid var(--gold2);color:var(--ink);box-shadow:0 2px 8px rgba(80,60,20,.12)}
+.share,#gear{color:var(--ink);background:#fff;border:1.5px solid var(--gold2)}
+.share:hover,#gear:hover{background:var(--goldsoft);border-color:var(--gold)}
+.share svg{color:var(--gold)}
+.say{background:#fff;border:1px solid var(--line)}
+#t{background:#fffdf8}
+.who{background:#fff;border:1px solid var(--line)}
+.who button[aria-pressed=true]{background:var(--goldsoft);color:var(--ink)}
+li.task{background:#fff}
+li.done{background:#faf7f0}
+.nextcard,.btotal{background:linear-gradient(160deg,#fffaf0,#f3e6c8);color:var(--ink);box-shadow:0 8px 22px rgba(80,60,20,.12),inset 0 0 0 1.5px var(--gold2)}
+.nextcard h3{color:var(--ink)}
+.nextcard small,.nextcard .nm{color:var(--gold)}
+.nextcard .big{background:var(--navy);color:#fff}
+.nextcard .later{color:var(--ink);border-color:var(--gold2);background:#fff}
+.nextcard .qa a{background:#fff;color:var(--ink);border-color:var(--gold2)}
+.mgrid,.extra,.kmode .kme{background:#fff}
+.mgrid .dow{background:var(--goldsoft)}
+.day{background:#fff}
+.day.off{background:#faf7f0}
+.day:hover{background:var(--goldsoft)}
+.tabbar{background:rgba(255,253,247,.96);border-top:1.5px solid var(--gold2);backdrop-filter:blur(8px)}
+.kmode{background:var(--bg)}
+.toast div{background:var(--navy);color:#fff}
+.toast button{color:#fff}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
