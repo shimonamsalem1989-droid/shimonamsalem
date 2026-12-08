@@ -863,6 +863,19 @@ li.done{background:#faf7f0}
 .chip .bell{font-size:.9em}
 .meta .rem{color:#9c7426;font-weight:700}
 @media(max-width:560px){.day .chip.urn{display:block;font-size:0;background:none;box-shadow:none;padding:0;line-height:1}.day .chip.urn::before{content:'🫖';font-size:15px}}
+
+/* ---- עריכה בכל מקום ---- */
+.edx{background:transparent;border:1px solid var(--line,#ebe2cf);color:var(--ink);border-radius:999px;min-height:34px;min-width:34px;padding:0 8px;font-size:15px;line-height:1;flex:none}
+.edx:hover{background:var(--goldsoft,#f8f0dd);border-color:var(--gold2,#d2ad62)}
+.mem .edx,.pz .edx{min-height:26px;min-width:26px;padding:0 5px;font-size:12px;border:0}
+.edp .ab{text-align:start;display:grid;gap:12px;max-height:90vh;overflow-y:auto}
+.edp h3{margin:0;font-size:22px}
+.edp .fl{color:#13213f;font-size:15px}
+.edp input,.edp select{background:#fff;color:#13213f;font-size:17px}
+.edp .eb{margin-top:4px}
+.edp .eb button{min-height:48px;padding:0 22px;font-size:17px}
+.edp .eb .ghost{background:#fff;color:#13213f;box-shadow:none;border:1px solid #ebe2cf}
+.edp .eb .danger{background:#fff;color:#b3261e;box-shadow:none;border:1px solid #b3261e;margin-inline-start:auto}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -1826,7 +1839,7 @@ function renderShop(){
     const sp = document.createElement('span'); sp.textContent = it.name; { const pr = priceOf(it.name); if (pr && pr.last > 0) { const pe = document.createElement('span'); pe.className = 'price'; pe.textContent = '₪' + (+pr.last).toFixed(2) + (pr.store ? ' · ' + pr.store : ''); sp.append(pe); } }
     const x = document.createElement('button'); x.type = 'button'; x.className = 'del'; x.textContent = '×'; x.setAttribute('aria-label', 'מחיקה: ' + it.name);
     x.onclick = async () => { const {id, ...old} = it; try { await db.collection('shop').doc(id).delete(); toast('נמחק מהרשימה', () => db.collection('shop').doc(id).set(old)); } catch(e){ status('המחיקה נכשלה'); } };
-    li.append(chk, sp, x); ul.append(li);
+    li.append(chk, sp, edBtn(it.name, () => editPop('פריט ברשימת הקניות', [{label: 'מה לקנות', value: it.name, max: 80}], ([n]) => n ? upd('shop', it.id, {name: n.slice(0, 80)}) : false)), x); ul.append(li);
   });
   const open = items.filter(i => !i.done), got = items.filter(i => i.done);
   $('shopEmpty').hidden = items.length > 0;
@@ -1983,6 +1996,32 @@ document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
   window.scrollTo({top: 0, behavior: 'smooth'});
 });
 
+
+/* ---- חלון עריכה כללי ---- */
+function editPop(title, fields, onSave, onDelete){
+  const w = document.createElement('div'); w.className = 'alrt edp'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
+  const f = document.createElement('form'); f.className = 'ab'; f.autocomplete = 'off';
+  const h = document.createElement('h3'); h.textContent = '✏️ ' + title; f.append(h);
+  const ins = fields.map(fd => {
+    const l = document.createElement('label'); l.className = fd.type === 'check' ? 'tg' : 'fl'; let i;
+    if (fd.type === 'select') { i = document.createElement('select'); fd.options.forEach(o => { const op = document.createElement('option'); const [v, t] = Array.isArray(o) ? o : [o, o]; op.value = v; op.textContent = t; i.append(op); }); i.value = fd.value == null ? '' : fd.value; }
+    else { i = document.createElement('input'); i.type = fd.type === 'check' ? 'checkbox' : (fd.type || 'text'); if (fd.type === 'check') i.checked = !!fd.value; else i.value = fd.value == null ? '' : fd.value; if (fd.max) i.maxLength = fd.max; if (fd.type === 'number') { i.step = 'any'; i.inputMode = 'decimal'; } }
+    if (fd.type === 'check') { const sp = document.createElement('span'); sp.textContent = fd.label; l.append(i, sp); } else l.append(fd.label, i);
+    f.append(l); return i;
+  });
+  const eb = document.createElement('div'); eb.className = 'eb';
+  const ok = document.createElement('button'); ok.type = 'submit'; ok.className = 'ok'; ok.textContent = 'שמירה';
+  const cn = document.createElement('button'); cn.type = 'button'; cn.className = 'ghost'; cn.textContent = 'ביטול'; cn.onclick = () => w.remove();
+  eb.append(ok, cn);
+  if (onDelete) { const dl = document.createElement('button'); dl.type = 'button'; dl.className = 'danger'; dl.textContent = 'מחיקה'; dl.onclick = async () => { w.remove(); await onDelete(); }; eb.append(dl); }
+  f.append(eb);
+  f.onsubmit = async e => { e.preventDefault(); const vals = ins.map((i, k) => fields[k].type === 'check' ? i.checked : i.value.trim()); ok.disabled = true; let r; try { r = await onSave(vals); } catch(err){ r = false; } if (r === false) { ok.disabled = false; return; } w.remove(); render(); };
+  w.onclick = e => { if (e.target === w) w.remove(); };
+  w.addEventListener('keydown', e => { if (e.key === 'Escape') w.remove(); });
+  w.append(f); document.body.append(w); setTimeout(() => ins[0] && ins[0].focus(), 60);
+}
+function edBtn(label, fn){ const b = document.createElement('button'); b.type = 'button'; b.className = 'edx'; b.textContent = '✏️'; b.title = 'עריכה'; b.setAttribute('aria-label', 'עריכה: ' + label); b.onclick = e => { e.stopPropagation(); e.preventDefault(); fn(); }; return b; }
+async function upd(col, id, patch){ if (!db) return false; try { await db.collection(col).doc(id).update(patch); toast('נשמר ✓'); return true; } catch(e){ status('השמירה נכשלה'); return false; } }
 /* ---- זמני שבת ---- */
 const CITIES = {'ירושלים':[31.778,35.235,40],'תל אביב':[32.085,34.781,18],'חיפה':[32.794,34.989,30],'באר שבע':[31.252,34.791,18],'אשדוד':[31.804,34.655,18],'אשקלון':[31.668,34.571,18],'נתיבות':[31.42,34.59,18],'שדרות':[31.525,34.596,18],'אופקים':[31.314,34.62,18],'קריית גת':[31.61,34.764,18],'רחובות':[31.894,34.811,18],'ראשון לציון':[31.969,34.804,18],'פתח תקווה':[32.087,34.887,18],'בני ברק':[32.083,34.833,18],'נתניה':[32.321,34.853,18],'מודיעין':[31.898,35.01,18],'טבריה':[32.795,35.531,18],'צפת':[32.965,35.496,18],'אילת':[29.558,34.952,18]};
 const RAD = Math.PI / 180;
@@ -2100,7 +2139,7 @@ function renderDates(){
     tx.append(b, sm);
     const x = document.createElement('button'); x.type = 'button'; x.className = 'del'; x.textContent = '×'; x.setAttribute('aria-label', 'מחיקה: ' + e.name);
     x.onclick = async () => { const {id, ...old} = e; try { await db.collection('dates').doc(id).delete(); toast('התאריך נמחק', () => db.collection('dates').doc(id).set(old)); } catch(err){ status('המחיקה נכשלה'); } };
-    li.append(tx, x); ul.append(li);
+    li.append(tx, edBtn(e.name, () => editPop('תאריך חשוב', [{label: 'שם', value: e.name, max: 40}, {label: 'סוג', type: 'select', options: Object.keys(KIND), value: e.kind}, {label: 'תאריך', type: 'date', value: (e.year ? String(e.year).padStart(4, '0') : '2000') + '-' + e.md}, {label: 'לפי הלוח העברי', type: 'check', value: e.hebrew}], ([n, k, dt, hb]) => { if (!n || !okDate(dt)) return false; const h = heb(dt); return upd('dates', e.id, {name: n.slice(0, 40), kind: KIND[k] ? k : 'אחר', md: dt.slice(5), year: +dt.slice(0, 4), hebrew: !!hb, hm: h.m, hd: h.day, hyear: h.y}); })), x); ul.append(li);
   });
 }
 async function addDate(x){
@@ -2142,7 +2181,7 @@ $('goalBtn').onclick = () => {
 /* ---- בני משפחה ---- */
 function drawFam(){
   const box = $('famList'); if (!box) return; box.textContent = '';
-  members().forEach(m => { const sp = document.createElement('span'); sp.className = 'mem'; sp.style.setProperty('--mc', m.color); const i = document.createElement('i'); const n = document.createElement('span'); n.textContent = m.name; const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'הסרת ' + m.name); x.onclick = () => change({members: members().filter(y => y.id !== m.id)}); sp.append(i, n, x); box.append(sp); });
+  members().forEach(m => { const sp = document.createElement('span'); sp.className = 'mem'; sp.style.setProperty('--mc', m.color); const i = document.createElement('i'); const n = document.createElement('span'); n.textContent = m.name; const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'הסרת ' + m.name); x.onclick = () => change({members: members().filter(y => y.id !== m.id)}); sp.append(i, n, edBtn(m.name, () => editPop('שם בן/בת משפחה', [{label: 'שם', value: m.name, max: 20}], ([v]) => { if (!v) return false; change({members: members().map(y => y.id === m.id ? {...y, name: v.slice(0, 20)} : y)}); return true; })), x); box.append(sp); });
 }
 $('famAdd').onclick = () => {
   const name = $('famName').value.trim().slice(0, 20); if (!name) return;
@@ -2170,7 +2209,7 @@ function renderInfo(){
       cp.onclick = async () => { try { await navigator.clipboard.writeText(String(x.value)); cp.textContent = 'הועתק ✓'; } catch(e){ cp.textContent = 'לא הועתק'; } setTimeout(() => cp.textContent = 'העתקה', 1800); };
       const del = document.createElement('button'); del.type = 'button'; del.className = 'del'; del.textContent = '×'; del.setAttribute('aria-label', 'מחיקה: ' + x.title);
       del.onclick = async () => { const {id, ...old} = x; try { await db.collection('info').doc(id).delete(); toast('נמחק', () => db.collection('info').doc(id).set(old)); } catch(e){ status('המחיקה נכשלה'); } };
-      r.append(tx, cp, del); sec.append(r);
+      r.append(tx, cp, edBtn(x.title, () => editPop('לוח המידע', [{label: 'כותרת', value: x.title, max: 50}, {label: 'תוכן', value: x.value, max: 300}, {label: 'קטגוריה', type: 'select', options: ICATS, value: x.cat || '📝 כללי'}], ([t, v, c]) => t && v ? upd('info', x.id, {title: t.slice(0, 50), value: v.slice(0, 300), cat: ICATS.includes(c) ? c : '📝 כללי'}) : false)), del); sec.append(r);
     });
     box.append(sec);
   });
@@ -2318,7 +2357,7 @@ function renderDocs(){
     ex.textContent = n === null ? '' : n < 0 ? 'פג תוקף' : n === 0 ? 'פג היום' : n <= 60 ? 'בעוד ' + n + ' ימים' : 'בעוד ' + Math.round(n / 30) + ' חודשים';
     const del = document.createElement('button'); del.type = 'button'; del.className = 'del'; del.textContent = '×'; del.setAttribute('aria-label', 'מחיקה: ' + d.title);
     del.onclick = async () => { const {id, ...old} = d; try { await db.collection('docs').doc(id).delete(); toast('המסמך נמחק', () => db.collection('docs').doc(id).set(old)); } catch(e){ status('המחיקה נכשלה'); } };
-    li.append(tx, ex, del); ul.append(li);
+    li.append(tx, ex, edBtn(d.title, () => editPop('מסמך', [{label: 'שם המסמך', value: d.title, max: 60}, {label: 'סוג', type: 'select', options: DKINDS, value: d.kind || '📄 אחר'}, {label: 'בתוקף עד', type: 'date', value: d.expiry}, {label: 'של מי', value: d.owner || '', max: 40}], async ([t, k, ex2, o]) => { const e2 = okDate(ex2); if (!t || !e2) return false; const ok = await upd('docs', d.id, {title: t.slice(0, 60), kind: DKINDS.includes(k) ? k : '📄 אחר', expiry: e2, owner: o.slice(0, 40)}); if (ok && d.taskId && tasks.some(q => q.id === d.taskId && !q.done)) { const t0 = today(), rm = addDays(e2, -30); await write(d.taskId, {title: 'לחדש: ' + t.slice(0, 60), due: rm < t0 ? t0 : rm, note: 'בתוקף עד ' + fmtFull(e2)}); } return ok; })), del); ul.append(li);
   });
 }
 async function addDocument(x){
@@ -2548,6 +2587,7 @@ function renderKids(t0){
       if (t.kidDone) { b.className = 'pend'; b.textContent = '⏳ ' + t.title + late; b.setAttribute('aria-label', 'מחכה לאישור. לחיצה מבטלת: ' + t.title); b.onclick = () => write(t.id, {kidDone: false}); }
       else { b.textContent = '◯ ' + t.title + late; b.setAttribute('aria-label', m.name + ' סיימה: ' + t.title); b.onclick = () => parent ? kidApprove(t) : write(t.id, {kidDone: true, kidDoneAt: Date.now()}).then(() => toast('נשלח לאישור של ' + WHO.me + ' ⏳', () => write(t.id, {kidDone: false}))); }
       kc.append(b);
+      if (parent) kc.append(edBtn(t.title, () => editPop('מטלה של ' + m.name, [{label: 'מה צריך לעשות', value: t.title, max: 200}, {label: 'חוזר', type: 'select', options: [['', 'פעם אחת'], ...Object.entries(REP)], value: t.repeat || ''}], async ([v, r]) => { if (!v) return false; await write(t.id, {title: v.slice(0, 200), repeat: REP[r] ? r : ''}); return true; }, async () => { const u = await removeTask(t); if (u) toast('המטלה נמחקה', u); })));
     });
     did.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.className = 'dn'; b.textContent = '⭐ ' + t.title; b.disabled = !parent; if (parent) { b.setAttribute('aria-label', 'ביטול הכוכב: ' + t.title); b.onclick = () => write(t.id, {done: false, doneAt: null, kidOk: false}); } kc.append(b); });
     if (parent) { const ab = document.createElement('button'); ab.type = 'button'; ab.className = 'add'; ab.textContent = '+ מטלה'; ab.onclick = () => { kidAdd = kidAdd === m.id ? '' : m.id; render(); setTimeout(() => { const i = box.querySelector('.kadd input'); if (i) i.focus(); }, 0); }; kc.append(ab); }
@@ -2633,7 +2673,7 @@ function drawRewardReqs(box, parent){
 function drawPrizeEditor(box){
   const w = document.createElement('div'); w.className = 'kshop';
   const h = document.createElement('h4'); h.textContent = '🛍 חנות הפרסים (כמה כוכבים עולה כל פרס)'; w.append(h);
-  prizes().forEach((p, i) => { const sp = document.createElement('span'); sp.className = 'pz'; sp.append(p.t + ' · ' + p.c + ' ⭐'); const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'הסרת ' + p.t); x.onclick = () => { saveSettings({kidPrizes: prizes().filter((_, j) => j !== i)}); render(); }; sp.append(x); w.append(sp); });
+  prizes().forEach((p, i) => { const sp = document.createElement('span'); sp.className = 'pz'; sp.append(p.t + ' · ' + p.c + ' ⭐'); const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'הסרת ' + p.t); x.onclick = () => { saveSettings({kidPrizes: prizes().filter((_, j) => j !== i)}); render(); }; sp.append(edBtn(p.t, () => editPop('פרס', [{label: 'שם הפרס', value: p.t, max: 40}, {label: 'כמה כוכבים', type: 'number', value: p.c}], ([t, c]) => { const n = Math.round(+c || 0); if (!t || n < 1) return false; saveSettings({kidPrizes: prizes().map((q, j) => j === i ? {t: t.slice(0, 40), c: Math.min(999, n)} : q)}); return true; })), x); w.append(sp); });
   const f = document.createElement('form'); f.autocomplete = 'off';
   const ti = document.createElement('input'); ti.placeholder = 'פרס חדש (למשל: גלידה)'; ti.maxLength = 40; ti.setAttribute('aria-label', 'שם הפרס');
   const ci = document.createElement('input'); ci.type = 'number'; ci.min = '1'; ci.max = '999'; ci.inputMode = 'numeric'; ci.placeholder = '⭐'; ci.setAttribute('aria-label', 'מחיר בכוכבים');
@@ -2738,7 +2778,7 @@ function renderBudget(){
     const a = document.createElement('span'); a.className = 'amt'; a.textContent = nis(+x.amount || 0);
     const del = document.createElement('button'); del.type = 'button'; del.className = 'del'; del.textContent = '×'; del.setAttribute('aria-label', 'מחיקת ההוצאה');
     del.onclick = async () => { const {id, ...old} = x; try { await db.collection('expenses').doc(id).delete(); toast('ההוצאה נמחקה', () => db.collection('expenses').doc(id).set(old)); } catch(e){ status('המחיקה נכשלה'); } };
-    li.append(d, a, del); ul.append(li);
+    li.append(d, a, edBtn(x.note || x.cat, () => editPop('הוצאה', [{label: 'סכום (₪)', type: 'number', value: x.amount}, {label: 'קטגוריה', type: 'select', options: CATS, value: x.cat || 'אחר'}, {label: 'פירוט', value: x.note || '', max: 80}, {label: 'תאריך', type: 'date', value: x.date}], ([am, c, n, dt]) => { const v = Math.round((+am || 0) * 100) / 100; if (!(v > 0)) return false; return upd('expenses', x.id, {amount: v, cat: CATS.includes(c) ? c : 'אחר', note: n.slice(0, 80), date: okDate(dt) || x.date}); })), del); ul.append(li);
   });
   $('bEmpty').hidden = list.length > 0;
   renderInsights();
