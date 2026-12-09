@@ -949,6 +949,34 @@ li.done{background:#faf7f0}
 .smode .sit small{font-size:14px;color:#9c7426;font-weight:600;margin-inline-start:auto}
 .smode .sfin{text-align:center;font:800 22px Heebo,sans-serif;color:#1f9d55;margin:22px 0}
 .smode .sclr{display:block;margin:16px auto 0;background:transparent;color:#4d5670;border:1px solid #ebe2cf;border-radius:999px;min-height:44px;padding:0 18px;font:600 15px Heebo,sans-serif}
+
+/* ---- 👟 אתגר צעדים ---- */
+.stepc{background:#fff;border-radius:22px;padding:14px 16px;margin-top:16px;box-shadow:0 6px 18px rgba(80,60,20,.07),inset 0 0 0 1.5px #d2ad62}
+.stepc .sch{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;background:none;padding:0;min-height:40px;color:#13213f;text-align:start}
+.stepc .sch b{font:900 21px "Frank Ruhl Libre",Georgia,serif}
+.stepc .sch span{font:700 14px Heebo,sans-serif;color:#9c7426}
+.stepc .srow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #f0e9da}
+.stepc .srow:last-of-type{border-bottom:0}
+.stepc .sn{font:700 17px Heebo,sans-serif;color:#13213f;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.stepc .sn i{width:10px;height:10px;border-radius:50%;background:var(--mc,#13213f);flex:none}
+.stepc .sv{font:800 18px Heebo,sans-serif;color:#13213f;white-space:nowrap}
+.stepc .sv small{font-size:13px;color:#9c7426;font-weight:700}
+.stepc .sbar{grid-column:1/-1;height:8px;border-radius:99px;background:#f3ecdc;overflow:hidden}
+.stepc .sbar div{height:100%;background:var(--mc,#13213f);border-radius:99px;transition:width .4s}
+.stepc .sbar.ok div{background:linear-gradient(90deg,#d2ad62,#9c7426)}
+.stepc .sadd{background:#13213f;color:#fff;border-radius:999px;min-height:38px;padding:0 14px;font:700 14px Heebo,sans-serif}
+.stepc .sadd.has{background:#fff;color:#13213f;border:1px solid #ebe2cf}
+.stepc h4{font:800 16px Heebo,sans-serif;color:#13213f;margin:14px 0 6px}
+.stepc .swk{display:grid;gap:4px}
+.stepc .swk div{display:flex;justify-content:space-between;font:600 16px Heebo,sans-serif;color:#13213f}
+.stepc .swk div b{font-weight:800}
+.stepc .schart{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:110px;margin-top:6px}
+.stepc .schart div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px;font:600 11px Heebo,sans-serif;color:#4d5670}
+.stepc .schart i{display:block;width:100%;max-width:34px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#d2ad62,#9c7426);min-height:3px}
+.stepc .schart div.t i{background:linear-gradient(180deg,#24365f,#13213f)}
+.stepc .stip{font-size:13px;color:#4d5670;margin:10px 0 0}
+.stepc .sft{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.stepc .sft button{background:transparent;color:#4d5670;border:1px solid #ebe2cf;border-radius:999px;min-height:36px;padding:0 14px;font:600 14px Heebo,sans-serif}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -998,6 +1026,7 @@ li.done{background:#faf7f0}
   <div class="nextcard" id="nextCard" hidden></div>
   <div class="shab" id="shabCard" hidden></div>
   <div class="kids" id="kidsCard" hidden></div>
+  <div class="stepc" id="stepCard" hidden></div>
   <div class="smode" id="supMode" hidden></div>
   <div class="kmode" id="kidsMode" hidden></div>
   <div class="instbar" id="instBar" hidden><span>📲 להוסיף את אמסלם משימות למסך הבית, כמו אפליקציה?</span><button type="button" id="instHow">איך?</button><button type="button" class="x" id="instX" aria-label="סגירה">×</button></div>
@@ -1042,6 +1071,7 @@ li.done{background:#faf7f0}
       <p class="small">כניסת השבת וצאתה יופיעו בלוח, בימי שישי ושבת. הזמנים מחושבים בקירוב, בטווח של דקה או שתיים.</p>
       <h3 class="sh">התראות</h3>
       <label class="tg"><input type="checkbox" id="sRem30"><span>🔔 התראה חצי שעה לפני כל משימה עם שעה</span></label>
+      <label class="tg"><input type="checkbox" id="sSteps"><span>👟 אתגר צעדים משפחתי במסך הראשי</span></label>
       <label class="tg"><input type="checkbox" id="sShab"><span>🕯 צ'קליסט הכנות לשבת בימי חמישי ושישי</span></label>
       <label class="tg"><input type="checkbox" id="sUrn"><span>🫖 התראה להדליק את המיחם חצי שעה לפני כניסת שבת</span></label>
       <div class="eb"><button class="ghost" type="button" id="notifBtn">🔔 הפעלת התראות במכשיר הזה</button><button class="ghost" type="button" id="notifTest">בדיקת התראה</button></div>
@@ -1593,7 +1623,7 @@ function render(){
   $('shop').hidden = view !== 'shop'; $('calbar').style.display = view === 'shop' ? 'none' : '';
   if (view === 'shop') { renderMenu(); showReceiptUi(); $('month').hidden = true; $('list').hidden = true; $('empty').hidden = true; $('doneBox').hidden = true; renderShop(); updateWa(); return; }
   { const und = tasks.filter(t => !t.done && !t.due); $('planBar').hidden = !und.length || !(view === 'list' || view === 'month'); $('planInfo').textContent = und.length ? (und.length === 1 ? 'משימה אחת בלי תאריך' : und.length + ' משימות בלי תאריך') : ''; }
-  renderNext(tasks.filter(t => !t.done && mine(t)), t0); renderClose(tasks.filter(t => !t.done && mine(t) && t.due === t0), t0); renderKids(t0); renderShab(t0); autoClose(t0);
+  renderNext(tasks.filter(t => !t.done && mine(t)), t0); renderClose(tasks.filter(t => !t.done && mine(t) && t.due === t0), t0); renderKids(t0); renderShab(t0); renderSteps(t0); autoClose(t0);
   renderLate(tasks.filter(t => !t.done && mine(t) && t.due && t.due < t0), t0);
   const isM = view === 'month';
   $('month').hidden = !isM; $('list').hidden = false;
@@ -1979,7 +2009,7 @@ function fillSettings(){
   set('sMe', settings.meName); set('sHer', settings.herName); set('sHerEmail', settings.herEmail || 'shirangueta1988@gmail.com');
   $('sCity').value = cityName(); drawFam();
   set('sMeEmail', settings.meEmail || 'shimonamsale@gmail.com'); set('sPhone', settings.phone);
-  $('sDaily').checked = settings.dailyOn !== false; $('sVoice').checked = settings.voiceReply !== false; $('sWeekly').checked = settings.weeklyOn !== false; $('sInvite').checked = settings.calInvite !== false; $('sRem30').checked = settings.rem30 !== false; $('sUrn').checked = settings.urn !== false; $('sShab').checked = settings.shabOn !== false;
+  $('sDaily').checked = settings.dailyOn !== false; $('sVoice').checked = settings.voiceReply !== false; $('sWeekly').checked = settings.weeklyOn !== false; $('sInvite').checked = settings.calInvite !== false; $('sRem30').checked = settings.rem30 !== false; $('sUrn').checked = settings.urn !== false; $('sShab').checked = settings.shabOn !== false; $('sSteps').checked = settings.stepsOn !== false;
   const box = $('sColors'); box.textContent = '';
   COLORS.forEach(([c, name], i) => {
     const b = document.createElement('button'); b.type = 'button'; b.style.background = c; b.setAttribute('aria-label', name);
@@ -2218,6 +2248,69 @@ function renderSuper(){
   if (got.length) { const hh = document.createElement('div'); hh.className = 'sdep'; hh.textContent = '✅ בעגלה'; const c = document.createElement('small'); c.textContent = got.length; hh.append(c); inn.append(hh); got.forEach(it => inn.append(mk(it))); }
   if (got.length && !open.length) { const c = document.createElement('button'); c.type = 'button'; c.className = 'sclr'; c.textContent = 'ניקוי הרשימה וסיום'; c.onclick = () => { $('shopClear').click(); supClose(); }; inn.append(c); }
   box.scrollTop = y0;
+}
+
+/* ---- 👟 אתגר צעדים משפחתי ---- */
+let stepsData = [], stepsPruned = false;
+$('sSteps').addEventListener('change', e => change({stepsOn: e.target.checked}));
+const stepGoal = () => Math.max(1000, Math.min(50000, +settings.stepGoal || 8000));
+const stepPeople = () => [{id: 'me', name: WHO.me, color: '#13213f'}, {id: 'her', name: WHO.her, color: '#c2577a'}, ...members().filter(m => !(settings.stepKids || []).includes('x' + m.id))];
+function stepsOf(who, d){ const x = stepsData.find(r => r.who === who && r.date === d); return x ? +x.n || 0 : 0; }
+function stepsPrune(){ if (stepsPruned || !db || PREVIEW) return; stepsPruned = true; const cut = addDays(today(), -120); stepsData.filter(r => r.date && r.date < cut).forEach(r => db.collection('steps').doc(r.id).delete().catch(() => {})); }
+async function stepsSet(who, d, n){
+  if (!db) return false; n = Math.max(0, Math.min(150000, Math.round(+n || 0)));
+  const id = d + '_' + who, before = stepsOf(who, d), g = stepGoal();
+  try { if (n) await db.collection('steps').doc(id).set({who, date: d, n, at: Date.now()}); else await db.collection('steps').doc(id).delete(); } catch(e){ status('השמירה נכשלה'); return false; }
+  if (PREVIEW) { stepsData = stepsData.filter(r => r.id !== id); if (n) stepsData.push({id, who, date: d, n}); }
+  const p = stepPeople().find(x => x.id === who);
+  toast(n >= g && before < g ? '🎉 ' + (p ? p.name : '') + ' עבר/ה את היעד היומי!' : 'נשמר: ' + n.toLocaleString('he-IL') + ' צעדים');
+  return true;
+}
+function stepStreak(who){ let d = today(); if (stepsOf(who, d) < stepGoal()) d = addDays(d, -1); let n = 0; for (let k = 0; k < 120 && stepsOf(who, d) >= stepGoal(); k++) { n++; d = addDays(d, -1); } return n; }
+function stepAsk(p, d){
+  editPop('👟 הצעדים של ' + p.name, [{label: 'כמה צעדים' + (d === today() ? ' היום' : ' ב-' + fmt(d)) + '? (מאפליקציית הבריאות בטלפון)', type: 'number', value: stepsOf(p.id, d) || ''}, {label: 'תאריך', type: 'date', value: d}],
+    ([n, dd]) => { const d2 = okDate(dd) || d; if (d2 > today()) return false; return stepsSet(p.id, d2, n); });
+}
+function renderSteps(t0){
+  const box = $('stepCard'); if (!box) return;
+  if ((view !== 'list' && view !== 'month') || settings.stepsOn === false) { box.hidden = true; return; }
+  if (PREVIEW && !stepsData.length && !renderSteps.done) { renderSteps.done = 1; const ps = stepPeople(); for (let i = 0; i < 7; i++) ps.forEach((p, j) => { if ((i + j) % 4 === 3) return; const n = Math.round(4000 + ((i * 7919 + j * 104729) % 9000)); stepsData.push({id: addDays(t0, -i) + '_' + p.id, who: p.id, date: addDays(t0, -i), n: i === 0 && j > 2 ? 0 : n}); }); }
+  let open = true; try { open = localStorage.getItem('amsalem-steps') !== '0'; } catch(e){}
+  const g = stepGoal(), ps = stepPeople(), fam = ps.reduce((a, p) => a + stepsOf(p.id, t0), 0);
+  box.textContent = ''; box.hidden = false;
+  const hb = document.createElement('button'); hb.type = 'button'; hb.className = 'sch'; hb.setAttribute('aria-expanded', open);
+  const b1 = document.createElement('b'); b1.textContent = '👟 אתגר הצעדים';
+  const b2 = document.createElement('span'); b2.textContent = 'היום ' + fam.toLocaleString('he-IL') + ' במשפחה ' + (open ? '▴' : '▾');
+  hb.append(b1, b2); hb.onclick = () => { try { localStorage.setItem('amsalem-steps', open ? '0' : '1'); } catch(e){} render(); };
+  box.append(hb); if (!open) return;
+  ps.forEach(p => {
+    const n = stepsOf(p.id, t0), r = document.createElement('div'); r.className = 'srow'; r.style.setProperty('--mc', p.color || '#13213f');
+    const nm = document.createElement('div'); nm.className = 'sn'; const i = document.createElement('i'); nm.append(i, p.name);
+    const st = stepStreak(p.id); if (st >= 2) { const f = document.createElement('span'); f.className = 'kbdg'; f.textContent = '🔥 ' + st; f.title = st + ' ימים ברצף מעל היעד'; nm.append(f); }
+    const v = document.createElement('div'); v.className = 'sv'; v.textContent = n ? n.toLocaleString('he-IL') : '—'; if (n >= g) { const sm = document.createElement('small'); sm.textContent = ' ✓ יעד'; v.append(sm); }
+    const a = document.createElement('button'); a.type = 'button'; a.className = 'sadd' + (n ? ' has' : ''); a.textContent = n ? '✏️' : '+ צעדים'; a.setAttribute('aria-label', 'הזנת צעדים: ' + p.name); a.onclick = () => stepAsk(p, t0);
+    const bar = document.createElement('div'); bar.className = 'sbar' + (n >= g ? ' ok' : ''); const fl = document.createElement('div'); fl.style.width = Math.min(100, Math.round(n / g * 100)) + '%'; bar.append(fl);
+    r.append(nm, v, a, bar); box.append(r);
+  });
+  const ws = addDays(t0, -parse(t0).getDay()), days = []; for (let d = ws; d <= t0; d = addDays(d, 1)) days.push(d);
+  const tot = ps.map(p => [p, days.reduce((a, d) => a + stepsOf(p.id, d), 0)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+  if (tot.length) {
+    const h = document.createElement('h4'); h.textContent = '🏆 השבוע (מיום ראשון)'; box.append(h);
+    const wk = document.createElement('div'); wk.className = 'swk';
+    tot.forEach(([p, n], k) => { const row = document.createElement('div'); const a = document.createElement('span'); a.textContent = (['🥇', '🥈', '🥉'][k] || (k + 1) + '.') + ' ' + p.name; const b = document.createElement('b'); b.textContent = n.toLocaleString('he-IL'); row.append(a, b); wk.append(row); });
+    box.append(wk);
+  }
+  const h2 = document.createElement('h4'); h2.textContent = '📊 המשפחה ב-7 הימים האחרונים'; box.append(h2);
+  const ch = document.createElement('div'); ch.className = 'schart'; const last = Array.from({length: 7}, (_, k) => addDays(t0, k - 6)); const sums = last.map(d => ps.reduce((a, p) => a + stepsOf(p.id, d), 0)); const mx = Math.max(1, ...sums);
+  last.forEach((d, k) => { const c = document.createElement('div'); if (d === t0) c.className = 't'; const v = document.createElement('span'); v.textContent = sums[k] ? (sums[k] >= 1000 ? Math.round(sums[k] / 1000) + 'K' : sums[k]) : ''; const i = document.createElement('i'); i.style.height = Math.round(sums[k] / mx * 80) + '%'; const l = document.createElement('span'); l.textContent = SD[parse(d).getDay()]; c.append(v, i, l); ch.append(c); });
+  box.append(ch);
+  const tip = document.createElement('p'); tip.className = 'stip'; tip.textContent = 'את המספר מעתיקים מאפליקציית הבריאות בטלפון (Health באייפון, Samsung Health או Google Fit). היעד היומי: ' + g.toLocaleString('he-IL') + ' צעדים.'; box.append(tip);
+  const ft = document.createElement('div'); ft.className = 'sft';
+  const gb = document.createElement('button'); gb.type = 'button'; gb.textContent = '🎯 שינוי היעד';
+  gb.onclick = () => editPop('יעד צעדים יומי', [{label: 'צעדים ביום', type: 'number', value: g}], ([v]) => { const n = Math.round(+v || 0); if (n < 1000 || n > 50000) return false; saveSettings({stepGoal: n}); return true; });
+  const yb = document.createElement('button'); yb.type = 'button'; yb.textContent = '📅 הזנה ליום קודם';
+  yb.onclick = () => editPop('הזנה ליום קודם', [{label: 'מי', type: 'select', options: ps.map(p => [p.id, p.name]), value: 'me'}, {label: 'תאריך', type: 'date', value: addDays(t0, -1)}, {label: 'כמה צעדים', type: 'number', value: ''}], ([w, dd, n]) => { const d2 = okDate(dd); if (!d2 || d2 > t0 || !ps.some(p => p.id === w)) return false; return stepsSet(w, d2, n); });
+  ft.append(gb, yb); box.append(ft);
 }
 /* ---- זמני שבת ---- */
 const CITIES = {'ירושלים':[31.778,35.235,40],'תל אביב':[32.085,34.781,18],'חיפה':[32.794,34.989,30],'באר שבע':[31.252,34.791,18],'אשדוד':[31.804,34.655,18],'אשקלון':[31.668,34.571,18],'נתיבות':[31.42,34.59,18],'שדרות':[31.525,34.596,18],'אופקים':[31.314,34.62,18],'קריית גת':[31.61,34.764,18],'רחובות':[31.894,34.811,18],'ראשון לציון':[31.969,34.804,18],'פתח תקווה':[32.087,34.887,18],'בני ברק':[32.083,34.833,18],'נתניה':[32.321,34.853,18],'מודיעין':[31.898,35.01,18],'טבריה':[32.795,35.531,18],'צפת':[32.965,35.496,18],'אילת':[29.558,34.952,18]};
@@ -3026,6 +3119,7 @@ const timer = setTimeout(() => status('החיבור לוקח זמן… ודאו 
   db.doc('menu/current').onSnapshot(sn => { menu = sn.data() || {}; if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#menuDays')) return; renderMenu(); if (view === 'month') render(); }, () => {});
   db.collection('expenses').onSnapshot(sn => { expenses = sn.docs.map(d => ({id: d.id, ...d.data()})); if (view === 'budget') renderBudget(); }, () => {});
   db.doc('prices/all').onSnapshot(sn => { prices = (sn.data() || {}).items || {}; if (view === 'shop') renderShop(); }, () => {});
+  db.collection('steps').onSnapshot(sn => { const nd = sn.docs.map(d => ({id: d.id, ...d.data()})); stepsData = PREVIEW ? [...stepsData.filter(r => !nd.some(x => x.id === r.id)), ...nd] : nd; stepsPrune(); if (view === 'list' || view === 'month') render(); }, () => {});
   db.collection('shop').onSnapshot(sn => { shopItems = sn.docs.map(d => ({id: d.id, ...d.data()})); if (view === 'shop') render(); }, () => {});
   db.doc('settings/main').onSnapshot(s => { const d = s.data() || {}; settings = {...d}; if (document.activeElement !== $('herName')) $('herName').value = d.herName || ''; if (document.activeElement !== $('phone')) $('phone').value = d.phone || ''; applyNames(); if (view === 'settings') fillSettings(); else render(); updateWa(); });
 })();
