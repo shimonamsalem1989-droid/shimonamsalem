@@ -57,10 +57,6 @@ const main = async () => {
       msgs.push({key: 't|' + t.id + '|' + t.due + '|' + t.time, roles, title: '🔔 ' + t.title, body: (mins >= 60 ? 'בעוד ' + Math.round(mins / 60 * 10) / 10 + ' שעות' : 'בעוד ' + mins + ' דקות') + ' · ' + t.time});
     }
   }
-  for (const t of tasks) {
-    const m = members.find(x => x.id === t.who);
-    if (!t.done && t.kidDone && m) msgs.push({key: 'kid|' + t.id + '|' + (t.kidDoneAt || 0), roles: ['me'], title: '⏳ ' + m.name + ' סיימה מטלה', body: t.title + ' · מחכה לאישור כוכב'});
-  }
   if (settings.urn !== false && DOW === 5) {
     const [lat, lon, off] = CITIES[CITIES[settings.city] ? settings.city : 'תל אביב'], ss = sunUTC(T0, lat, lon, -0.833);
     if (ss) { const cand = ss.getTime() - off * 6e4; if (now >= cand - 30 * 6e4 && now < cand) msgs.push({key: 'urn|' + T0, roles: ['me', 'her'], title: '🫖 להדליק את המיחם', body: 'שבת נכנסת ב-' + hm(cand) + '. שבת שלום!'}); }
