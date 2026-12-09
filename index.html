@@ -1385,7 +1385,7 @@ async function syncCal(){
   try {
     for (const t of [...tasks]) {
       if (t.done) continue;
-      const want = !!t.due;
+      const want = !!t.due && !members().some(m => m.id === t.who); // מטלות הבנות לא נכנסות ליומן
       if (want && !t.calEventId) {
         if (PREVIEW) { plan.push(t.title); continue; }
         const id = evId(await calCall('create_event', evInput(t)));
