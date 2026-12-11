@@ -611,7 +611,7 @@ li.task.isToday{box-shadow:inset -3px 0 0 var(--red),var(--soft)}
 .irow a.iv2{color:var(--ink);text-decoration:none}
 .irow button{background:var(--card);border:0;color:var(--ink);border-radius:999px;min-height:36px;padding:0 12px;font:500 13px Heebo,sans-serif}
 .irow .del{background:transparent;color:var(--mute);font-size:20px;padding:4px 8px}
-@media(max-width:700px){.tabbar{grid-template-columns:repeat(6,minmax(0,1fr))}.tabbar button{font-size:11px}}
+@media(max-width:700px){.tabbar{grid-template-columns:repeat(6,minmax(0,1fr))}.tabbar button{font-size:11px} /* noListTab */}
 /* ---- עריכה מכל מקום ---- */
 li.edit>input:first-of-type{font-size:18px;font-weight:600;width:100%}
 li.edit .elbl{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:0 2px 4px}
@@ -1012,8 +1012,8 @@ li.done{background:#faf7f0}
       <button type="button" data-p="her" aria-pressed="false">שירן</button>
     </div>
     <div class="who" role="group" aria-label="תצוגה">
-      <button type="button" data-v="list" aria-pressed="true">רשימה</button>
       <button type="button" data-v="month" aria-pressed="false">היום + חודש</button>
+      <button type="button" data-v="kids" aria-pressed="false">ילדים</button>
       <button type="button" data-v="shop" aria-pressed="false">קניות</button>
       <button type="button" data-v="budget" aria-pressed="false">קופה</button>
       <button type="button" data-v="info" aria-pressed="false">מידע ומסמכים</button>
@@ -1164,8 +1164,8 @@ li.done{background:#faf7f0}
   </details>
 </div></main>
 <nav class="tabbar" id="tabbar" aria-label="ניווט">
-  <button type="button" data-tab="list" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>משימות</button>
   <button type="button" data-tab="month" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>לוח</button>
+  <button type="button" data-tab="kids" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/></svg>ילדים</button>
   <button type="button" data-tab="shop" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 11h10.6L20 7H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>קניות</button>
   <button type="button" data-tab="budget" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 15h2"/></svg>קופה</button>
   <button type="button" data-tab="info" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>מידע</button>
@@ -1562,11 +1562,14 @@ function editRow(li, t){
 let editDrawn = false;
 function render(){
   editDrawn = false; renderKidsMode();
+  if (!['all','me','her'].includes(person)) person = 'all';
+  { const wg = document.querySelector('.who[aria-label="של מי"]'); if (wg) { wg.querySelectorAll('[data-m]').forEach(b => b.remove()); wg.style.display = view === 'kids' ? 'none' : ''; } }
   const t0 = today();
-  const mine = t => person === 'all' || t.who === person || t.who === 'both';
+  const kidT = t => members().some(m => m.id === t.who); // מטלות הבנות – בלשונית ילדים
+  const mine = t => !kidT(t) && (person === 'all' || t.who === person || t.who === 'both');
   const gi = t => GROUPS.findIndex(g => g[0] === groupOf(t, t0)); const open = tasks.filter(t => !t.done && mine(t)).sort((a,b) => gi(a) - gi(b) || (b.star ? 1 : 0) - (a.star ? 1 : 0) || (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : (b.created||0) - (a.created||0)));
   const done = tasks.filter(t => t.done && mine(t)).sort((a,b) => (b.doneAt||0) - (a.doneAt||0));
-  const allOpen = tasks.filter(t => !t.done).length;
+  const allOpen = tasks.filter(t => !t.done && !kidT(t)).length;
   $('count').textContent = allOpen ? (allOpen === 1 ? 'משימה אחת פתוחה' : allOpen + ' משימות פתוחות') : '';
   const box = $('list'); box.textContent = '';
   for (const [g, label] of GROUPS){
@@ -1604,6 +1607,7 @@ function render(){
       box.append(wrap);
     }
   }
+  if (view === 'month') { const nd = open.filter(t => !t.due); if (nd.length) { const h = document.createElement('h3'); h.className = 'grp'; h.textContent = 'בלי תאריך'; const c = document.createElement('small'); c.textContent = nd.length; h.append(c); const ul = document.createElement('ul'); nd.forEach(t => ul.append(taskRow(t, t0))); box.append(h, ul); } }
   $('empty').hidden = open.length > 0;
   if (!open.length && tasks.length){ const e = $('empty'); e.textContent = ''; const b = document.createElement('b'); b.textContent = 'הכל בוצע'; e.append(b, 'כל הכבוד!'); }
   $('doneBox').hidden = !done.length;
@@ -1612,7 +1616,7 @@ function render(){
   document.querySelectorAll('[data-p]').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === person));
   document.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === view));
   $('swHint').style.display = (view === 'list' || view === 'month') ? '' : 'none'; $('instBar').style.display = (view === 'list' || view === 'month') ? '' : 'none'; if (view !== 'settings' && view !== 'list' && view !== 'month') $('instCard').hidden = true;
-  $('lateBar').hidden = true; $('kidsCard').hidden = true; $('datesCard').hidden = true; $('nextCard').hidden = true; $('closeDay').hidden = true; $('planBar').hidden = true; if (view !== 'list' && view !== 'month') $('planCard').hidden = true;
+  $('lateBar').hidden = true; $('kidsCard').hidden = true; $('stepCard').hidden = true; $('datesCard').hidden = true; $('nextCard').hidden = true; $('closeDay').hidden = true; $('planBar').hidden = true; if (view !== 'list' && view !== 'month') $('planCard').hidden = true;
   document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === view));
   $('info').hidden = view !== 'info';
   if (view === 'info') { ['month','list','empty','doneBox','shop','budget','settings'].forEach(i => $(i).hidden = true); $('calbar').style.display = 'none'; renderInfo(); renderDocs(); showDocUi(); applyNames(); return; }
@@ -1620,15 +1624,16 @@ function render(){
   if (view === 'settings') { ['month','list','empty','doneBox','shop','budget'].forEach(i => $(i).hidden = true); $('calbar').style.display = 'none'; fillSettings(); applyNames(); return; }
   $('budget').hidden = view !== 'budget';
   if (view === 'budget') { ['month','list','empty','doneBox','shop','settings'].forEach(i => $(i).hidden = true); $('calbar').style.display = 'none'; renderBudget(); applyNames(); return; }
+  if (view === 'kids') { ['month','list','empty','doneBox','shop','budget','settings','info'].forEach(i => $(i).hidden = true); $('calbar').style.display = 'none'; renderKids(t0); renderSteps(t0); applyNames(); return; }
   $('shop').hidden = view !== 'shop'; $('calbar').style.display = view === 'shop' ? 'none' : '';
   if (view === 'shop') { renderMenu(); showReceiptUi(); $('month').hidden = true; $('list').hidden = true; $('empty').hidden = true; $('doneBox').hidden = true; renderShop(); updateWa(); return; }
-  { const und = tasks.filter(t => !t.done && !t.due); $('planBar').hidden = !und.length || !(view === 'list' || view === 'month'); $('planInfo').textContent = und.length ? (und.length === 1 ? 'משימה אחת בלי תאריך' : und.length + ' משימות בלי תאריך') : ''; }
+  { const und = tasks.filter(t => !t.done && !t.due && !kidT(t)); $('planBar').hidden = !und.length || !(view === 'list' || view === 'month'); $('planInfo').textContent = und.length ? (und.length === 1 ? 'משימה אחת בלי תאריך' : und.length + ' משימות בלי תאריך') : ''; }
   renderNext(tasks.filter(t => !t.done && mine(t)), t0); renderClose(tasks.filter(t => !t.done && mine(t) && t.due === t0), t0); renderKids(t0); renderShab(t0); renderSteps(t0); autoClose(t0);
   renderLate(tasks.filter(t => !t.done && mine(t) && t.due && t.due < t0), t0);
   const isM = view === 'month';
   $('month').hidden = !isM; $('list').hidden = false;
   if (isM) {
-    $('empty').hidden = true; $('doneBox').hidden = true;
+    $('empty').hidden = true;
     if (!box.children.length) { const h = document.createElement('h3'); h.className = 'grp'; h.textContent = 'היום'; const p = document.createElement('p'); p.className = 'none'; p.style.color = 'var(--mute)'; p.textContent = 'אין משימות להיום 🎉'; box.append(h, p); }
     renderMonth(tasks.filter(t => mine(t) && !(t.done && t.doneAt && Date.now() - t.doneAt > 864e5)), t0);
   }
@@ -1972,7 +1977,7 @@ $('shopClear').onclick = async () => {
 
 /* ---- הגדרות ---- */
 const COLORS = [['#1d3b7a','כחול כהה'],['#e8442e','אדום עגבנייה'],['#2f6fd6','כחול'],['#1f9d55','ירוק'],['#8b3fc7','סגול'],['#d9480f','כתום'],['#c2185b','ורוד']];
-let prevView = 'list';
+let prevView = 'month';
 function applyNames(){
   for (const k of Object.keys(WHO)) if (!['me','her','both'].includes(k)) delete WHO[k];
   const ms = members(); ms.forEach(m => WHO[m.id] = m.name);
@@ -1982,7 +1987,7 @@ function applyNames(){
     ms.forEach(m => { const o = document.createElement('option'); o.value = m.id; o.dataset.m = '1'; o.textContent = m.name; sel.append(o); });
     if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
   });
-  for (const [box, attr] of [[document.getElementById('chips'), 'data-cw'], [document.querySelector('.who[aria-label="של מי"]'), 'data-p']]) {
+  for (const [box, attr] of [[document.getElementById('chips'), 'data-cw']] /* kidsFilterOff */) {
     if (!box) continue; box.querySelectorAll('[data-m]').forEach(b => b.remove());
     ms.forEach(m => { const b = document.createElement('button'); b.type = 'button'; b.dataset.m = '1'; b.setAttribute(attr, m.id); b.textContent = m.name;
       if (attr === 'data-cw') { b.setAttribute('aria-pressed', chip.who === m.id); b.onclick = () => { chip.who = chip.who === m.id ? '' : m.id; chipUi(); }; }
@@ -2086,7 +2091,7 @@ function showHeard(items){
     const sm = document.createElement('small'); sm.textContent = [WHO[s.who] || 'שנינו', s.due ? 'יום ' + SD[parse(s.due).getDay()] + ' ' + fmt(s.due) : 'בלי תאריך', s.time || '', s.repeat ? '↻ ' + REP[s.repeat] : ''].filter(Boolean).join(' · ');
     txt.append(b, sm);
     const fx = document.createElement('button'); fx.type = 'button'; fx.textContent = 'תיקון';
-    fx.onclick = () => { h.hidden = true; if (view !== 'list' && view !== 'month') view = 'list'; editId = id; render(); setTimeout(() => { const e = document.querySelector('li.edit'); if (e) e.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 50); };
+    fx.onclick = () => { h.hidden = true; view = 'month'; { const tk = tasks.find(x => x.id === id); if (tk && tk.due && tk.due > addDays(today(), 6)) { selDay = tk.due; const d = parse(tk.due); mCur = {y: d.getFullYear(), m: d.getMonth()}; } } editId = id; render(); setTimeout(() => { const e = document.querySelector('li.edit'); if (e) e.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 50); };
     row.append(txt, fx); h.append(row);
   });
   h.hidden = false;
@@ -2273,7 +2278,7 @@ function stepAsk(p, d){
 }
 function renderSteps(t0){
   const box = $('stepCard'); if (!box) return;
-  if ((view !== 'list' && view !== 'month') || settings.stepsOn === false) { box.hidden = true; return; }
+  if (view !== 'kids' || settings.stepsOn === false) { box.hidden = true; return; }
   if (PREVIEW && !stepsData.length && !renderSteps.done) { renderSteps.done = 1; const ps = stepPeople(); for (let i = 0; i < 7; i++) ps.forEach((p, j) => { if ((i + j) % 4 === 3) return; const n = Math.round(4000 + ((i * 7919 + j * 104729) % 9000)); stepsData.push({id: addDays(t0, -i) + '_' + p.id, who: p.id, date: addDays(t0, -i), n: i === 0 && j > 2 ? 0 : n}); }); }
   let open = true; try { open = localStorage.getItem('amsalem-steps') !== '0'; } catch(e){}
   const g = stepGoal(), ps = stepPeople(), fam = ps.reduce((a, p) => a + stepsOf(p.id, t0), 0);
@@ -2845,7 +2850,7 @@ function kidEdBtn(t, m){
 }
 function renderKids(t0){
   const box = $('kidsCard'), ms = members();
-  if ((view !== 'list' && view !== 'month') || !ms.length) { box.hidden = true; return; }
+  if (view !== 'kids' || !ms.length) { box.hidden = true; return; }
   if (box.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') { box.hidden = false; return; }
   let open = true; try { open = localStorage.getItem('amsalem-kids') !== '0'; } catch(e){}
   const ws = addDays(t0, -parse(t0).getDay()), wsMs = parse(ws).getTime(), dayMs = parse(t0).getTime();
@@ -3050,7 +3055,7 @@ function renderKidsMode(){
   inn.append(ex);
 }
 $('gear').onclick = () => { if (view !== 'settings') prevView = view; view = 'settings'; render(); window.scrollTo({top: 0, behavior: 'smooth'}); };
-$('sBack').onclick = () => { view = prevView || 'list'; render(); };
+$('sBack').onclick = () => { view = (prevView && prevView !== 'list') ? prevView : 'month'; render(); };
 
 /* ---- קופת הבית ---- */
 const CATS = ['סופר', 'חשבונות', 'רכב ודלק', 'ילדים', 'בית', 'בריאות', 'בילויים', 'מתנות', 'אחר'];
