@@ -2634,6 +2634,7 @@ function stepsList(t){
   return ul;
 }
 /* ---- המשימה הבאה ---- */
+function jumpEdit(t){ if (t.due && t.due > addDays(today(), 6)) { selDay = t.due; const d = parse(t.due); mCur = {y: d.getFullYear(), m: d.getMonth()}; } editId = t.id; render(); setTimeout(() => { const e = document.querySelector('li.edit'); if (e) e.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 60); }
 function renderNext(open, t0){
   const card = $('nextCard'); card.textContent = '';
   if (view !== 'list' && view !== 'month') { card.hidden = true; return; }
@@ -2648,7 +2649,7 @@ function renderNext(open, t0){
   const nb = document.createElement('div'); nb.className = 'nb';
   const ok = document.createElement('button'); ok.type = 'button'; ok.className = 'big'; ok.textContent = '✓ בוצע'; ok.onclick = () => finish(nx);
   const lt = document.createElement('button'); lt.type = 'button'; lt.className = 'later'; lt.textContent = 'מחר'; lt.onclick = () => postpone([nx], addDays(t0, 1));
-  nb.append(ok, lt); const qa = quickActs(nx); if (qa) nb.append(...qa.children);
+  nb.append(ok, lt, edBtn(nx.title, () => jumpEdit(nx))); const qa = quickActs(nx); if (qa) nb.append(...qa.children);
   card.append(sm, h, nm, nb); card.hidden = false;
 }
 /* ---- סגירת יום ---- */
@@ -2661,7 +2662,7 @@ function renderClose(left, t0){
   left.forEach(t => { const r = document.createElement('div'); r.className = 'cdrow'; const sp = document.createElement('span'); sp.textContent = t.title;
     const y = document.createElement('button'); y.type = 'button'; y.className = 'y'; y.textContent = '✓ בוצע'; y.onclick = () => finish(t);
     const n = document.createElement('button'); n.type = 'button'; n.className = 'n'; n.textContent = 'מחר'; n.onclick = () => postpone([t], addDays(t0, 1));
-    r.append(sp, y, n); box.append(r); });
+    r.append(sp, y, n, edBtn(t.title, () => jumpEdit(t))); box.append(r); });
   const b = document.createElement('div'); b.className = 'cdb';
   const all = document.createElement('button'); all.type = 'button'; all.textContent = 'הכל למחר'; all.onclick = () => postpone(left, addDays(t0, 1));
   const x = document.createElement('button'); x.type = 'button'; x.textContent = 'סגירה'; x.onclick = () => { try { localStorage.setItem('amsalem-close', t0); } catch(e){} box.hidden = true; };
