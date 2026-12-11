@@ -1669,8 +1669,8 @@ function render(){
 let toastTimer, undoFn = null;
 function toast(msg, undo){
   $('toastMsg').textContent = msg; undoFn = undo; $('toast').hidden = false;
-  $('toastUndo').hidden = !undo;
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('toast').hidden = true; undoFn = null; }, 7000);
+  $('toastUndo').hidden = true; /* noUndoBtn: בלי כפתור בטל */
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('toast').hidden = true; undoFn = null; }, 3000);
 }
 $('toastUndo').onclick = async () => { const f = undoFn; undoFn = null; $('toast').hidden = true; if (f) { try { await f(); } catch(e){ status('הביטול נכשל'); } } };
 function status(msg){ $('st').textContent = msg || ''; }
