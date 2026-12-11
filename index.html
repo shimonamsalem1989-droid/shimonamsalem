@@ -125,11 +125,12 @@
     const parts = [{text: prompt}];
     for (const f of (opts && opts.images) || []) { const u = await shrink(f, 1600, 1500000); parts.push({inline_data: {mime_type: 'image/jpeg', data: toB64(u)}}); }
     let r = null;
-    const call = async (m, think) => { const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), 15000);
+    const imgs = !!((opts && opts.images) || []).length;
+    const call = async (m, think) => { const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), imgs ? 40000 : 8000);
       try { return await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', {method: 'POST', signal: ac.signal, headers: {'Content-Type': 'application/json', 'x-goog-api-key': aiKey}, body: JSON.stringify({contents: [{role: 'user', parts}], generationConfig: {responseMimeType: 'application/json', temperature: 0.2, ...(think ? {thinkingConfig: {thinkingLevel: 'minimal'}} : {})}})}); }
       catch(e){ return null; } finally { clearTimeout(tm); } };
     /* מהיר קודם; אם נכשל – מודל אחר, ואז שוב */
-    for (const [m, think] of [['gemini-3.5-flash', true], ['gemini-3.5-flash', false], ['gemini-3.5-flash-lite', false], ['gemini-flash-latest', false]]) {
+    for (const [m, think] of [['gemini-3.5-flash', true], ['gemini-3.5-flash-lite', true], ['gemini-3.5-flash', false]]) {
       r = await call(m, think);
       if (r && r.ok) break;
       if (r && (r.status === 401 || r.status === 403)) break;
@@ -523,7 +524,11 @@ h1{color:#fff;font-weight:700;letter-spacing:.01em}
 .chips button{background:var(--bg);color:var(--mute);border:1px solid var(--line);border-radius:999px;min-height:34px;padding:0 13px;font:500 14px Heebo,sans-serif}
 .chips button[aria-pressed=true]{background:var(--navy,#0c1a36);color:#fff;border-color:var(--navy,#0c1a36)}
 .chips i{width:1px;background:var(--line);margin:4px 2px}
-.heard{margin-top:10px;background:var(--card);border-radius:16px;padding:8px 12px}
+.heard{margin-top:10px;background:var(--card);border-radius:16px;padding:8px 12px;border:1.5px solid var(--gold2,#d2ad62)}
+.shab.shmin{padding-block:10px}.shab.shmin .shh{margin:0}
+.heard .hhd{margin:2px 0 4px;font-weight:700;color:#2a7f2e;font-size:14px}
+.heard b{font-size:17px}
+.meta .when{font-weight:600}
 .heard div{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:6px 0;font-size:15px}
 .heard div+div{border-top:1px solid var(--line)}
 .heard small{color:var(--mute);display:block;font-size:13px}
@@ -1492,6 +1497,18 @@ try { person = localStorage.getItem('amsalem-person') || 'all'; } catch(e){}
 
 
 /* ---- שורות ---- */
+/* תאריך בשפה פשוטה: היום / מחר / ביום שלישי / באיחור 3 ימים */
+function whenTxt(due, time, t0){
+  const at = time ? ' ב-' + time : '';
+  if (!due) return time ? 'היום' + at : '';
+  const n = Math.round((parse(due) - parse(t0)) / 864e5);
+  if (n < 0) return (n === -1 ? 'באיחור מאתמול' : 'באיחור ' + (-n) + ' ימים') + ' (' + fmt(due) + (time ? ' ' + time : '') + ')';
+  if (n === 0) return 'היום' + at;
+  if (n === 1) return 'מחר' + at;
+  if (n === 2) return 'מחרתיים' + at;
+  if (n < 7) return 'ביום ' + DAYS[parse(due).getDay()] + at;
+  return 'יום ' + SD[parse(due).getDay()] + ' ' + fmt(due) + at;
+}
 function taskRow(t, t0){
   const li = document.createElement('li');
   if (editId === t.id && !editDrawn) { editDrawn = true; return editRow(li, t); }
@@ -1511,8 +1528,8 @@ function taskRow(t, t0){
   const m = li.querySelector('.meta');
   const add = (cls, txt) => { const s = document.createElement('span'); if (cls) s.className = cls; s.textContent = txt; m.append(s); };
   if (t.who !== 'both') { add('tag', WHO[t.who] || 'שנינו'); const mm = members().find(x => x.id === t.who); if (mm) { const tg = m.lastChild; tg.classList.add('mem'); tg.style.setProperty('--mc', mm.color); } }
-  if (t.due) { const tm1 = addDays(t0, 1); if (!t.done && t.due < t0) add('lateTxt', 'מ-' + fmt(t.due) + (t.time ? ' · ' + t.time : '')); else if (t.due === t0 || t.due === tm1) { if (t.time || view === 'month') add('', (view === 'month' ? (t.due === t0 ? 'היום' : 'מחר') + (t.time ? ' · ' : '') : '') + (t.time || '')); } else add('', 'יום ' + SD[parse(t.due).getDay()] + ' ' + fmt(t.due) + (t.time ? ' · ' + t.time : '')); }
-  else if (t.time) add('', 'בשעה ' + t.time);
+  if (t.due) { if (!t.done && t.due < t0) add('lateTxt', '⏰ ' + whenTxt(t.due, t.time, t0)); else add('when', '📅 ' + whenTxt(t.due, t.time, t0)); }
+  else if (t.time) add('when', '🕐 בשעה ' + t.time);
   if (t.repeat) add('rep', '↻ ' + REP[t.repeat]);
   if (!t.done && isEvent(t)) add('evt', '📅 אירוע'); if (t.done && t.auto) add('evt', 'נסגר לבד');
   if (t.rotate && t.repeat) add('rot', '🔄 תורנות');
@@ -1793,7 +1810,7 @@ function cleanBrain(o, byId){
 }
 function brainPrompt(text, spoken){
   const now = new Date(), t0 = today();
-  const week = Array.from({length: 8}, (_, i) => { const d = addDays(t0, i); return 'יום ' + DAYS[parse(d).getDay()] + ' = ' + d; }).join(', ');
+  const week = Array.from({length: 21}, (_, i) => { const d = addDays(t0, i); return 'יום ' + DAYS[parse(d).getDay()] + ' = ' + d; }).join(', ');
   const list = tasks.filter(t => !t.done).map(t => ({id: t.id, title: t.title, who: t.who, due: t.due || '', time: t.time || '', repeat: t.repeat || ''}));
   return 'אתה העוזר של רשימת המשימות של הזוג ' + WHO.me + ' ו' + WHO.her + ' אמסלם. ענה בעברית, בחום ובקצרה.\n' +
     'עכשיו: ' + t0 + ', יום ' + DAYS[now.getDay()] + ', השעה ' + p2(now.getHours()) + ':' + p2(now.getMinutes()) + ' (שעון ישראל). הימים הקרובים: ' + week + '.\n' +
@@ -1816,6 +1833,11 @@ function brainPrompt(text, spoken){
     'star=true אם נאמר שהמשימה חשובה או דחופה.\n' +
     'who: me (' + WHO.me + '), her (' + WHO.her + ') או both (שניהם או לא צוין). due: YYYY-MM-DD או "". time: HH:MM או "". repeat: daily, weekly, monthly או "".\n' +
     '"מחר", "ביום שישי" (הקרוב הבא) הופכים לתאריך לפי רשימת הימים. "בחמש" בלי בוקר = 17:00; "בבוקר" 09:00, "בצהריים" 13:00, "בערב" 19:00 אם לא נאמרה שעה. שעה בלי תאריך = היום. "כל יום שלישי" = weekly עם due של יום שלישי הקרוב.\n' +
+    '"בעוד X ימים/שבועות/חודש" = חשב מהיום. "בשבוע הבא" בלי יום = יום ראשון הבא. "בסוף השבוע" = יום שישי הקרוב. "בתחילת החודש" = ה-1 בחודש הבא. "הערב" = היום 19:00 אם לא נאמרה שעה. "תזכיר לי ..." = משימה חדשה (ועם remind רק אם נאמר כמה זמן לפני).\n' +
+    'כמה דברים במשפט אחד ("לקנות מתנה, להתקשר לאמא ולשלם חשמל") = כמה פריטים נפרדים ב-add, כל אחד עם הכותרת, התאריך והשעה שלו.\n' +
+    'כותרת: קצרה וברורה שמתחילה בפועל ("להתקשר לאינסטלטור", "לקבוע תור לרופא שיניים"), בלי "תזכיר לי", "צריך", "אני רוצה", ובלי השם, התאריך והשעה (הם בשדות). תקן שגיאות כתיב ותמלול.\n' +
+    'אם הבקשה לא ברורה בכלל (מילה בודדת לא מובנת או רעש של תמלול) אל תוסיף כלום, ושאל ב-reply שאלה קצרה מה הכוונה.\n' +
+    'דוגמאות: "תזכיר לי מחר בחמש להתקשר לאמא" → add [{"title":"להתקשר לאמא","who":"' + speaker + '","due":"' + addDays(t0, 1) + '","time":"17:00"}]. "' + WHO.her + ' צריכה לקחת את הבת לרופא ביום שלישי בעשר בבוקר" → who "her", time "10:00", due של יום שלישי הקרוב. "כל יום שני להוציא פחים" → repeat "weekly", due של יום שני הקרוב. "בעוד שבועיים לחדש ביטוח רכב, תזכיר לי יום לפני" → due ' + addDays(t0, 14) + ', remind 1440.\n' +
     'רוב הפעמים המשתמש פשוט כותב משימה חדשה: הכנס אותה ל-add עם כותרת קצרה בלי השם והתאריך, ו-reply ריק. מוצרים לקנות בסופר או בחנות בלי תאריך ושעה (למשל "צריך חלב וביצים", "נגמר הסבון") נכנסים ל-shop, פריט אחד לכל מוצר, ולא ל-add. קנייה עם תאריך או שעה, או מתנה מיוחדת, היא משימה ב-add. "קניתי חלב" על מוצר מרשימת הקניות: shopDone עם ה-id שלו.\n' +
     'סמן, שנה או מחק משימה קיימת רק כשהמשתמש מבקש במפורש וברור לאיזו מהרשימה הכוונה (לפי id). אם לא ברור, שאל ב-reply ואל תשנה.\n' +
     'לשאלה (למשל "מה יש מחר?") ענה ב-reply לפי הרשימה, בלי לשנות כלום.\n\n' +
@@ -2120,12 +2142,13 @@ function showHeard(items){
   items.forEach(([id, s]) => {
     const row = document.createElement('div');
     const txt = document.createElement('span'); const b = document.createElement('b'); b.textContent = '✓ ' + s.title;
-    const sm = document.createElement('small'); sm.textContent = [WHO[s.who] || 'שנינו', s.due ? 'יום ' + SD[parse(s.due).getDay()] + ' ' + fmt(s.due) : 'בלי תאריך', s.time || '', s.repeat ? '↻ ' + REP[s.repeat] : ''].filter(Boolean).join(' · ');
+    const sm = document.createElement('small'); sm.textContent = ['👤 ' + (WHO[s.who] || (members().find(m => m.id === s.who) || {}).name || 'שנינו'), s.due || s.time ? '📅 ' + whenTxt(s.due, s.time, today()) : '📅 בלי תאריך', s.repeat ? '↻ ' + REP[s.repeat] : '', +s.remind > 0 ? '🔔 תזכורת' : ''].filter(Boolean).join('  ·  ');
     txt.append(b, sm);
-    const fx = document.createElement('button'); fx.type = 'button'; fx.textContent = 'תיקון';
+    const fx = document.createElement('button'); fx.type = 'button'; fx.textContent = '✏️ תיקון';
     fx.onclick = () => { h.hidden = true; view = 'month'; { const tk = tasks.find(x => x.id === id); if (tk && tk.due && tk.due > addDays(today(), 6)) { selDay = tk.due; const d = parse(tk.due); mCur = {y: d.getFullYear(), m: d.getMonth()}; } } editId = id; render(); setTimeout(() => { const e = document.querySelector('li.edit'); if (e) e.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 50); };
     row.append(txt, fx); h.append(row);
   });
+  { const hd = document.createElement('p'); hd.className = 'hhd'; hd.textContent = items.length === 1 ? 'הבנתי ונוסף ✓' : 'הבנתי ונוספו ' + items.length + ' ✓'; h.prepend(hd); }
   h.hidden = false;
   clearTimeout(showHeard.t); showHeard.t = setTimeout(() => { h.hidden = true; }, 20000);
 }
@@ -2183,6 +2206,11 @@ function renderShab(t0){
   const h = document.createElement('h3'); h.textContent = '🕯 הכנות לשבת' + (dow === 4 ? ' (מחר)' : dow !== 5 ? ' · יום שישי ' + fmt(fri) : '');
   const pr = document.createElement('span'); pr.className = 'shp'; pr.textContent = done.size + ' / ' + list.length;
   hh.append(h, pr); box.append(hh);
+  { let so = false; try { so = localStorage.getItem('amsalem-shab-open') === '1'; } catch(e){}
+    hh.style.cursor = 'pointer'; hh.setAttribute('role', 'button'); hh.setAttribute('aria-expanded', so); hh.tabIndex = 0;
+    pr.textContent += so ? ' ▴' : ' ▾';
+    hh.onclick = () => { try { localStorage.setItem('amsalem-shab-open', so ? '0' : '1'); } catch(e){} render(); };
+    if (!so) { box.classList.add('shmin'); return; } box.classList.remove('shmin'); }
   const tx = document.createElement('div'); tx.className = 'sht'; const u = urnAt(fri); tx.textContent = [shabbat(fri), u ? '🫖 מיחם ב-' + u : ''].filter(Boolean).join(' · '); box.append(tx);
   const ul = document.createElement('div'); ul.className = 'shl';
   list.forEach(it => {
