@@ -124,9 +124,17 @@
     if (!aiKey) throw {code: 'not_granted'};
     const parts = [{text: prompt}];
     for (const f of (opts && opts.images) || []) { const u = await shrink(f, 1600, 1500000); parts.push({inline_data: {mime_type: 'image/jpeg', data: toB64(u)}}); }
-    let r;
-    try { for (const m of ['gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest']) { r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', {method: 'POST', headers: {'Content-Type': 'application/json', 'x-goog-api-key': aiKey}, body: JSON.stringify({contents: [{role: 'user', parts}], generationConfig: {responseMimeType: 'application/json', temperature: 0.2}})}); if (r.status !== 404) break; } }
-    catch(e){ throw {code: 'upstream_error'}; }
+    let r = null;
+    const call = async (m, think) => { const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), 15000);
+      try { return await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', {method: 'POST', signal: ac.signal, headers: {'Content-Type': 'application/json', 'x-goog-api-key': aiKey}, body: JSON.stringify({contents: [{role: 'user', parts}], generationConfig: {responseMimeType: 'application/json', temperature: 0.2, ...(think ? {thinkingConfig: {thinkingLevel: 'minimal'}} : {})}})}); }
+      catch(e){ return null; } finally { clearTimeout(tm); } };
+    /* מהיר קודם; אם נכשל – מודל אחר, ואז שוב */
+    for (const [m, think] of [['gemini-3.5-flash', true], ['gemini-3.5-flash', false], ['gemini-3.5-flash-lite', false], ['gemini-flash-latest', false]]) {
+      r = await call(m, think);
+      if (r && r.ok) break;
+      if (r && (r.status === 401 || r.status === 403)) break;
+    }
+    if (!r) throw {code: 'upstream_error'};
     if (r.status === 429) throw {code: 'rate_limited'};
     if (r.status === 400 || r.status === 401 || r.status === 403) throw {code: 'not_granted'};
     if (!r.ok) throw {code: 'upstream_error'};
@@ -137,20 +145,35 @@
   /* ---- הקלטה: זיהוי הדיבור של הדפדפן ---- */
   function makeDict(){
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return null;
-    let rec = null, on = false, why = ''; const h = {partial: [], final: [], state: []};
+    let rec = null, on = false, why = '', userStop = false, done = '', restarts = 0, heard = false; const h = {partial: [], final: [], state: []};
     const emit = (k, v) => h[k].forEach(f => { try { f(v); } catch(e){} });
+    const mobile = /Android/i.test(navigator.userAgent);
+    const boot = (res, rej) => {
+      rec = new SR(); rec.lang = 'he-IL'; rec.continuous = !mobile; rec.interimResults = true; rec.maxAlternatives = 1;
+      let started = false; const guard = setTimeout(() => { if (!started) { try { rec.abort(); } catch(e){} rej && rej({code: 'upstream_error'}); } }, 5000);
+      rec.onstart = () => { started = true; clearTimeout(guard); if (!on) { on = true; emit('state', {state: 'listening'}); } res && res(); res = rej = null; };
+      rec.onresult = e => {
+        /* בונים מחדש מכל התוצאות – מונע מילים כפולות באנדרואיד */
+        let fin = '', p = '';
+        for (let i = 0; i < e.results.length; i++) { const x = e.results[i]; const tx = x[0].transcript; if (x.isFinal) fin += (fin && !/^\s/.test(tx) ? ' ' : '') + tx; else p += tx; }
+        fin = fin.trim();
+        if (fin && fin !== done) { let add = fin.startsWith(done) ? fin.slice(done.length) : fin; done = fin; add = add.trim(); if (add) { heard = true; emit('final', {text: add}); } }
+        if (p.trim()) heard = true; emit('partial', {text: p});
+      };
+      rec.onerror = e => { const c = {'not-allowed': 'not_granted', 'service-not-allowed': 'not_granted', 'language-not-supported': 'unavailable', 'network': 'upstream_error', 'audio-capture': 'not_granted'}[e.error] || ''; if (c) why = c; if (!started && c) { clearTimeout(guard); rej && rej({code: c}); res = rej = null; } };
+      rec.onend = () => {
+        clearTimeout(guard);
+        /* אנדרואיד עוצר לבד אם עוד לא דיברו – ממשיכים להקשיב */
+        if (on && !userStop && !why && mobile && !heard && restarts < 8) { restarts++; done = ''; try { boot(); return; } catch(e){} }
+        const was = on; on = false; emit('partial', {text: ''}); if (was) emit('state', {state: 'idle', reason: why || 'stopped'});
+      };
+      rec.start();
+    };
     return {
       active: () => on,
       onPartial: f => h.partial.push(f), onFinal: f => h.final.push(f), onState: f => h.state.push(f),
-      start: opts => new Promise((res, rej) => {
-        rec = new SR(); rec.lang = 'he-IL'; rec.continuous = true; rec.interimResults = true; why = '';
-        rec.onstart = () => { on = true; emit('state', {state: 'listening'}); res(); };
-        rec.onresult = e => { let p = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) emit('final', {text: x[0].transcript}); else p += x[0].transcript; } emit('partial', {text: p}); };
-        rec.onerror = e => { const c = {'not-allowed': 'not_granted', 'service-not-allowed': 'not_granted', 'language-not-supported': 'unavailable', 'network': 'upstream_error', 'audio-capture': 'not_granted'}[e.error] || ''; why = c; if (!on && c) rej({code: c}); };
-        rec.onend = () => { const was = on; on = false; emit('partial', {text: ''}); if (was) emit('state', {state: 'idle', reason: why || 'stopped'}); };
-        try { rec.start(); } catch(e){ rej({code: 'upstream_error'}); }
-      }),
-      stop: () => new Promise(res => { if (!rec || !on) return res(); why = 'stopped'; const prev = rec.onend; rec.onend = ev => { prev && prev(ev); res(); }; rec.stop(); })
+      start: opts => new Promise((res, rej) => { why = ''; userStop = false; done = ''; restarts = 0; heard = false; try { boot(res, rej); } catch(e){ rej({code: 'upstream_error'}); } }),
+      stop: () => new Promise(res => { if (!rec || !on) return res(); userStop = true; why = 'stopped'; const prev = rec.onend; rec.onend = ev => { prev && prev(ev); res(); }; try { rec.stop(); } catch(e){ res(); } })
     };
   }
 
@@ -1717,7 +1740,8 @@ $('sayForm').addEventListener('submit', async e => {
     if (spoken) speakBack(res.reply || (parts.length ? parts.join(', ') + '.' : 'הוספתי את זה לרשימה.'));
   } catch(err){
     if (err && (err.code === 'not_granted' || err.code === 'unavailable')) { brainOk = false; note(''); return setTimeout(() => $('sayForm').requestSubmit(), 0); }
-    note(err && err.code === 'rate_limited' ? 'נסו שוב בעוד רגע.' : 'לא הצלחתי להבין. נסו שוב, או פתחו "+ תאריך, שעה, של מי".');
+    /* ה-AI לא ענה – לא מאבדים את המשימה: מוסיפים אותה כמו שהיא */
+    if (await quickAdd(text)) note('נוסף ✓ (בלי עיבוד חכם – אפשר לערוך)'); else note('לא הצלחתי לשמור. נסו שוב.');
   } finally { $('go').disabled = false; if (!$('mic').classList.contains('speak')) micMode(''); }
 });
 
@@ -1802,6 +1826,14 @@ function brainPrompt(text, spoken){
 /* ---- דיבור ---- */
 let dict = null, baseText = '', partial = '', viaVoice = false, voiceTurn = false, tts, gotWords = false, micLang = 'he';
 try { if (localStorage.getItem('amsalem-miclang') === 'auto') micLang = ''; } catch(e){}
+async function quickAdd(text){
+  const t0 = today(); let due = chip.due || $('due').value || '', time = $('tm').value || '', title = text;
+  if (!due) { if (/מחרתיים/.test(text)) due = addDays(t0, 2); else if (/מחר/.test(text)) due = addDays(t0, 1); else if (/היום|הערב/.test(text)) due = t0; }
+  const m = text.match(/(?:^|\s)(?:ב-?|בשעה\s*)?([01]?\d|2[0-3]):([0-5]\d)(?=\s|$)/); if (m && !time) time = m[1].padStart(2, '0') + ':' + m[2];
+  const s0 = {title, who: chip.who || $('who').value || 'both', due, time, repeat: ''};
+  const id = await addTask(s0); if (!id) return false;
+  showHeard([[id, s0]]); resetChips(); $('t').value = ''; toast('נוסף ✓', () => del(id)); return true;
+}
 function micMode(m){ const b = $('mic'); b.classList.remove('think', 'speak'); if (m) b.classList.add(m); }
 async function speakBack(text){
   if (settings.voiceReply === false || !text) return;
