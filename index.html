@@ -1616,7 +1616,7 @@ function render(){
   document.querySelectorAll('[data-p]').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === person));
   document.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === view));
   $('swHint').style.display = (view === 'list' || view === 'month') ? '' : 'none'; $('instBar').style.display = (view === 'list' || view === 'month') ? '' : 'none'; if (view !== 'settings' && view !== 'list' && view !== 'month') $('instCard').hidden = true;
-  $('lateBar').hidden = true; $('kidsCard').hidden = true; $('stepCard').hidden = true; $('datesCard').hidden = true; $('nextCard').hidden = true; $('closeDay').hidden = true; $('planBar').hidden = true; if (view !== 'list' && view !== 'month') $('planCard').hidden = true;
+  $('lateBar').hidden = true; $('kidsCard').hidden = true; $('shabCard').hidden = true; $('stepCard').hidden = true; $('datesCard').hidden = true; $('nextCard').hidden = true; $('closeDay').hidden = true; $('planBar').hidden = true; if (view !== 'list' && view !== 'month') $('planCard').hidden = true;
   document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === view));
   $('info').hidden = view !== 'info';
   if (view === 'info') { ['month','list','empty','doneBox','shop','budget','settings'].forEach(i => $(i).hidden = true); $('calbar').style.display = 'none'; renderInfo(); renderDocs(); showDocUi(); applyNames(); return; }
