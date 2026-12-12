@@ -58,6 +58,17 @@ const main = async () => {
       msgs.push({key: 't|' + t.id + '|' + t.due + '|' + t.time + '|' + rem, roles, title: '🔔 ' + t.title, body: (mins >= 1380 ? 'מחר' : mins >= 60 ? 'בעוד ' + Math.round(mins / 60 * 10) / 10 + ' שעות' : 'בעוד ' + mins + ' דקות') + ' · ' + t.time});
     }
   }
+  // ☀️ הודעת בוקר: 7:30–10:00, פעם ביום לכל אחד, עם המשימות שלו להיום
+  const hmNow = P.hour + ':' + P.minute;
+  if (settings.morningPush !== false && hmNow >= '07:30' && hmNow < '10:00') {
+    for (const role of ['me', 'her']) {
+      const mine = tasks.filter(t => !t.done && t.due && (t.who === role || t.who === 'both' || !t.who));
+      const td = mine.filter(t => t.due === T0).sort((a, b) => (a.time || '99') < (b.time || '99') ? -1 : 1), late = mine.filter(t => t.due < T0);
+      if (!td.length && !late.length) continue;
+      const body = (td.length ? 'היום: ' + td.slice(0, 4).map(t => t.title + (t.time ? ' ' + t.time : '')).join(' · ') + (td.length > 4 ? ' ועוד ' + (td.length - 4) : '') : 'אין משימות חדשות להיום') + (late.length ? ' | ⏰ ' + late.length + ' באיחור' : '');
+      msgs.push({key: 'morning|' + T0 + '|' + role, roles: [role], title: '☀️ בוקר טוב ' + (role === 'me' ? (settings.meName || 'שמעון') : (settings.herName || 'שירן')), body});
+    }
+  }
   if (settings.urn !== false && DOW === 5) {
     const [lat, lon, off] = CITIES[CITIES[settings.city] ? settings.city : 'תל אביב'], ss = sunUTC(T0, lat, lon, -0.833);
     if (ss) { const cand = ss.getTime() - off * 6e4; if (now >= cand - 30 * 6e4 && now < cand) msgs.push({key: 'urn|' + T0, roles: ['me', 'her'], title: '🫖 להדליק את המיחם', body: 'שבת נכנסת ב-' + hm(cand) + '. שבת שלום!'}); }

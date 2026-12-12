@@ -51,6 +51,7 @@
     const a = crypto.getRandomValues(new Uint8Array(24)); const code = Array.from(a, b => (b % 36).toString(36)).join('') + Date.now().toString(36);
     LS.set('amsalem-family', code); location.hash = 'f=' + code; location.reload();
   }, true]]); }
+  else if (/[&#]k=m[0-9a-z]{3,12}/.test(location.hash)) LS.set('amsalem-role', 'kids');
   else if (!LS.get('amsalem-role')) gate('<h1>שלום! 👋</h1><p>מי משתמש בטלפון הזה?<br><small>כך המוח יודע מי זה "אני".</small></p>', [
     ['שמעון', g => { LS.set('amsalem-role', 'me'); g.remove(); }],
     ['שירן', g => { LS.set('amsalem-role', 'her'); location.reload(); }],
@@ -70,10 +71,14 @@
     return fsP;
   }
   const base = () => ['families', FAM];
+  /* בלי קליטה: השינוי נשמר בטלפון מיד, ונשלח לשרת כשהקליטה חוזרת */
+  const quick = pr => { pr.catch(e => console.warn('sync', e)); return Promise.race([pr, new Promise(r => setTimeout(r, navigator.onLine ? 4000 : 50))]); };
+  (() => { const bar = document.createElement('div'); bar.id = 'offBar'; bar.textContent = '📴 אין קליטה – אפשר להמשיך לעבוד, הכול יסתנכרן כשהקליטה תחזור'; bar.style.cssText = 'position:fixed;top:0;inset-inline:0;z-index:50;background:#13213f;color:#f3d999;text-align:center;font:600 13px Heebo,sans-serif;padding:6px 10px;display:none';
+    const upd = () => { bar.style.display = navigator.onLine ? 'none' : 'block'; }; addEventListener('online', upd); addEventListener('offline', upd); document.addEventListener('DOMContentLoaded', () => { document.body.append(bar); upd(); }); if (document.body) { document.body.append(bar); upd(); } })();
   function wrapDoc(f, ref){
     return {
       id: ref.id,
-      update: p => f.updateDoc(ref, p), set: d => f.setDoc(ref, d), delete: () => f.deleteDoc(ref),
+      update: p => quick(f.updateDoc(ref, p)), set: d => quick(f.setDoc(ref, d)), delete: () => quick(f.deleteDoc(ref)),
       get: async () => { const s = await f.getDoc(ref); return {id: s.id, exists: s.exists(), data: () => s.data()}; },
       onSnapshot: (next, err) => f.onSnapshot(ref, s => next({id: s.id, exists: s.exists(), data: () => s.data()}), err)
     };
@@ -83,7 +88,7 @@
     const {f, db} = await fs();
     return {
       collection: name => { const col = f.collection(db, ...base(), name); return {
-        add: async d => { const r = await f.addDoc(col, d); return {id: r.id}; },
+        add: async d => { const r = f.doc(col); await quick(f.setDoc(r, d)); return {id: r.id}; },
         doc: id => wrapDoc(f, f.doc(col, id)),
         onSnapshot: (next, err) => f.onSnapshot(col, s => next({docs: s.docs.map(d => ({id: d.id, data: () => d.data()}))}), err)
       }; },
@@ -1006,6 +1011,23 @@ li.done{background:#faf7f0}
 .stepc .stip{font-size:13px;color:#4d5670;margin:10px 0 0}
 .stepc .sft{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .stepc .sft button{background:transparent;color:#4d5670;border:1px solid #ebe2cf;border-radius:999px;min-height:36px;padding:0 14px;font:600 14px Heebo,sans-serif}
+
+/* ===== מצב לילה ===== */
+:root.night{color-scheme:dark;--bg:#0d1424;--card:#16203a;--ink:#eef1f8;--mute:#aab3c8;--line:#28345a;--chip:#1d2947;--bluechip:#1d2947;--gold:#e2c27e;--gold2:#c9a45c;--goldsoft:#2a2618;--navy:#e2c27e;--navy2:#d2ad62;--silver:#c9b48a;--red:#9fb6ff;--soft:0 1px 2px rgba(0,0,0,.4)}
+:root.night body{background:#0d1424;color:var(--ink)}
+:root.night header,:root.night .hero,:root.night .top{background:linear-gradient(#141d33,#0d1424)!important}
+:root.night .tabbar{background:rgba(13,20,36,.97)!important}
+:root.night input,:root.night select,:root.night textarea{background:#101a30!important;color:var(--ink)!important;border-color:var(--line)!important}
+:root.night li.task,:root.night .card,:root.night .kids,:root.night .stepc,:root.night .shab,:root.night .nextcard,:root.night .rcard,:root.night .heard,:root.night .datescard,:root.night .todayblock,:root.night #month .day,:root.night .alrt .ab{background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important}
+:root.night button.go,:root.night #go,:root.night .remp button[aria-pressed=true]{background:#d2ad62!important;color:#0d1424!important}
+:root.night .latebar{background:#3a1f22!important;color:#ffb3a8!important}
+:root.night .grp,:root.night h1,:root.night h2,:root.night h3{color:var(--ink)}
+:root.night .grp.late,:root.night .lateTxt{color:#ff9d8f!important}
+.wdp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;padding:8px;border:1.5px solid var(--gold2,#d2ad62);border-radius:14px;background:var(--card)}.wdp b{width:100%;font-size:14px}.wdp button{min-width:42px;min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font:700 15px Heebo,sans-serif;color:var(--ink)}.wdp button[aria-pressed=true]{background:var(--navy,#13213f);color:#fff}.wdp .ok{background:#2a7f2e;color:#fff;border:0;padding:0 16px}
+:root.night #sayForm,:root.night .who,:root.night .extra,:root.night .mgrid,:root.night .sbar,:root.night #gear,:root.night #share,:root.night #xl,:root.night .logo,:root.night .shp{background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important}
+:root.night .who button[aria-pressed=true]{background:#d2ad62!important;color:#0d1424!important}
+:root.night .chip.urn{background:#3a3220!important;color:#f3d999!important}
+.klink{border:1px dashed var(--line);background:transparent;border-radius:999px;padding:4px 12px;font:500 13px Heebo,sans-serif;color:var(--mute);margin:0 0 6px}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -1025,7 +1047,7 @@ li.done{background:#faf7f0}
       <select id="who" aria-label="של מי"><option value="both">שנינו</option><option value="me">שמעון</option><option value="her">שירן</option></select>
       <input id="due" type="date" aria-label="תאריך">
       <input id="tm" type="time" aria-label="שעה">
-      <select id="rep" aria-label="חוזר"><option value="">פעם אחת</option><option value="daily">כל יום</option><option value="weekly">כל שבוע</option><option value="monthly">כל חודש</option></select>
+      <select id="rep" aria-label="חוזר"><option value="">פעם אחת</option><option value="daily">כל יום</option><option value="weekly">כל שבוע</option><option value="biweekly">כל שבועיים</option><option value="monthly">כל חודש</option><option value="yearly">כל שנה</option><option value="__wd">ימים מסוימים בשבוע…</option></select>
     </div>
     <p class="vhint" id="vhint" hidden>🎤 לוחצים על המיקרופון ומדברים. כשמסיימים, המוח מבצע ועונה בקול.</p>
     <p class="saynote" id="note"></p>
@@ -1099,6 +1121,8 @@ li.done{background:#faf7f0}
       <label class="fl">העיר שלכם<select id="sCity"></select></label>
       <p class="small">כניסת השבת וצאתה יופיעו בלוח, בימי שישי ושבת. הזמנים מחושבים בקירוב, בטווח של דקה או שתיים.</p>
       <h3 class="sh">התראות</h3>
+      <label class="tg"><input type="checkbox" id="sMorning"><span>☀️ הודעת בוקר לטלפון ב-7:30 עם המשימות של היום</span></label>
+      <label class="tg"><input type="checkbox" id="sNight"><span>🌙 מצב לילה אוטומטי (כהה בין 19:00 ל-6:00)</span></label>
       <label class="tg"><input type="checkbox" id="sRem30"><span>🔔 התראה חצי שעה לפני כל משימה עם שעה</span></label>
       <label class="tg"><input type="checkbox" id="sSteps"><span>👟 אתגר צעדים משפחתי במסך הראשי</span></label>
       <label class="tg"><input type="checkbox" id="sShab"><span>🕯 צ'קליסט הכנות לשבת בימי חמישי ושישי</span></label>
@@ -1210,7 +1234,9 @@ const WHO = {both:'שנינו', me:'שמעון', her:'שירן'};
 const validWho = w => typeof w === 'string' && Object.prototype.hasOwnProperty.call(WHO, w);
 const MCOL = ['#0f8a7a','#b4531e','#7b3fb5','#2a7f2e','#c2185b','#46607f'];
 const members = () => (Array.isArray(settings.members) ? settings.members : []).filter(m => m && /^m[0-9a-z]{3,12}$/.test(m.id) && m.name);
-const REP = {daily:'כל יום', weekly:'כל שבוע', monthly:'כל חודש'};
+const REP_BASE = {daily:'כל יום', weekly:'כל שבוע', biweekly:'כל שבועיים', monthly:'כל חודש', yearly:'כל שנה'};
+const repLabel = k => REP_BASE[k] || (typeof k === 'string' && /^wd:[0-6](,[0-6])*$/.test(k) ? 'כל ' + k.slice(3).split(',').map(i => ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'][+i]).join(' ו') : undefined);
+const REP = new Proxy(REP_BASE, {get: (o, k) => repLabel(k)}); /* מקבל גם wd:0,3 = ימים מסוימים */
 const REMS = {'10':'10 דק׳ לפני', '30':'חצי שעה לפני', '60':'שעה לפני', '90':'שעה וחצי לפני', '120':'שעתיים לפני', '1440':'יום לפני'};
 const REM_PICK = ['1440', '90', '30']; /* האפשרויות שמופיעות בעריכה */
 const DAYS = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
@@ -1225,6 +1251,9 @@ const addDays = (s, n) => { const x = parse(s); x.setDate(x.getDate() + n); retu
 function nextDate(s, rep){
   if (rep === 'daily') return addDays(s, 1);
   if (rep === 'weekly') return addDays(s, 7);
+  if (rep === 'biweekly') return addDays(s, 14);
+  if (rep === 'yearly') { const [y, m, d] = s.split('-').map(Number); return isoOf(new Date(y + 1, m - 1, Math.min(d, new Date(y + 1, m, 0).getDate()))); }
+  if (typeof rep === 'string' && rep.startsWith('wd:')) { const ds = rep.slice(3).split(',').map(Number); for (let i = 1; i <= 7; i++) { const n = addDays(s, i); if (ds.includes(parse(n).getDay())) return n; } return addDays(s, 7); }
   const [y,m,d] = s.split('-').map(Number);
   return isoOf(new Date(y, m, Math.min(d, new Date(y, m + 1, 0).getDate())));
 }
@@ -1338,7 +1367,7 @@ let mcp = null, calOn = false, calErr = '', events = {}, calKey = '', calUnsub =
 try { calOn = localStorage.getItem('amsalem-cal') === '1'; } catch(e){}
 const calst = m => { $('calst').textContent = m || ''; };
 const sig = t => [t.title, t.due, t.time, t.repeat, t.who].join('|') + (remsOf(t).length ? '|r' + remsOf(t).join(',') : '');
-const FREQ = {daily:'DAILY', weekly:'WEEKLY', monthly:'MONTHLY'};
+const FREQ = new Proxy({daily:'DAILY', weekly:'WEEKLY', biweekly:'WEEKLY;INTERVAL=2', monthly:'MONTHLY', yearly:'YEARLY'}, {get: (o, k) => o[k] || (typeof k === 'string' && k.startsWith('wd:') ? 'WEEKLY;BYDAY=' + k.slice(3).split(',').map(i => ['SU','MO','TU','WE','TH','FR','SA'][+i]).join(',') : undefined)});
 function evTimes(t){
   if (!t.time) return {allDay: true, startTime: t.due + 'T00:00:00', endTime: addDays(t.due, 1) + 'T00:00:00'};
   const [y,m,d] = t.due.split('-').map(Number), [h,mi] = t.time.split(':').map(Number);
@@ -1511,6 +1540,19 @@ function whenTxt(due, time, t0){
   if (n < 7) return 'ביום ' + DAYS[parse(due).getDay()] + at;
   return 'יום ' + SD[parse(due).getDay()] + ' ' + fmt(due) + at;
 }
+/* בחירת ימים בשבוע לחזרה */
+function wdPick(sel){
+  const prev = sel.dataset.prev || ''; sel.value = prev;
+  const old = document.querySelector('.wdp'); if (old) old.remove();
+  const box = document.createElement('div'); box.className = 'wdp'; const on = new Set();
+  const h = document.createElement('b'); h.textContent = 'באילו ימים?'; box.append(h);
+  ['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'].forEach((d, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = d; b.setAttribute('aria-label', 'יום ' + DAYS[i]); b.setAttribute('aria-pressed', 'false'); b.onclick = () => { if (on.has(i)) on.delete(i); else on.add(i); b.setAttribute('aria-pressed', on.has(i)); }; box.append(b); });
+  const ok = document.createElement('button'); ok.type = 'button'; ok.className = 'ok'; ok.textContent = 'אישור';
+  ok.onclick = () => { if (!on.size) return box.remove(); const code = 'wd:' + [...on].sort().join(','); repSelSet(sel, code); box.remove(); };
+  box.append(ok); (sel.closest('.det') || sel.parentElement).after(box);
+}
+document.addEventListener('change', e => { const t = e.target; if (t && t.tagName === 'SELECT') { if (t.value === '__wd') wdPick(t); else t.dataset.prev = t.value; } }, true);
+function repSelSet(sel, v){ if (v && !REP_BASE[v] && REP[v] && ![...sel.options].some(o => o.value === v)) { const o = document.createElement('option'); o.value = v; o.textContent = REP[v]; sel.insertBefore(o, sel.querySelector('option[value="__wd"]')); } sel.value = v || ''; sel.dataset.prev = v || ''; }
 function taskRow(t, t0){
   const li = document.createElement('li');
   if (editId === t.id && !editDrawn) { editDrawn = true; return editRow(li, t); }
@@ -1543,7 +1585,7 @@ function taskRow(t, t0){
 }
 function editRow(li, t){
   li.className = 'edit';
-  li.innerHTML = '<input aria-label="שם המשימה" maxlength="200"><div class="det"><select aria-label="של מי"><option value="both">שנינו</option><option value="me">שמעון</option><option value="her">שירן</option></select><input type="date" aria-label="תאריך"><input type="time" aria-label="שעה"><select aria-label="חוזר"><option value="">פעם אחת</option><option value="daily">כל יום</option><option value="weekly">כל שבוע</option><option value="monthly">כל חודש</option></select></div><div class="eb"><button class="ok" type="button">שמירה</button><button class="ghost" type="button">סגירה</button><a class="calbtn" target="_blank" rel="noopener" hidden>זימון ביומן</a><button class="danger" type="button">מחיקה</button></div>';
+  li.innerHTML = '<input aria-label="שם המשימה" maxlength="200"><div class="det"><select aria-label="של מי"><option value="both">שנינו</option><option value="me">שמעון</option><option value="her">שירן</option></select><input type="date" aria-label="תאריך"><input type="time" aria-label="שעה"><select aria-label="חוזר"><option value="">פעם אחת</option><option value="daily">כל יום</option><option value="weekly">כל שבוע</option><option value="biweekly">כל שבועיים</option><option value="monthly">כל חודש</option><option value="yearly">כל שנה</option><option value="__wd">ימים מסוימים בשבוע…</option></select></div><div class="eb"><button class="ok" type="button">שמירה</button><button class="ghost" type="button">סגירה</button><a class="calbtn" target="_blank" rel="noopener" hidden>זימון ביומן</a><button class="danger" type="button">מחיקה</button></div>';
   const [ti, wh, du, tm, rp] = li.querySelectorAll('input,select');
   const nt = document.createElement('textarea'); nt.className = 'note-in'; nt.placeholder = 'הערה: כתובת, טלפון, פרטים...'; nt.setAttribute('aria-label', 'הערה'); nt.value = t.note || ''; nt.maxLength = 2000;
   const ph = document.createElement('div'); ph.className = 'photos';
@@ -1586,7 +1628,7 @@ function editRow(li, t){
   const qd = document.createElement('div'); qd.className = 'qd';
   [['היום', () => today()], ['מחר', () => addDays(today(), 1)], ['בעוד שבוע', () => addDays(du.value || today(), 7)], ['בלי תאריך', () => '']].forEach(([l, f]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l; b.onclick = () => { du.value = f(); if (!du.value) tm.value = ''; }; qd.append(b); });
   li.querySelector('.det').after(qd, nt, ph, ex);
-  ti.value = t.title; wh.value = t.who || 'both'; du.value = t.due || ''; tm.value = t.time || ''; rp.value = t.repeat || '';
+  ti.value = t.title; wh.value = t.who || 'both'; du.value = t.due || ''; tm.value = t.time || ''; repSelSet(rp, t.repeat || '');
   const [save, close, del] = li.querySelectorAll('.eb button');
   const cal = li.querySelector('.calbtn');
   if (t.due) { cal.hidden = false; cal.href = calUrl(t); }
@@ -1835,7 +1877,7 @@ function brainPrompt(text, spoken){
     'remind (לא חובה): דקות לתזכורת לפני משימה עם שעה, אם התבקשה ("תזכיר לי שעה לפני" = 60, "שעה וחצי לפני" = 90, "חצי שעה לפני" = 30, "יום לפני" = 1440). כמה תזכורות = מופרדות בפסיק ("יום לפני וחצי שעה לפני" = "1440,30"). rotate=true למשימה קבועה בתורות ("כל שבוע בתורות").\n' +
     'place: מקום או כתובת אם נאמרו ("בקריה", "ברחוב הרצל 5 אשדוד"), לניווט. steps: רשימת שלבים קצרים אם המשימה מורכבת או שהתבקש לפרק אותה לשלבים ("תפרק את המסיבה לשלבים" = update עם steps). מספר טלפון שנאמר נשמר ב-note.\n' +
     'star=true אם נאמר שהמשימה חשובה או דחופה.\n' +
-    'who: me (' + WHO.me + '), her (' + WHO.her + ') או both (שניהם או לא צוין). due: YYYY-MM-DD או "". time: HH:MM או "". repeat: daily, weekly, monthly או "".\n' +
+    'who: me (' + WHO.me + '), her (' + WHO.her + ') או both (שניהם או לא צוין). due: YYYY-MM-DD או "". time: HH:MM או "". repeat: daily, weekly, biweekly (כל שבועיים), monthly, yearly (כל שנה), wd:0,3 (ימים מסוימים: 0=ראשון ... 6=שבת, למשל "כל ראשון ורביעי" = wd:0,3) או "".\n' +
     '"מחר", "ביום שישי" (הקרוב הבא) הופכים לתאריך לפי רשימת הימים. "בחמש" בלי בוקר = 17:00; "בבוקר" 09:00, "בצהריים" 13:00, "בערב" 19:00 אם לא נאמרה שעה. שעה בלי תאריך = היום. "כל יום שלישי" = weekly עם due של יום שלישי הקרוב.\n' +
     '"בעוד X ימים/שבועות/חודש" = חשב מהיום. "בשבוע הבא" בלי יום = יום ראשון הבא. "בסוף השבוע" = יום שישי הקרוב. "בתחילת החודש" = ה-1 בחודש הבא. "הערב" = היום 19:00 אם לא נאמרה שעה. "תזכיר לי ..." = משימה חדשה (ועם remind רק אם נאמר כמה זמן לפני).\n' +
     'כמה דברים במשפט אחד ("לקנות מתנה, להתקשר לאמא ולשלם חשמל") = כמה פריטים נפרדים ב-add, כל אחד עם הכותרת, התאריך והשעה שלו.\n' +
@@ -1889,6 +1931,7 @@ $('mic').onclick = () => {
   dict = window.claude ? await claude.use('dictation') : null;
   if (!dict) return;
   $('mic').hidden = false; $('vhint').hidden = false;
+  if (/[?&]add=mic/.test(location.search)) { history.replaceState(null, '', location.pathname + location.hash); view = 'month'; setTimeout(() => { window.scrollTo(0, 0); $('t').focus(); $('mic').click(); }, 600); }
   const show = () => { $('t').value = baseText + (baseText && partial ? ' ' : '') + partial; };
   dict.onPartial(({text}) => { partial = text; if (text) { gotWords = true; if ($('note').textContent.startsWith('מקשיב')) note('מקשיב… ✓ שומע אותך'); } show(); });
   dict.onFinal(({text}) => { const tx = String(text || ''); if (tx.trim()) gotWords = true; baseText = baseText ? (baseText + (/^\s/.test(tx) ? '' : ' ') + tx) : tx.trimStart(); partial = ''; show(); });
@@ -2068,6 +2111,7 @@ function applyNames(){
   else document.documentElement.style.removeProperty('--red');
 }
 function fillSettings(){
+  $('sMorning').checked = settings.morningPush !== false; $('sNight').checked = settings.night !== false;
   const set = (id, v) => { const el = $(id); if (el && document.activeElement !== el) el.value = v || ''; };
   set('sMe', settings.meName); set('sHer', settings.herName); set('sHerEmail', settings.herEmail || 'shirangueta1988@gmail.com');
   $('sCity').value = cityName(); drawFam();
@@ -2409,6 +2453,10 @@ function urnAt(iso){ if (settings.urn === false || parse(iso).getDay() !== 5) re
 function remsOf(t){ if (t && String(t.remind) === '0') return []; const a = String((t && t.remind) || '').split(',').map(Number).filter(n => n > 0 && n <= 40320); if (a.length) return [...new Set(a)].sort((x, y) => y - x); return t && t.time && settings.rem30 !== false ? [30] : []; }
 function remOf(t){ const a = remsOf(t); return a.length ? a[0] : 0; }
 $('sRem30').addEventListener('change', e => change({rem30: e.target.checked}));
+$('sMorning').addEventListener('change', e => change({morningPush: e.target.checked}));
+$('sNight').addEventListener('change', e => { change({night: e.target.checked}); setTimeout(nightTick, 300); });
+function nightTick(){ const h = new Date().getHours(); document.documentElement.classList.toggle('night', settings.night !== false && (h >= 19 || h < 6)); }
+setInterval(nightTick, 60000); setTimeout(nightTick, 800);
 $('sUrn').addEventListener('change', e => change({urn: e.target.checked}));
 let alertRole = '';
 (async () => {
@@ -2939,6 +2987,7 @@ function renderKids(t0){
   ms.forEach(m => {
     const k = document.createElement('div'); k.className = 'kid'; k.style.setProperty('--mc', m.color);
     const st = starsOf(m.id);
+    if (window.__famUrl) { const lk = document.createElement('button'); lk.type = 'button'; lk.className = 'klink'; lk.textContent = '📲 קישור לטלפון שלה'; lk.onclick = async () => { const u = window.__famUrl() + '&k=' + m.id; const txt = 'היי ' + m.name + ' ⭐ זו האפליקציה של המטלות שלך. פתחי ושמרי במסך הבית:\n' + u; try { if (navigator.share) await navigator.share({text: txt}); else { await navigator.clipboard.writeText(u); toast('הקישור הועתק ✓'); } } catch(e){} }; k.append(lk); }
     const kn = document.createElement('div'); kn.className = 'kn'; const dot = document.createElement('i'); const nm = document.createElement('span'); nm.textContent = m.name; const ks = document.createElement('span'); ks.className = 'ks'; ks.textContent = '⭐ ' + st + ' / ' + goal + ' · 💰 ' + balanceOf(m.id); kn.append(dot, nm, ks); kidBadges(nm, m.id);
     const bar = document.createElement('div'); bar.className = 'kbar'; const fill = document.createElement('div'); fill.style.width = Math.min(100, Math.round(st / goal * 100)) + '%'; bar.append(fill);
     k.append(kn, bar);
@@ -3020,6 +3069,7 @@ function renderKids(t0){
 
 /* ---- חנות פרסים ---- */
 var rewards = [], kidsMode = false, kmSel = '', kmPin = false, kmMsg = '';
+var kidLock = ''; try { const mk = location.hash.match(/[&#]k=(m[0-9a-z]{3,12})/); if (mk) { localStorage.setItem('amsalem-kidlock', mk[1]); localStorage.setItem('amsalem-kidsmode', '1'); localStorage.setItem('amsalem-role', 'kids'); history.replaceState(null, '', location.pathname + location.search + location.hash.replace(/&k=m[0-9a-z]+/, '')); } kidLock = localStorage.getItem('amsalem-kidlock') || ''; } catch(e){}
 try { const v = localStorage.getItem('amsalem-kidsmode'); kidsMode = v === '1' || (v === null && localStorage.getItem('amsalem-role') === 'kids'); } catch(e){}
 const prizes = () => (Array.isArray(settings.kidPrizes) ? settings.kidPrizes : []).filter(p => p && p.t && +p.c > 0).slice(0, 20);
 const earnedOf = id => tasks.filter(t => t.done && t.who === id && t.kidOk).length;
@@ -3054,7 +3104,7 @@ function drawPrizeEditor(box){
 }
 
 /* ---- מצב ילדים ---- */
-function setKidsMode(on){ kidsMode = on; kmSel = ''; kmPin = false; kmMsg = ''; try { localStorage.setItem('amsalem-kidsmode', on ? '1' : '0'); } catch(e){} if (on) kidUnlock = 0; render(); }
+function setKidsMode(on){ if (!on && kidLock) { kidLock = ''; try { localStorage.removeItem('amsalem-kidlock'); } catch(e){} } kidsMode = on; kmSel = kidLock || ''; kmPin = false; kmMsg = ''; try { localStorage.setItem('amsalem-kidsmode', on ? '1' : '0'); } catch(e){} if (on) kidUnlock = 0; render(); }
 function renderKidsMode(){
   const box = $('kidsMode'); if (!box) return;
   const ms = members();
@@ -3069,7 +3119,8 @@ function renderKidsMode(){
   const m = ms.find(x => x.id === kmSel);
   h2.textContent = m ? m.name : '⭐ מי את?';
   hd.append(h2);
-  if (m) { const bk = document.createElement('button'); bk.type = 'button'; bk.textContent = '→ חזרה'; bk.onclick = () => { kmSel = ''; render(); }; hd.append(bk); }
+  if (kidLock && !kmSel && ms.some(x => x.id === kidLock)) { kmSel = kidLock; return renderKidsMode(); }
+  if (m && !kidLock) { const bk = document.createElement('button'); bk.type = 'button'; bk.textContent = '→ חזרה'; bk.onclick = () => { kmSel = ''; render(); }; hd.append(bk); }
   inn.append(hd);
   if (!m) {
     const g = document.createElement('div'); g.className = 'kgrid';
