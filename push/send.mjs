@@ -68,6 +68,13 @@ const main = async () => {
     if (c && (c.by === 'me' || c.by === 'her') && now - (+c.at || 0) < 3 * 36e5)
       msgs.push({key: 'c|' + t.id + '|' + c.at, roles: [other(c.by)], title: '💬 ' + WHO[c.by] + ' על "' + String(t.title).slice(0, 40) + '"', body: String(c.t || '').slice(0, 140)});
   }
+  // 🤝 בקשה לקחת משימה, ותשובה עליה
+  for (const t of tasks) {
+    const a = t.ask; if (t.done || !a || (a.from !== 'me' && a.from !== 'her')) continue;
+    const o = other(a.from), g = (r, m, f) => r === 'her' ? f : m;
+    if (a.st === 'wait' && now - (+a.at || 0) < 6 * 36e5) msgs.push({key: 'ask|' + t.id + '|' + a.at, roles: [o], title: '🤝 ' + WHO[a.from] + ' ' + g(a.from, 'מבקש', 'מבקשת') + ' ' + g(o, 'שתיקח', 'שתיקחי') + ' משימה', body: t.title});
+    if ((a.st === 'ok' || a.st === 'no') && now - (+a.rAt || 0) < 3 * 36e5) msgs.push({key: 'askr|' + t.id + '|' + a.rAt, roles: [a.from], title: a.st === 'ok' ? '👍 ' + WHO[o] + ' ' + g(o, 'לקח', 'לקחה') + ' את המשימה' : '🙅 ' + WHO[o] + ' לא ' + g(o, 'יכול', 'יכולה') + ' – המשימה חזרה אליך', body: t.title});
+  }
   // ☀️ הודעת בוקר: 7:30–10:00, פעם ביום לכל אחד, עם המשימות שלו להיום
   const hmNow = P.hour + ':' + P.minute;
   if (settings.morningPush !== false && hmNow >= '07:30' && hmNow < '10:00') {

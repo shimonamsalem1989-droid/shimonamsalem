@@ -1039,6 +1039,20 @@ li.done{background:#faf7f0}
 .lockset{display:flex;gap:8px;flex-wrap:wrap}.lockset button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 12px;font:600 13px Heebo,sans-serif;color:var(--ink)}
 .lockscr{position:fixed;inset:0;z-index:100;background:#13213f;display:grid;place-items:center}.lockscr form{display:grid;gap:12px;width:min(320px,86vw);text-align:center}.lockscr h2{color:#f3d999;margin:0 0 8px}.lockscr input{font-size:28px;text-align:center;letter-spacing:8px;min-height:56px;border-radius:14px;border:0}.lockscr button{min-height:50px;border-radius:999px;border:0;background:#d2ad62;color:#13213f;font:700 17px Heebo,sans-serif}.lockscr .bio{background:transparent;border:1.5px solid #d2ad62;color:#f3d999}.lockscr p{color:#ffb3a8;margin:0;min-height:20px}
 :root.night .cm.mine{background:#22305a}:root.night .msg div{background:#0d1424}
+
+#toastUndo{display:none!important}.toast[hidden]{display:none!important}:root.night .toast div{color:#13213f}
+.catbar{display:flex;gap:6px;overflow-x:auto;margin:6px 0 4px;padding-bottom:2px;scrollbar-width:none}.catbar::-webkit-scrollbar{display:none}.catbar button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-height:36px;padding:0 12px;font:600 13px Heebo,sans-serif}.catbar button[aria-pressed=true]{background:#13213f;color:#f3d999;border-color:#13213f}
+.top3{background:linear-gradient(160deg,#13213f,#22305a);color:#fff;border-radius:20px;padding:12px 14px;margin:10px 0;display:grid;gap:8px}.t3h{display:flex;justify-content:space-between;align-items:center}.t3h b{color:#f3d999;font-size:15px}.t3h span{font-size:13px;color:#ffd27a}
+.t3r{display:grid;grid-template-columns:28px 1fr 44px;align-items:center;gap:10px;background:rgba(255,255,255,.07);border-radius:14px;padding:8px 10px}.t3r i{font-style:normal;font-weight:800;color:#13213f;background:#d2ad62;border-radius:50%;width:26px;height:26px;display:grid;place-items:center}.t3r div{display:grid;min-width:0}.t3r b{cursor:pointer;overflow:hidden;text-overflow:ellipsis}.t3r small{color:#c9d3ea;font-size:12px}.t3ok{width:42px;height:42px;border-radius:50%;border:2px solid #d2ad62;background:transparent;color:#f3d999;font-size:20px;font-weight:800}
+.meta .ctg{font-size:14px}.meta .mins{color:var(--mute);font-size:12px}.meta .askst{color:#8a6b1f;font-weight:600;font-size:12px}
+.askbox,.stuck{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;padding:8px 10px;border-radius:12px;background:#fff6dd;border:1px solid #ecd59a;font-size:13px;color:#13213f}.stuck{background:#fdeeee;border-color:#f1c4c4}.askbox span,.stuck span{flex:1 1 100%;font-weight:600}
+.askbox button,.stuck button{border:1px solid var(--line);background:#fff;border-radius:999px;min-height:34px;padding:0 12px;font:600 13px Heebo,sans-serif;color:#13213f}.askbox .ay{background:#13213f;color:#f3d999;border-color:#13213f}
+.askrow{grid-column:1/-1}.askrow button{width:100%;min-height:44px;border-radius:999px;border:1.5px dashed #d2ad62;background:transparent;font:600 14px Heebo,sans-serif;color:var(--ink)}
+.lpop{text-align:right;display:grid;gap:10px;max-height:86vh;overflow:auto}.lpop h3{margin:0 0 4px;font-size:17px}.lgrid{display:grid;gap:8px}.lgrid button,.ldate button{min-height:48px;border-radius:14px;border:1.5px solid #e2d3ad;background:#fff;font:600 15px Heebo,sans-serif;color:#13213f;text-align:right;padding:0 14px}
+.ldate{display:flex;gap:8px}.ldate input{flex:1;min-height:48px;border-radius:14px;border:1.5px solid #e2d3ad;padding:0 10px;font:15px Heebo,sans-serif}.lpop .ghost{min-height:44px;border-radius:999px;border:0;background:transparent;font:600 14px Heebo,sans-serif;color:#13213f}
+.qrow{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 12px;border:1px solid #eadfc3}.qrow div{flex:1;display:grid;cursor:pointer;min-width:0}.qrow small{color:#6b7280;font-size:12px}.qrow button{min-height:40px;border-radius:999px;border:0;background:#13213f;color:#f3d999;font:700 14px Heebo,sans-serif;padding:0 14px}.qrow.qdone{opacity:.45}.qrow.qdone b{text-decoration:line-through}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:1200;overflow:hidden}.confetti span{position:absolute;top:-40px;animation:cfall 2s ease-in forwards}@keyframes cfall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+:root.night .catbar button{background:#1a2440;color:#e8ecf6}:root.night .askbox{background:#3a3220;color:#f3e6c4;border-color:#5a4a26}:root.night .stuck{background:#3a2226;color:#f6d6d6;border-color:#5a2e34}:root.night .askbox button,:root.night .stuck button{background:#1a2440;color:#e8ecf6}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -1083,9 +1097,11 @@ li.done{background:#faf7f0}
   </div>
   <div class="latebar" id="lateBar" hidden></div>
   <div class="planbar" id="planBar" hidden><button type="button" id="planBtn">🗓 תכנן לי את השבוע</button><span id="planInfo"></span></div>
-  <div class="tplbar" id="tplBar" hidden><button type="button" id="tplBtn">📋 רשימה מוכנה</button><button type="button" id="sayDay">🔊 מה יש לי היום?</button></div>
+  <div class="tplbar" id="tplBar" hidden><button type="button" id="tplBtn">📋 רשימה מוכנה</button><button type="button" id="sayDay">🔊 מה יש לי היום?</button><button type="button" id="quickBtn">⏱ יש לי 10 דקות</button></div>
+  <div class="catbar" id="catBar" hidden></div>
   <div class="rcard" id="planCard" hidden></div>
   <div class="closeday" id="closeDay" hidden></div>
+  <div class="top3" id="top3" hidden></div>
   <div class="nextcard" id="nextCard" hidden></div>
   <div class="shab" id="shabCard" hidden></div>
   <div class="kids" id="kidsCard" hidden></div>
@@ -1094,7 +1110,7 @@ li.done{background:#faf7f0}
   <div class="kmode" id="kidsMode" hidden></div>
   <div class="instbar" id="instBar" hidden><span>📲 להוסיף את אמסלם משימות למסך הבית, כמו אפליקציה?</span><button type="button" id="instHow">איך?</button><button type="button" class="x" id="instX" aria-label="סגירה">×</button></div>
   <div class="instcard" id="instCard" hidden></div>
-  <p class="swhint" id="swHint" hidden>👆 טיפ: מחליקים משימה ימינה ✓ בוצע, שמאלה ⏭ למחר. נגיעה פותחת לעריכה.</p>
+  <p class="swhint" id="swHint" hidden>👆 טיפ: מחליקים משימה ימינה ✓ בוצע, שמאלה ⏰ לדחות (הערב, מחר, סוף השבוע…). נגיעה פותחת לעריכה.</p>
   <div id="list"></div>
   <div class="calbar" id="calbar" hidden><button type="button" id="calBtn" aria-pressed="false">סנכרון עם יומן Google</button><span id="calst"></span></div>
   <div id="month" hidden></div>
@@ -1586,6 +1602,7 @@ function taskRow(t, t0){
   chk.onclick = () => t.done ? write(t.id, {done:false, doneAt:null}) : finish(t);
   const m = li.querySelector('.meta');
   const add = (cls, txt) => { const s = document.createElement('span'); if (cls) s.className = cls; s.textContent = txt; m.append(s); };
+  if (!t.done) { const c = catOf(t); if (c !== 'other') add('ctg', TCATS[c].split(' ')[0]); if (+t.mins > 0) add('mins', '⏱ ' + (+t.mins >= 60 ? Math.round(t.mins / 6) / 10 + ' שע׳' : t.mins + ' דק׳')); }
   if (t.who !== 'both') { add('tag', WHO[t.who] || 'שנינו'); const mm = members().find(x => x.id === t.who); if (mm) { const tg = m.lastChild; tg.classList.add('mem'); tg.style.setProperty('--mc', mm.color); } }
   if (t.due) { if (!t.done && t.due < t0) add('lateTxt', '⏰ ' + whenTxt(t.due, t.time, t0)); else add('when', '📅 ' + whenTxt(t.due, t.time, t0)); }
   else if (t.time) add('when', '🕐 בשעה ' + t.time);
@@ -1598,6 +1615,7 @@ function taskRow(t, t0){
   if (t.bill && +t.amount > 0) add('', '₪' + (+t.amount).toLocaleString('he-IL'));
   if (t.note) { const nn = document.createElement('div'); nn.className = 'tnote'; nn.textContent = t.note; m.after(nn); }
   { const st = cleanSteps(t.steps); if (st.length) add('stc', '☑ ' + st.filter(x => x.d).length + '/' + st.length); const qa = !t.done && quickActs(t); if (qa) m.after(qa); const sl2 = stepsList(t); if (sl2) m.after(sl2); }
+  if (!t.done) taskExtras(li, t, m);
   return li;
 }
 function editRow(li, t){
@@ -1634,7 +1652,9 @@ function editRow(li, t){
   const sl = document.createElement('label'); sl.className = 'tgrow'; const sc = document.createElement('input'); sc.type = 'checkbox'; sc.checked = !!t.star; sl.append(sc, document.createTextNode('⭐ חשוב: להציג בראש הרשימה'));
   const pl = document.createElement('label'); pl.textContent = '📍 מקום (לניווט ב-Waze)'; const pi = document.createElement('input'); pi.value = t.place || ''; pi.placeholder = 'למשל: הקריה, תל אביב'; pi.maxLength = 80; pl.append(pi);
   const evl = document.createElement('label'); evl.className = 'tgrow'; const ec = document.createElement('input'); ec.type = 'checkbox'; ec.checked = isEvent(t); evl.append(ec, document.createTextNode('📅 אירוע: נסגר לבד אחרי שהזמן עבר'));
-  ex.append(sl, evl, rl, pl, tl);
+  const cgl = document.createElement('label'); cgl.textContent = '🏷 קטגוריה'; const cgs = document.createElement('select'); [['', 'אוטומטי (' + TCATS[catOf({...t, cat: ''})] + ')'], ...Object.entries(TCATS)].forEach(([v, l]) => { const o = document.createElement('option'); o.value = v; o.textContent = l; cgs.append(o); }); cgs.value = TCATS[t.cat] ? t.cat : ''; cgl.append(cgs);
+  const mnl = document.createElement('label'); mnl.textContent = '⏱ כמה זמן זה לוקח'; const mns = document.createElement('select'); [['', 'לא ידוע'], ['5', '5 דקות'], ['10', '10 דקות'], ['20', '20 דקות'], ['30', 'חצי שעה'], ['60', 'שעה'], ['120', 'שעתיים ומעלה']].forEach(([v, l]) => { const o = document.createElement('option'); o.value = v; o.textContent = l; mns.append(o); }); if (+t.mins > 0 && ![...mns.options].some(o => o.value === String(t.mins))) { const o = document.createElement('option'); o.value = String(t.mins); o.textContent = t.mins + ' דקות'; mns.append(o); } mns.value = +t.mins > 0 ? String(t.mins) : ''; mnl.append(mns);
+  ex.append(sl, evl, rl, pl, cgl, mnl, tl);
   { const cb = document.createElement('div'); cb.className = 'cmts'; const hh = document.createElement('b'); hh.textContent = '💬 הערות ושיחה על המשימה'; cb.append(hh);
     const cs = Array.isArray(t.comments) ? t.comments : [];
     cs.slice(-20).forEach(c => { const r = document.createElement('div'); r.className = 'cm' + (c.by === (alertRole === 'her' || alertRole === 'me' ? alertRole : speaker) ? ' mine' : ''); const w = document.createElement('small'); w.textContent = (WHO[c.by] || '') + ' · ' + new Date(c.at).toLocaleString('he-IL', {day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit'}); const tx = document.createElement('span'); tx.textContent = c.t; r.append(w, tx); cb.append(r); });
@@ -1642,6 +1662,7 @@ function editRow(li, t){
     const send = async () => { const v = ci.value.trim(); if (!v) return; ci.value = ''; const c = {by: (alertRole === 'her' || alertRole === 'me' ? alertRole : speaker), t: v, at: Date.now()}; try { await db.collection('tasks').doc(t.id).update({comments: [...cs, c].slice(-50)}); } catch(e){ status('השמירה נכשלה'); } };
     cs2.onclick = send; ci.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); send(); } };
     f.append(ci, cs2); cb.append(f); ex.append(cb); }
+  { const ab = askBtn(t); if (ab) ex.append(ab); }
   let steps = cleanSteps(t.steps);
   const sted = document.createElement('div'); sted.className = 'sted';
   const drawSt = () => { sted.textContent = ''; const lb = document.createElement('span'); lb.className = 'elbl'; lb.textContent = '☑ שלבים בתוך המשימה'; sted.append(lb);
@@ -1658,7 +1679,7 @@ function editRow(li, t){
   if (t.due) { cal.hidden = false; cal.href = calUrl(t); }
   save.onclick = () => {
     const title = ti.value.trim(); if (!title) { ti.focus(); return; }
-    const patch = {ev: ec.checked, place: pi.value.trim().slice(0, 80), steps: cleanSteps(steps), star: sc.checked, remind: rs.value, rotate: tc.checked && !!rp.value, title, who: wh.value, due: du.value || '', time: tm.value || '', repeat: rp.value || '', note: nt.value.trim().slice(0, 2000), photos};
+    const patch = {ev: ec.checked, place: pi.value.trim().slice(0, 80), steps: cleanSteps(steps), star: sc.checked, remind: rs.value, rotate: tc.checked && !!rp.value, title, who: wh.value, due: du.value || '', time: tm.value || '', repeat: rp.value || '', note: nt.value.trim().slice(0, 2000), photos, cat: cgs.value || '', mins: +mns.value || 0};
     if (patch.repeat && !patch.due) patch.due = today();
     editId = null; render(); write(t.id, patch);
   };
@@ -1676,7 +1697,7 @@ function render(){
   { const wg = document.querySelector('.who[aria-label="של מי"]'); if (wg) { wg.querySelectorAll('[data-m]').forEach(b => b.remove()); wg.style.display = view === 'kids' ? 'none' : ''; } }
   const t0 = today();
   const kidT = t => members().some(m => m.id === t.who); // מטלות הבנות – בלשונית ילדים
-  const mine = t => !kidT(t) && (person === 'all' || t.who === person || t.who === 'both');
+  const mine = t => !kidT(t) && (person === 'all' || t.who === person || t.who === 'both') && (!catF || view !== 'month' || catOf(t) === catF);
   const gi = t => GROUPS.findIndex(g => g[0] === groupOf(t, t0)); const open = tasks.filter(t => !t.done && mine(t)).sort((a,b) => gi(a) - gi(b) || (b.star ? 1 : 0) - (a.star ? 1 : 0) || (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : (b.created||0) - (a.created||0)));
   const done = tasks.filter(t => t.done && mine(t)).sort((a,b) => (b.doneAt||0) - (a.doneAt||0));
   const allOpen = tasks.filter(t => !t.done && !kidT(t)).length;
@@ -1726,9 +1747,9 @@ function render(){
   document.querySelectorAll('[data-p]').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === person));
   document.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === view));
   $('swHint').style.display = (view === 'list' || view === 'month') ? '' : 'none'; $('instBar').style.display = (view === 'list' || view === 'month') ? '' : 'none'; if (view !== 'settings' && view !== 'list' && view !== 'month') $('instCard').hidden = true;
-  $('lateBar').hidden = true; $('kidsCard').hidden = true; $('shabCard').hidden = true; $('stepCard').hidden = true; $('datesCard').hidden = true; $('nextCard').hidden = true; $('closeDay').hidden = true; $('planBar').hidden = true; if (view !== 'list' && view !== 'month') $('planCard').hidden = true;
+  $('lateBar').hidden = true; $('kidsCard').hidden = true; $('shabCard').hidden = true; $('stepCard').hidden = true; $('datesCard').hidden = true; $('nextCard').hidden = true; $('closeDay').hidden = true; $('top3').hidden = true; $('planBar').hidden = true; if (view !== 'list' && view !== 'month') $('planCard').hidden = true;
   document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === view));
-  $('tplBar').hidden = view !== 'month';
+  $('tplBar').hidden = view !== 'month'; renderCatBar();
   if (lockNeeded()) setTimeout(() => lockScreen(() => render()), 0);
   $('info').hidden = view !== 'info';
   if (view === 'info') { ['month','list','empty','doneBox','shop','budget','settings'].forEach(i => $(i).hidden = true); $('calbar').style.display = 'none'; renderInfo(); renderDocs(); showDocUi(); applyNames(); return; }
@@ -1740,7 +1761,7 @@ function render(){
   $('shop').hidden = view !== 'shop'; $('calbar').style.display = view === 'shop' ? 'none' : '';
   if (view === 'shop') { renderMenu(); showReceiptUi(); $('month').hidden = true; $('list').hidden = true; $('empty').hidden = true; $('doneBox').hidden = true; renderShop(); updateWa(); return; }
   { const und = tasks.filter(t => !t.done && !t.due && !kidT(t)); $('planBar').hidden = !und.length || !(view === 'list' || view === 'month'); $('planInfo').textContent = und.length ? (und.length === 1 ? 'משימה אחת בלי תאריך' : und.length + ' משימות בלי תאריך') : ''; }
-  renderNext(tasks.filter(t => !t.done && mine(t)), t0); renderClose(tasks.filter(t => !t.done && mine(t) && t.due === t0), t0); renderKids(t0); renderShab(t0); renderSteps(t0); autoClose(t0);
+  renderTop3(tasks.filter(t => !t.done && mine(t)), t0); renderNext(tasks.filter(t => !t.done && mine(t)), t0); renderClose(tasks.filter(t => !t.done && mine(t) && t.due === t0), t0); renderKids(t0); renderShab(t0); renderSteps(t0); autoClose(t0);
   renderLate(tasks.filter(t => !t.done && mine(t) && t.due && t.due < t0), t0);
   const isM = view === 'month';
   $('month').hidden = !isM; $('list').hidden = false;
@@ -1766,7 +1787,7 @@ function status(msg){ $('st').textContent = msg || ''; }
 async function write(id, patch){ if (!db) return status('אין חיבור לשמירה'); try { await db.collection('tasks').doc(id).update(patch); } catch(e){ status('השמירה נכשלה'); } }
 async function addTask(s){
   if (!db) { status('אין חיבור לשמירה. נסו לרענן את הדף.'); return null; }
-  const row = {...(typeof s.ev === 'boolean' ? {ev: s.ev} : {}), place: s.place || '', steps: cleanSteps(s.steps), star: !!s.star, remind: s.remind || '', rotate: !!(s.rotate && s.repeat), title: s.title.trim().slice(0,200), who: s.who || 'both', due: s.due || '', time: s.time || '', repeat: s.repeat || '', note: s.note || '', done: false, created: Date.now(), doneAt: null, by: (alertRole === 'her' || alertRole === 'me' ? alertRole : speaker), ...(s.bill ? {bill: true, amount: +s.amount || 0} : {})};
+  const row = {...(typeof s.ev === 'boolean' ? {ev: s.ev} : {}), place: s.place || '', steps: cleanSteps(s.steps), star: !!s.star, remind: s.remind || '', rotate: !!(s.rotate && s.repeat), title: s.title.trim().slice(0,200), who: s.who || 'both', due: s.due || '', time: s.time || '', repeat: s.repeat || '', note: s.note || '', done: false, created: Date.now(), doneAt: null, by: (alertRole === 'her' || alertRole === 'me' ? alertRole : speaker), ...(s.bill ? {bill: true, amount: +s.amount || 0} : {}), ...(TCATS[s.cat] ? {cat: s.cat} : {}), ...(+s.mins > 0 ? {mins: Math.min(600, Math.round(+s.mins))} : {})};
   if (row.repeat && !row.due) row.due = today();
   try { const ref = await db.collection('tasks').add(row); return ref.id; } catch(e){ status('ההוספה נכשלה'); return null; }
 }
@@ -1779,6 +1800,7 @@ async function finish(t, quiet){
   let nextId = null;
   if (t.repeat) { const nw = t.rotate ? ({me: 'her', her: 'me'}[t.who] || t.who) : t.who; nextId = await addTask({...t, who: nw, due: nextDate(t.due || today(), t.repeat), steps: cleanSteps(t.steps).map(x => ({...x, d: false}))}); }
   const undo = async () => { await write(t.id, was); if (nextId) await del(nextId); };
+  if (!quiet) setTimeout(() => dayDone(t), 350);
   if (!quiet) toast(nextId ? 'בוצע · הפעם הבאה ב-' + fmt(nextDate(t.due || today(), t.repeat)) : 'בוצע ✓', undo);
   return undo;
 }
@@ -1850,7 +1872,8 @@ function clean(arr){
     steps: cleanSteps(x && x.steps),
     remind: [...new Set(String((x && x.remind) || '').split(/[,\s]+/).map(Number).filter(n => [10, 30, 60, 90, 120, 1440].includes(n)))].sort((a, b) => b - a).join(','),
     rotate: !!(x && x.rotate && x.repeat),
-    note: String(x && x.note || '').trim().slice(0, 500)
+    note: String(x && x.note || '').trim().slice(0, 500),
+    cat: TCATS[x && x.cat] ? x.cat : '', mins: Math.max(0, Math.min(600, Math.round(+(x && x.mins) || 0)))
   })).filter(x => x.title);
 }
 function cleanBrain(o, byId){
@@ -1867,6 +1890,11 @@ function cleanBrain(o, byId){
     if ('repeat' in u && (u.repeat === '' || REP[u.repeat])) patch.repeat = u.repeat;
     if (Array.isArray(u.steps)) patch.steps = cleanSteps(u.steps);
     if (typeof u.place === 'string') patch.place = u.place.trim().slice(0, 80);
+    if (typeof u.star === 'boolean') patch.star = u.star;
+    if (typeof u.note === 'string') patch.note = u.note.trim().slice(0, 2000);
+    if (TCATS[u.cat]) patch.cat = u.cat;
+    if (+u.mins > 0) patch.mins = Math.min(600, Math.round(+u.mins));
+    if ('remind' in u) { const rr = [...new Set(String(u.remind || '').split(/[,\s]+/).map(Number).filter(n => [10, 30, 60, 90, 120, 1440].includes(n)))].sort((a, b) => b - a).join(','); if (rr) patch.remind = rr; }
     for (const k of Object.keys(patch)) if (k !== 'done' && patch[k] === (t[k] ?? '')) delete patch[k];
     if (Object.keys(patch).length) out.ops.push({kind:'update', id: t.id, patch});
   }
@@ -1884,7 +1912,7 @@ function cleanBrain(o, byId){
 function brainPrompt(text, spoken){
   const now = new Date(), t0 = today();
   const week = Array.from({length: 21}, (_, i) => { const d = addDays(t0, i); return 'יום ' + DAYS[parse(d).getDay()] + ' = ' + d; }).join(', ');
-  const list = tasks.filter(t => !t.done).map(t => ({id: t.id, title: t.title, who: t.who, due: t.due || '', time: t.time || '', repeat: t.repeat || ''}));
+  const list = tasks.filter(t => !t.done).map(t => ({id: t.id, title: t.title, who: t.who, due: t.due || '', time: t.time || '', repeat: t.repeat || '', ...(t.star ? {star: true} : {}), ...(t.note ? {note: String(t.note).slice(0, 80)} : {})}));
   return 'אתה העוזר של רשימת המשימות של הזוג ' + WHO.me + ' ו' + WHO.her + ' אמסלם. ענה בעברית, בחום ובקצרה.\n' +
     'עכשיו: ' + t0 + ', יום ' + DAYS[now.getDay()] + ', השעה ' + p2(now.getHours()) + ':' + p2(now.getMinutes()) + ' (שעון ישראל). הימים הקרובים: ' + week + '.\n' +
     'המשימות הפתוחות (JSON): ' + JSON.stringify(list) + '\n' +
@@ -1913,6 +1941,8 @@ function brainPrompt(text, spoken){
     'דוגמאות: "תזכיר לי מחר בחמש להתקשר לאמא" → add [{"title":"להתקשר לאמא","who":"' + speaker + '","due":"' + addDays(t0, 1) + '","time":"17:00"}]. "' + WHO.her + ' צריכה לקחת את הבת לרופא ביום שלישי בעשר בבוקר" → who "her", time "10:00", due של יום שלישי הקרוב. "כל יום שני להוציא פחים" → repeat "weekly", due של יום שני הקרוב. "בעוד שבועיים לחדש ביטוח רכב, תזכיר לי יום לפני" → due ' + addDays(t0, 14) + ', remind 1440.\n' +
     'רוב הפעמים המשתמש פשוט כותב משימה חדשה: הכנס אותה ל-add עם כותרת קצרה בלי השם והתאריך, ו-reply ריק. מוצרים לקנות בסופר או בחנות בלי תאריך ושעה (למשל "צריך חלב וביצים", "נגמר הסבון") נכנסים ל-shop, פריט אחד לכל מוצר, ולא ל-add. קנייה עם תאריך או שעה, או מתנה מיוחדת, היא משימה ב-add. "קניתי חלב" על מוצר מרשימת הקניות: shopDone עם ה-id שלו.\n' +
     'סמן, שנה או מחק משימה קיימת רק כשהמשתמש מבקש במפורש וברור לאיזו מהרשימה הכוונה (לפי id). אם לא ברור, שאל ב-reply ואל תשנה.\n' +
+    'עריכה בקול: זהה את המשימה הקיימת לפי המשמעות, גם כשהמילים שונות ("הרופא" = "לקבוע תור לרופא שיניים", "הפחים" = "להוציא פחים"). אם יש בדיוק משימה פתוחה אחת שמתאימה, עדכן אותה ב-update בלי לשאול, ואל תוסיף משימה חדשה. "תזיז", "תעביר ל...", "תדחה" = due/time. "סיימתי", "עשיתי", "בוצע", "סגרתי" = done:true. "תעביר ל' + WHO.her + '" = who. "תמחק", "תבטל" = remove. "זה חשוב" = star:true. "תוסיף הערה..." = note. אפשר גם remind. ב-reply משפט קצר שאומר מה שינית. דוגמה: "תזיז את הרופא ליום שלישי" → update [{"id":"(ה-id של משימת הרופא)","due":"(יום שלישי הקרוב)"}].\n' +
+    'בכל משימה חדשה ב-add הוסף cat אחד מ: home (בית וסידורים), kids (הבנות, גן, בית ספר, חוגים), money (תשלומים, בנק, ביטוח), car (רכב), shop (קנייה או החזרה בחנות), health (רופאים ובריאות), other. והוסף mins: הערכה כמה דקות זה לוקח (שיחת טלפון או תשלום אונליין 5, קביעת תור 5, סידור קטן 20, קניות 45, ניקיון גדול 120).\n' +
     'לשאלה (למשל "מה יש מחר?") ענה ב-reply לפי הרשימה, בלי לשנות כלום.\n\n' +
     (spoken ? 'המשתמש דיבר בקול, והתשובה תוקרא לו. התמלול עלול להכיל שגיאות שמיעה: תקן לפי ההקשר. כתוב תמיד ב-reply משפט אחד קצר וחם שאומר מה עשית או עונה על השאלה.\n' : '') +
     'המשתמש:\n' + text;
@@ -2538,6 +2568,8 @@ function newsTick(prev){
   const r = alertRole; if (r !== 'me' && r !== 'her') return;
   for (const t of tasks) {
     const o = prev.get(t.id);
+    if (o && t.ask && t.ask.st === 'wait' && t.ask.from !== r && (!o.ask || o.ask.at !== t.ask.at)) popAlert('ask|' + t.id + '|' + t.ask.at, '🤝', (WHO[t.ask.from] || '') + ' ' + gx(t.ask.from, 'מבקש', 'מבקשת') + ' ' + gx(r, 'שתיקח', 'שתיקחי') + ' משימה', t.title);
+    if (o && t.ask && t.ask.from === r && t.ask.st !== 'wait' && o.ask && o.ask.st === 'wait') { const ot = r === 'me' ? 'her' : 'me'; popAlert('askr|' + t.id + '|' + t.ask.rAt, t.ask.st === 'ok' ? '👍' : '🙅', t.ask.st === 'ok' ? WHO[ot] + ' ' + gx(ot, 'לקח', 'לקחה') + ' את המשימה' : WHO[ot] + ' לא ' + gx(ot, 'יכול', 'יכולה') + ' – המשימה חזרה אליך', t.title); }
     if (!o && !t.done && t.by && t.by !== r && (t.who === r || t.who === 'both') && Date.now() - (t.created || 0) < 6e5) popAlert('n|' + t.id, '📌', (WHO[t.by] || '') + ' הוסיף/ה לך משימה', t.title + (t.due ? ' · ' + whenTxt(t.due, t.time, today()) : ''));
     const cs = Array.isArray(t.comments) ? t.comments : [], oc = o && Array.isArray(o.comments) ? o.comments.length : cs.length;
     if (o && cs.length > oc) { const c = cs[cs.length - 1]; if (c && c.by !== r) popAlert('c|' + t.id + '|' + c.at, '💬', t.title, (WHO[c.by] || '') + ': ' + c.t); }
@@ -2742,7 +2774,7 @@ function attachSwipe(li, t){
   li.addEventListener('touchend', () => {
     if (!on) return; on = false; li.style.transition = 'transform .2s'; li.style.transform = '';
     li.classList.remove('sw-done', 'sw-later'); li.dataset.sw = lock === 'x' && Math.abs(dx) > 10 ? '1' : '';
-    if (lock === 'x' && Math.abs(dx) > 90) { swipeSeen(); if (dx > 0) finish(t); else postpone([t], addDays(today(), 1)); }
+    if (lock === 'x' && Math.abs(dx) > 90) { swipeSeen(); if (dx > 0) finish(t); else laterPop(t); }
   });
   li.addEventListener('click', e => {
     if (li.dataset.sw) { li.dataset.sw = ''; return; }
@@ -3315,6 +3347,174 @@ function renderMonthSum(){
   const bars = document.createElement('div'); bars.className = 'msb'; [[WHO.me, by('me'), '#13213f'], [WHO.her, by('her'), '#c2185b'], ['ביחד', by('both'), '#d2ad62']].forEach(([l, v, c]) => { const r = document.createElement('div'); const s1 = document.createElement('span'); s1.textContent = l; const bar = document.createElement('i'); bar.style.width = Math.round(v / mx * 100) + '%'; bar.style.background = c; r.append(s1, bar); bars.append(r); }); box.append(bars);
   const mv = tasks.filter(t => !t.done && +t.moved >= 2).sort((a, b) => b.moved - a.moved).slice(0, 3);
   if (mv.length) { const p = document.createElement('p'); p.className = 'vhint'; p.textContent = '🔁 נדחו הכי הרבה: ' + mv.map(t => t.title + ' (' + t.moved + ')').join(' · ') + '. אולי שווה לקבוע להן זמן קבוע?'; box.append(p); }
+}
+
+
+/* ==== שדרוג המשימות ==== */
+var catF = '';
+var TCATS = {home: '🏠 בית', kids: '👧 בנות', money: '💰 כסף', car: '🚗 רכב', shop: '🛒 קניות', health: '🏥 בריאות', other: '📌 אחר'};
+function meR(){ return alertRole === 'her' || alertRole === 'me' ? alertRole : speaker; }
+function otherR(r){ return r === 'her' ? 'me' : 'her'; }
+function gx(role, m, f){ return role === 'her' ? f : m; }
+function catOf(t){
+  if (TCATS[t.cat]) return t.cat;
+  const x = (t.title || '') + ' ' + (t.note || '');
+  if (t.bill || /לשלם|תשלום|חשבון|ביטוח|בנק|ארנונה|מס הכנסה|משכנתא|העברה|כסף|הלוואה|החזר/.test(x)) return 'money';
+  if (/רכב|אוטו|טסט|מוסך|דלק|צמיג|רישיון|חניה|שמן/.test(x)) return 'car';
+  if (/רופא|תור ל|קופת חולים|תרופ|בדיק|אופטיק|משקפיים|חיסון|מרפא|בית מרקחת|בדיקת דם/.test(x)) return 'health';
+  if (members().some(m => m.id === t.who) || /בנות|הבת|הבנות|גן |גננת|בית ספר|בית הספר|מורה|אסיפת הורים|חוג|תלמוד|כיתה/.test(x) || members().some(m => m.name && x.includes(m.name.split(' ')[0]))) return 'kids';
+  if (/לקנות|קניות|סופר|להזמין|להחזיר|להחליף|חנות|מתנה/.test(x)) return 'shop';
+  if (/לנקות|ניקיון|כביסה|כלים|לתקן|תיקון|אינסטלטור|חשמלאי|לסדר|פחים|גינה|בית|מזגן|נורה|שיפוץ/.test(x)) return 'home';
+  return 'other';
+}
+function minsOf(t){ if (+t.mins > 0) return +t.mins; return /^(להתקשר|לשלוח|לשלם|לקבוע|לבדוק|לחדש|לאשר|לענות|להעביר|להזמין|לרשום|למלא|לבטל)/.test((t.title || '').trim()) ? 10 : 0; }
+function renderCatBar(){
+  const bar = $('catBar'); bar.textContent = '';
+  if (view !== 'month') { bar.hidden = true; return; }
+  const open = tasks.filter(t => !t.done && !members().some(m => m.id === t.who));
+  const cnt = {}; open.forEach(t => { const c = catOf(t); cnt[c] = (cnt[c] || 0) + 1; });
+  const keys = Object.keys(TCATS).filter(k => cnt[k]);
+  if (catF && !cnt[catF]) catF = '';
+  if (keys.length < 2 && !catF) { bar.hidden = true; return; }
+  bar.hidden = false;
+  const mk = (k, l) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l; b.setAttribute('aria-pressed', catF === k); b.onclick = () => { catF = catF === k ? '' : k; render(); }; bar.append(b); };
+  mk('', 'הכל'); keys.forEach(k => mk(k, TCATS[k] + ' ' + cnt[k]));
+}
+/* 🎯 שלוש החשובות של היום */
+function topScore(t, t0){
+  let s = 0;
+  if (t.due && t.due < t0) s += 100 + Math.min(30, Math.round((parse(t0) - parse(t.due)) / 864e5) * 3);
+  else if (t.due === t0) s += 60 + (t.time ? 10 : 0);
+  else if (t.due === addDays(t0, 1)) s += 15;
+  if (t.star) s += 45;
+  s += Math.min(24, (+t.moved || 0) * 8);
+  if (t.ask && t.ask.st === 'wait' && t.ask.from !== meR()) s += 20;
+  return s;
+}
+function topWhy(t, t0){
+  if (t.due && t.due < t0) { const d = Math.round((parse(t0) - parse(t.due)) / 864e5); return '⏰ באיחור ' + (d === 1 ? 'יום' : d + ' ימים'); }
+  if (t.due === t0) return t.time ? '🕐 היום ב-' + t.time : '📅 להיום';
+  if (t.star) return '⭐ חשוב';
+  return '📅 ' + whenTxt(t.due, t.time, t0);
+}
+function renderTop3(open, t0){
+  const box = $('top3'); box.textContent = '';
+  if (view !== 'month' || catF) { box.hidden = true; return; }
+  const top = open.map(t => [t, topScore(t, t0)]).filter(([, s]) => s >= 45).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
+  if (top.length < 2) { box.hidden = true; return; }
+  const h = document.createElement('div'); h.className = 't3h'; const hb = document.createElement('b'); hb.textContent = '🎯 ' + (top.length === 3 ? '3 החשובות' : 'החשובות') + ' של היום';
+  const st = settings.dayStreak || {}; const hs = document.createElement('span');
+  if (+st.n > 1 && (st.d === t0 || st.d === addDays(t0, -1))) hs.textContent = '🔥 רצף ' + st.n + ' ימים';
+  h.append(hb, hs); box.append(h);
+  top.forEach((t, i) => {
+    const r = document.createElement('div'); r.className = 't3r';
+    const n = document.createElement('i'); n.textContent = i + 1;
+    const tx = document.createElement('div'); const a = document.createElement('b'); a.textContent = t.title; a.onclick = () => jumpEdit(t); const w = document.createElement('small'); w.textContent = topWhy(t, t0) + (t.who !== 'both' && WHO[t.who] ? ' · ' + WHO[t.who] : ''); tx.append(a, w);
+    const ok = document.createElement('button'); ok.type = 'button'; ok.className = 't3ok'; ok.textContent = '✓'; ok.setAttribute('aria-label', 'בוצע: ' + t.title); ok.onclick = () => finish(t);
+    r.append(n, tx, ok); box.append(r);
+  });
+  box.hidden = false;
+}
+/* ⏰ תפריט דחייה */
+function laterPop(t){
+  const w = document.createElement('div'); w.className = 'alrt edp'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
+  const f = document.createElement('div'); f.className = 'ab lpop';
+  const h = document.createElement('h3'); h.textContent = '⏰ לדחות: ' + t.title; f.append(h);
+  const t0 = today(), dow = parse(t0).getDay(), hr = new Date().getHours();
+  const fri = addDays(t0, (5 - dow + 7) % 7 || 7), sun = addDays(t0, (7 - dow) % 7 || 7);
+  const close = () => w.remove();
+  const opts = [];
+  if (hr < 19) opts.push(['🌙 הערב (19:00)', async () => { await write(t.id, {due: t0, time: '19:00', moved: (+t.moved || 0) + 1}); toast('נדחה להערב 19:00'); }]);
+  opts.push(['☀️ מחר', () => postpone([t], addDays(t0, 1))]);
+  if (dow !== 5 && dow !== 4) opts.push(['🕯 סוף השבוע (שישי ' + fmt(fri) + ')', () => postpone([t], fri)]);
+  opts.push(['📆 שבוע הבא (ראשון ' + fmt(sun) + ')', () => postpone([t], sun)]);
+  opts.push(['🗓 בעוד חודש', () => { const d = parse(t.due && t.due > t0 ? t.due : t0); d.setMonth(d.getMonth() + 1); postpone([t], isoOf(d)); }]);
+  const g = document.createElement('div'); g.className = 'lgrid';
+  opts.forEach(([l, fn]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l; b.onclick = () => { close(); fn(); }; g.append(b); });
+  const dr = document.createElement('div'); dr.className = 'ldate'; const di = document.createElement('input'); di.type = 'date'; di.min = t0; di.setAttribute('aria-label', 'תאריך אחר'); const db2 = document.createElement('button'); db2.type = 'button'; db2.textContent = 'לתאריך הזה'; db2.onclick = () => { if (!di.value) { di.focus(); return; } close(); postpone([t], di.value); }; dr.append(di, db2);
+  const cn = document.createElement('button'); cn.type = 'button'; cn.className = 'ghost'; cn.textContent = 'ביטול'; cn.onclick = close;
+  f.append(g, dr, cn); w.append(f);
+  w.onclick = e => { if (e.target === w) close(); }; w.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  document.body.append(w); setTimeout(() => g.firstChild && g.firstChild.focus(), 50);
+}
+/* ⏱ יש לי 10 דקות */
+$('quickBtn').onclick = () => {
+  const r = meR(), t0 = today();
+  const list = tasks.filter(t => !t.done && !members().some(m => m.id === t.who) && (t.who === r || t.who === 'both') && minsOf(t) > 0 && minsOf(t) <= 10 && (!t.due || t.due <= addDays(t0, 7)))
+    .sort((a, b) => (a.due || '9999') < (b.due || '9999') ? -1 : 1).slice(0, 12);
+  if (!list.length) { toast('אין כרגע משימות קצרות. בעריכת משימה אפשר לסמן ⏱ כמה זמן היא לוקחת.'); return; }
+  const w = document.createElement('div'); w.className = 'alrt edp'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
+  const f = document.createElement('div'); f.className = 'ab lpop';
+  const h = document.createElement('h3'); h.textContent = '⏱ משימות קצרות לסגור עכשיו'; f.append(h);
+  list.forEach(t => { const r2 = document.createElement('div'); r2.className = 'qrow';
+    const a = document.createElement('div'); const b = document.createElement('b'); b.textContent = t.title; const sm = document.createElement('small'); sm.textContent = '⏱ ~' + minsOf(t) + ' דק׳' + (t.due ? ' · ' + whenTxt(t.due, t.time, t0) : ''); a.append(b, sm);
+    a.onclick = () => { w.remove(); jumpEdit(t); };
+    const ok = document.createElement('button'); ok.type = 'button'; ok.textContent = '✓ בוצע'; ok.onclick = async () => { ok.disabled = true; await finish(t); r2.classList.add('qdone'); ok.textContent = '✓'; };
+    r2.append(a, ok); f.append(r2); });
+  const cn = document.createElement('button'); cn.type = 'button'; cn.className = 'ghost'; cn.textContent = 'סגירה'; cn.onclick = () => w.remove(); f.append(cn);
+  w.append(f); w.onclick = e => { if (e.target === w) w.remove(); }; document.body.append(w);
+};
+/* 🤝 בקשה מהשני */
+async function doAsk(t){
+  const r = meR(), o = otherR(r);
+  await write(t.id, {who: o, ask: {from: r, at: Date.now(), st: 'wait'}, moved: 0});
+  editId = null; render(); toast('🤝 נשלחה בקשה ל' + WHO[o]);
+}
+function askBtn(t){
+  if (t.done) return null; const r = meR(), o = otherR(r);
+  if (t.who === o && t.ask && t.ask.st === 'wait') return null;
+  const d = document.createElement('div'); d.className = 'askrow';
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = '🤝 לבקש מ' + WHO[o] + ' ' + gx(o, 'שייקח', 'שתיקח') + ' את זה'; b.onclick = () => doAsk(t);
+  d.append(b); return d;
+}
+function aiSay(text, t){
+  if (!brainOk || detOpen()) { jumpEdit(t); toast('אפשר להוסיף שלבים בעריכה'); return; }
+  $('t').value = text; $('sayForm').requestSubmit(); window.scrollTo({top: 0, behavior: 'smooth'});
+}
+function taskExtras(li, t, m){
+  const r = meR(), o = otherR(r), host = m.parentNode;
+  const a = t.ask;
+  if (a && a.st === 'wait' && a.from !== r && t.who === r) {
+    const bx = document.createElement('div'); bx.className = 'askbox';
+    const p = document.createElement('span'); p.textContent = '🤝 ' + (WHO[a.from] || '') + ' ' + gx(a.from, 'מבקש', 'מבקשת') + ' ' + gx(r, 'שתיקח', 'שתיקחי') + ' את זה';
+    const y = document.createElement('button'); y.type = 'button'; y.className = 'ay'; y.textContent = gx(r, '👍 מקבל', '👍 מקבלת'); y.onclick = e => { e.stopPropagation(); write(t.id, {ask: {...a, st: 'ok', rAt: Date.now()}}); toast('תודה! 💛'); };
+    const n = document.createElement('button'); n.type = 'button'; n.className = 'an'; n.textContent = gx(r, '🙅 לא יכול', '🙅 לא יכולה'); n.onclick = e => { e.stopPropagation(); write(t.id, {who: a.from, ask: {...a, st: 'no', rAt: Date.now()}}); toast('המשימה חזרה ל' + WHO[a.from]); };
+    bx.append(p, y, n); host.append(bx);
+  } else if (a && a.from === r) {
+    const sp = document.createElement('span'); sp.className = 'askst';
+    if (a.st === 'wait') sp.textContent = '⏳ מחכה לתשובה מ' + WHO[o];
+    else if (Date.now() - (a.rAt || 0) < 2 * 864e5) sp.textContent = a.st === 'ok' ? '✅ ' + WHO[o] + ' ' + gx(o, 'לקח', 'לקחה') + ' את זה' : '↩️ ' + WHO[o] + ' לא ' + gx(o, 'יכול', 'יכולה') + ' – חזר אליך';
+    if (sp.textContent) m.append(sp);
+  }
+  if (+t.moved >= 3) {
+    const bx = document.createElement('div'); bx.className = 'stuck';
+    const p = document.createElement('span'); p.textContent = '😕 נדחתה ' + t.moved + ' פעמים. מה עושים?';
+    const mk = (l, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l; b.onclick = e => { e.stopPropagation(); fn(); }; bx.append(b); };
+    bx.append(p);
+    mk('🪜 לפרק לשלבים', () => aiSay('תפרק לשלבים קטנים וברורים את המשימה "' + t.title + '" (id ' + t.id + ') ותשמור אותם ב-steps', t));
+    if (t.who !== o) mk('🤝 לבקש מ' + WHO[o], () => doAsk(t));
+    mk('🗑 למחוק', async () => { const u = await removeTask(t); toast('המשימה נמחקה', u); });
+    mk('👌 להשאיר', () => write(t.id, {moved: 0}));
+    host.append(bx);
+  }
+}
+/* 🎉 סגרתם את היום */
+function confetti(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const w = document.createElement('div'); w.className = 'confetti'; w.setAttribute('aria-hidden', 'true');
+  const em = ['🎉', '⭐', '✨', '💛', '🎊', '🌟'];
+  for (let i = 0; i < 28; i++) { const s = document.createElement('span'); s.textContent = em[i % em.length]; s.style.left = Math.random() * 100 + '%'; s.style.animationDelay = Math.random() * .6 + 's'; s.style.fontSize = 18 + Math.random() * 18 + 'px'; w.append(s); }
+  document.body.append(w); setTimeout(() => w.remove(), 2600);
+}
+function dayDone(t){
+  const t0 = today(); if (!t.due || t.due > t0) return;
+  const r = meR();
+  const left = tasks.filter(x => !x.done && x.id !== t.id && x.due && x.due <= t0 && !members().some(m => m.id === x.who) && (x.who === r || x.who === 'both'));
+  if (left.length) return;
+  const st = settings.dayStreak || {}; let n;
+  if (st.d === t0) n = +st.n || 1; else { n = st.d === addDays(t0, -1) ? (+st.n || 0) + 1 : 1; saveSettings({dayStreak: {d: t0, n}}); }
+  confetti(); chime && chime();
+  toast('🎉 סגרת את כל המשימות של היום!' + (n > 1 ? ' 🔥 רצף של ' + n + ' ימים' : ''));
 }
 
 function renderBudget(){
