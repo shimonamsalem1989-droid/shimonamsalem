@@ -247,7 +247,7 @@
 </script>
 </head>
 <body>
-<script>try{document.documentElement.dataset.pal=localStorage.getItem('amsalem-pal')||'sapphire'}catch(e){document.documentElement.dataset.pal='sapphire'}</script>
+<script>try{if(localStorage.getItem('amsalem-mode')==='night')document.documentElement.classList.add('night')}catch(e){}try{document.documentElement.dataset.pal=localStorage.getItem('amsalem-pal')||'sapphire'}catch(e){document.documentElement.dataset.pal='sapphire'}</script>
 <title>אמסלם משימות</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1087,9 +1087,25 @@ li.task{box-shadow:0 2px 10px rgba(23,71,201,.07)}
 li.task.star{border-inline-start:4px solid var(--p2)!important}
 .chk{border-color:var(--p2)!important}li.task.done .chk{background:linear-gradient(135deg,#059669,#34d399)!important;border-color:transparent!important}
 .tabbar [aria-pressed=true],.tabbar [aria-current=page]{color:var(--p1)!important}
+:root.night #go,:root.night button.go,:root.night .alrt button.ok,:root.night .askbox .ay,:root.night .catbar button[aria-pressed=true],:root.night .chips button[aria-pressed=true],:root.night .cmf button,:root.night .go,:root.night .go:hover,:root.night .instcard .seg button[aria-pressed=true],:root.night .mh button,:root.night .nextcard .big,:root.night .ok,:root.night .edp .ok,:root.night .qrow button,:root.night .remp button[aria-pressed=true],:root.night .wdp button[aria-pressed=true],:root.night .who button[aria-pressed=true],:root.night .xl,:root.night .supbtn,:root.night .btotal,:root.night .day.today .n{background:var(--pg)!important;color:#fff!important;border-color:transparent!important}
+:root.night .nextcard .later,:root.night .nb .later{background:#101a30!important;color:#eef1f8!important;border-color:var(--gold2)!important}
+.modebtn{width:42px;height:42px;min-height:42px;border-radius:50%;border:1.5px solid var(--gold2);background:#fff;font-size:19px;line-height:1;display:inline-grid;place-items:center;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.08);cursor:pointer;transition:transform .2s}.modebtn:active{transform:scale(.9) rotate(-20deg)}
+html{transition:background-color .3s}
+/* מצב לילה עם הצבע הראשי */
+:root.night{--psoft:#1b2747}
+:root.night .modebtn{background:#16203a;border-color:var(--gold)}
+:root.night h1{background:linear-gradient(100deg,var(--p3),#f3d999 60%,var(--gold2));-webkit-background-clip:text;background-clip:text}
+:root.night .top3{background:linear-gradient(#141e36,#141e36) padding-box,linear-gradient(120deg,var(--p2),var(--gold2),var(--p3)) border-box!important;color:var(--ink)!important;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+:root.night .t3h b{color:var(--p3)!important}:root.night .t3r{background:#1b2747!important}:root.night .t3r b{color:#eef1f8}:root.night .t3r small{color:#aab3c8!important}:root.night .t3ok{background:#141e36!important;color:var(--p3)!important}
+:root.night .nextcard{background:linear-gradient(150deg,#16203a,#1f2a44)!important;border-color:var(--gold2)!important;color:#eef1f8}
+:root.night .alrt .ab{background:linear-gradient(160deg,#16203a,#1d2947)!important;color:#eef1f8!important}
+:root.night .lgrid button,:root.night .ldate button,:root.night .ldate input,:root.night .qrow{background:#101a30!important;color:#eef1f8!important;border-color:#28345a!important}
+:root.night .lpop .ghost{color:#eef1f8}
+:root.night li.task{box-shadow:none}
+:root.night .tabbar [aria-pressed=true],:root.night .tabbar [aria-current=page]{color:var(--p3)!important}
 </style>
 
-<header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
+<header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><button type="button" class="modebtn" id="modeBtn" aria-label="מעבר למצב לילה">🌙</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
 
 <main class="pad"><div class="col">
   <form class="say" id="sayForm" autocomplete="off">
@@ -2582,8 +2598,10 @@ $('sMorning').addEventListener('change', e => change({morningPush: e.target.chec
 var PALS = {sapphire: 1, ruby: 1, emerald: 1, royal: 1, coral: 1};
 function applyPal(){ const v = PALS[settings.pal] ? settings.pal : 'sapphire'; try { localStorage.setItem('amsalem-pal', v); } catch(e){} if (document.documentElement.dataset.pal !== v) document.documentElement.dataset.pal = v; }
 $('sPal').addEventListener('change', e => { change({pal: e.target.value}); document.documentElement.dataset.pal = e.target.value; });
-$('sNight').addEventListener('change', e => { change({night: e.target.checked}); setTimeout(nightTick, 300); });
-function nightTick(){ const h = new Date().getHours(); document.documentElement.classList.toggle('night', settings.night === true && (h >= 19 || h < 6)); applyPal(); }
+$('sNight').addEventListener('change', e => { try { localStorage.removeItem('amsalem-mode'); } catch(e2){} change({night: e.target.checked}); setTimeout(nightTick, 300); });
+function nightTick(){ const h = new Date().getHours(); const md = modeGet(); const on = md === 'night' || (md !== 'day' && settings.night === true && (h >= 19 || h < 6)); document.documentElement.classList.toggle('night', on); const mb = $('modeBtn'); if (mb) { mb.textContent = on ? '☀️' : '🌙'; mb.setAttribute('aria-label', on ? 'מעבר למצב יום' : 'מעבר למצב לילה'); mb.title = on ? 'מצב יום' : 'מצב לילה'; } applyPal(); }
+function modeGet(){ try { const v = localStorage.getItem('amsalem-mode'); return v === 'day' || v === 'night' ? v : ''; } catch(e){ return ''; } }
+$('modeBtn').onclick = () => { const night = !document.documentElement.classList.contains('night'); try { localStorage.setItem('amsalem-mode', night ? 'night' : 'day'); } catch(e){} nightTick(); toast(night ? '🌙 מצב לילה' : '☀️ מצב יום'); };
 setInterval(nightTick, 60000); setTimeout(nightTick, 800);
 $('sUrn').addEventListener('change', e => change({urn: e.target.checked}));
 let alertRole = '';
