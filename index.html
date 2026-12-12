@@ -604,6 +604,7 @@ li.task.isToday{box-shadow:inset -3px 0 0 var(--red),var(--soft)}
 .famadd button{min-height:44px}
 .ex2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .ex2 label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.remp{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.remp b{font-size:13px;width:100%}.remp button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;min-height:38px;padding:0 14px;font:600 14px Heebo,sans-serif;color:var(--ink)}.remp button[aria-pressed=true]{background:var(--navy,#13213f);color:#fff;border-color:var(--navy,#13213f)}
 .tgrow{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:8px}
 .tgrow input{width:20px;height:20px;min-height:0}
 /* ---- חשבונית ומחירים ---- */
@@ -1210,7 +1211,8 @@ const validWho = w => typeof w === 'string' && Object.prototype.hasOwnProperty.c
 const MCOL = ['#0f8a7a','#b4531e','#7b3fb5','#2a7f2e','#c2185b','#46607f'];
 const members = () => (Array.isArray(settings.members) ? settings.members : []).filter(m => m && /^m[0-9a-z]{3,12}$/.test(m.id) && m.name);
 const REP = {daily:'כל יום', weekly:'כל שבוע', monthly:'כל חודש'};
-const REMS = {'10':'10 דק׳ לפני', '30':'חצי שעה לפני', '60':'שעה לפני', '120':'שעתיים לפני', '1440':'יום לפני'};
+const REMS = {'10':'10 דק׳ לפני', '30':'חצי שעה לפני', '60':'שעה לפני', '90':'שעה וחצי לפני', '120':'שעתיים לפני', '1440':'יום לפני'};
+const REM_PICK = ['1440', '90', '30']; /* האפשרויות שמופיעות בעריכה */
 const DAYS = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
 const SD = ['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
 const herEmail = () => settings.herEmail || 'shirangueta1988@gmail.com';
@@ -1335,7 +1337,7 @@ const CAL = 'Google Calendar', PREVIEW = false;
 let mcp = null, calOn = false, calErr = '', events = {}, calKey = '', calUnsub = null, syncing = false, calTimer = null;
 try { calOn = localStorage.getItem('amsalem-cal') === '1'; } catch(e){}
 const calst = m => { $('calst').textContent = m || ''; };
-const sig = t => [t.title, t.due, t.time, t.repeat, t.who].join('|') + (remOf(t) > 0 ? '|r' + remOf(t) : '');
+const sig = t => [t.title, t.due, t.time, t.repeat, t.who].join('|') + (remsOf(t).length ? '|r' + remsOf(t).join(',') : '');
 const FREQ = {daily:'DAILY', weekly:'WEEKLY', monthly:'MONTHLY'};
 function evTimes(t){
   if (!t.time) return {allDay: true, startTime: t.due + 'T00:00:00', endTime: addDays(t.due, 1) + 'T00:00:00'};
@@ -1346,7 +1348,7 @@ function evTimes(t){
 function evInput(t){
   const o = {summary: t.title, description: 'אמסלם משימות · ' + WHO[t.who] + '\n' + PAGE, timeZone: 'Asia/Jerusalem', ...evTimes(t)};
   if ((t.who === 'her' || t.who === 'both') && settings.calInvite !== false) o.attendees = [{email: herEmail()}];
-  const rm = remOf(t); if (rm > 0) { o.useDefaultReminders = false; o.overrideReminders = [{method: 'popup', minutes: rm}]; }
+  const rms = remsOf(t); if (rms.length) { o.useDefaultReminders = false; o.overrideReminders = rms.slice(0, 5).map(m => ({method: 'popup', minutes: m})); }
   if (t.repeat) o.recurrenceData = ['RRULE:FREQ=' + FREQ[t.repeat]];
   return o;
 }
@@ -1533,7 +1535,7 @@ function taskRow(t, t0){
   if (t.repeat) add('rep', '↻ ' + REP[t.repeat]);
   if (!t.done && isEvent(t)) add('evt', '📅 אירוע'); if (t.done && t.auto) add('evt', 'נסגר לבד');
   if (t.rotate && t.repeat) add('rot', '🔄 תורנות');
-  { const rm = remOf(t); if (!t.done && rm > 0 && t.time) { const at = new Date(new Date((t.due || '2000-01-01') + 'T' + t.time).getTime() - rm * 6e4); add('rem', '🔔 התראה ' + (rm >= 1440 ? 'יום לפני, ' : '') + String(at.getHours()).padStart(2, '0') + ':' + String(at.getMinutes()).padStart(2, '0')); } else if (+t.remind > 0) add('rem', '🔔 ' + REMS[t.remind]); }
+  { const rs = remsOf(t); if (!t.done && rs.length && t.time) { add('rem', '🔔 ' + rs.map(m => REMS[m] || m + ' דק׳ לפני').join(' + ')); } }
   if (Array.isArray(t.photos) && t.photos.length) add('', t.photos.length === 1 ? 'תמונה' : t.photos.length + ' תמונות');
   if (t.note) { const nn = document.createElement('div'); nn.className = 'tnote'; nn.textContent = t.note; m.after(nn); }
   { const st = cleanSteps(t.steps); if (st.length) add('stc', '☑ ' + st.filter(x => x.d).length + '/' + st.length); const qa = !t.done && quickActs(t); if (qa) m.after(qa); const sl2 = stepsList(t); if (sl2) m.after(sl2); }
@@ -1565,8 +1567,10 @@ function editRow(li, t){
   };
   drawPh();
   const ex = document.createElement('div'); ex.className = 'ex2';
-  const rl = document.createElement('label'); rl.textContent = '🔔 תזכורת בטלפון'; const rs = document.createElement('select'); rs.setAttribute('aria-label', 'תזכורת');
-  [['', 'רגילה של היומן'], ...Object.entries(REMS)].forEach(([v, l]) => { const o = document.createElement('option'); o.value = v; o.textContent = l; rs.append(o); }); rs.value = t.remind || ''; rl.append(rs);
+  const rl = document.createElement('div'); rl.className = 'remp'; const rlh = document.createElement('b'); rlh.textContent = '🔔 התראות (אפשר כמה)'; rl.append(rlh);
+  const remSel = new Set(String(t.remind || '').split(',').filter(x => +x > 0)); if (!remSel.size && t.time && settings.rem30 !== false) remSel.add('30');
+  const rs = {get value(){ return [...remSel].sort((a, b) => b - a).join(',') || '0'; }}; /* 0 = בלי התראה */
+  [...new Set([...REM_PICK, ...remSel])].sort((a, b) => b - a).forEach(v => { const c = document.createElement('button'); c.type = 'button'; c.textContent = REMS[v] || v + ' דק׳ לפני'; c.setAttribute('aria-pressed', remSel.has(v)); c.onclick = () => { if (remSel.has(v)) remSel.delete(v); else remSel.add(v); c.setAttribute('aria-pressed', remSel.has(v)); }; rl.append(c); });
   const tl = document.createElement('label'); tl.className = 'tgrow'; const tc = document.createElement('input'); tc.type = 'checkbox'; tc.checked = !!t.rotate; tl.append(tc, document.createTextNode('🔄 תורנות: מתחלף בין ' + WHO.me + ' ל' + WHO.her + ' בכל פעם'));
   const sl = document.createElement('label'); sl.className = 'tgrow'; const sc = document.createElement('input'); sc.type = 'checkbox'; sc.checked = !!t.star; sl.append(sc, document.createTextNode('⭐ חשוב: להציג בראש הרשימה'));
   const pl = document.createElement('label'); pl.textContent = '📍 מקום (לניווט ב-Waze)'; const pi = document.createElement('input'); pi.value = t.place || ''; pi.placeholder = 'למשל: הקריה, תל אביב'; pi.maxLength = 80; pl.append(pi);
@@ -1775,7 +1779,7 @@ function clean(arr){
     star: !!(x && x.star),
     place: String(x && x.place || '').trim().slice(0, 80),
     steps: cleanSteps(x && x.steps),
-    remind: [10, 30, 60, 120, 1440].includes(+(x && x.remind)) ? String(+x.remind) : '',
+    remind: [...new Set(String((x && x.remind) || '').split(/[,\s]+/).map(Number).filter(n => [10, 30, 60, 90, 120, 1440].includes(n)))].sort((a, b) => b - a).join(','),
     rotate: !!(x && x.rotate && x.repeat),
     note: String(x && x.note || '').trim().slice(0, 500)
   })).filter(x => x.title);
@@ -1828,7 +1832,7 @@ function brainPrompt(text, spoken){
     'החזר רק אובייקט JSON:\n{"reply":"","add":[{"title","who","due","time","repeat"}],"update":[{"id", ושדות לשינוי מתוך "done":true,"title","who","due","time","repeat"}],"remove":["id"],"shop":["מוצר"],"shopDone":["id של פריט קנייה"],"expense":[{"amount":0,"cat":"","note":"","who":"","date":""}],"menu":[{"date":"YYYY-MM-DD","dish":""}],"dates":[{"name":"","kind":"יום הולדת|יום נישואין|אזכרה|אחר","date":"YYYY-MM-DD","hebrew":false}],"info":[{"title":"","value":"","cat":""}],"docs":[{"title":"","kind":"","expiry":"YYYY-MM-DD","who":""}]}\nבמשימה חדשה אפשר גם "note": פרטים נוספים שנאמרו (כתובת, טלפון, מספר הזמנה).\n' +
     'מי שכותב או מדבר עכשיו: ' + WHO[speaker] + '. "אני", "לי", "שלי" = ' + speaker + '. שם בן או בת הזוג, "את" או "אתה" = השני. "אנחנו", "ביחד" = both.\n' +
     (members().length ? 'בני משפחה נוספים (who = ה-id): ' + members().map(x => x.name + ' = ' + x.id).join(', ') + '.\n' : '') +
-    'remind (לא חובה): דקות לתזכורת לפני משימה עם שעה, אם התבקשה ("תזכיר לי שעה לפני" = 60, "יום לפני" = 1440). rotate=true למשימה קבועה בתורות ("כל שבוע בתורות").\n' +
+    'remind (לא חובה): דקות לתזכורת לפני משימה עם שעה, אם התבקשה ("תזכיר לי שעה לפני" = 60, "שעה וחצי לפני" = 90, "חצי שעה לפני" = 30, "יום לפני" = 1440). כמה תזכורות = מופרדות בפסיק ("יום לפני וחצי שעה לפני" = "1440,30"). rotate=true למשימה קבועה בתורות ("כל שבוע בתורות").\n' +
     'place: מקום או כתובת אם נאמרו ("בקריה", "ברחוב הרצל 5 אשדוד"), לניווט. steps: רשימת שלבים קצרים אם המשימה מורכבת או שהתבקש לפרק אותה לשלבים ("תפרק את המסיבה לשלבים" = update עם steps). מספר טלפון שנאמר נשמר ב-note.\n' +
     'star=true אם נאמר שהמשימה חשובה או דחופה.\n' +
     'who: me (' + WHO.me + '), her (' + WHO.her + ') או both (שניהם או לא צוין). due: YYYY-MM-DD או "". time: HH:MM או "". repeat: daily, weekly, monthly או "".\n' +
@@ -2402,7 +2406,8 @@ Object.keys(CITIES).forEach(c => { const o = document.createElement('option'); o
 $('sCity').addEventListener('change', e => change({city: e.target.value}));
 /* ---- התראות: חצי שעה לפני משימה, ומיחם לפני שבת ---- */
 function urnAt(iso){ if (settings.urn === false || parse(iso).getDay() !== 5) return ''; const [lat, lon, off] = CITIES[cityName()], ss = sunUTC(iso, lat, lon, -0.833); return ss ? hhmm(new Date(ss.getTime() - (off + 30) * 6e4)) : ''; }
-function remOf(t){ return +t.remind > 0 ? +t.remind : (t && t.time && settings.rem30 !== false ? 30 : 0); }
+function remsOf(t){ if (t && String(t.remind) === '0') return []; const a = String((t && t.remind) || '').split(',').map(Number).filter(n => n > 0 && n <= 40320); if (a.length) return [...new Set(a)].sort((x, y) => y - x); return t && t.time && settings.rem30 !== false ? [30] : []; }
+function remOf(t){ const a = remsOf(t); return a.length ? a[0] : 0; }
 $('sRem30').addEventListener('change', e => change({rem30: e.target.checked}));
 $('sUrn').addEventListener('change', e => change({urn: e.target.checked}));
 let alertRole = '';
@@ -2443,12 +2448,13 @@ function popAlert(key, icon, title, body){
 function alertTick(){
   if (PREVIEW || !alertRole || alertRole === 'kids' || !db) return;
   const now = Date.now();
-  if (settings.rem30 !== false || tasks.some(t => +t.remind > 0)) for (const t of tasks) {
+  for (const t of tasks) {
     if (t.done || !t.due || !t.time) continue;
     if (t.who && t.who !== 'both' && t.who !== alertRole) continue;
-    const rem = remOf(t); if (!rem) continue;
+    const rs = remsOf(t); if (!rs.length) continue;
     const start = new Date(t.due + 'T' + t.time).getTime(); if (!(start > now)) continue;
-    if (now >= start - rem * 6e4) popAlert('t|' + t.id + '|' + t.due + '|' + t.time, '🔔', t.title, (rem >= 60 ? 'בעוד ' + (REMS[rem] || rem + ' דק׳').replace(' לפני', '') : 'בעוד ' + Math.max(1, Math.round((start - now) / 6e4)) + ' דקות') + ' · ' + t.time);
+    const rem = rs.filter(r => now >= start - r * 6e4).pop(); if (!rem) continue;
+    popAlert('t|' + t.id + '|' + t.due + '|' + t.time + '|' + rem, '🔔', t.title, (rem >= 60 ? 'בעוד ' + (REMS[rem] || rem + ' דק׳').replace(' לפני', '') : 'בעוד ' + Math.max(1, Math.round((start - now) / 6e4)) + ' דקות') + ' · ' + t.time);
   }
   if (settings.urn !== false) {
     const t0 = today();
