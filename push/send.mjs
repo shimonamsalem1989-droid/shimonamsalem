@@ -45,16 +45,17 @@ const main = async () => {
   const tasks = await list('tasks'), members = Array.isArray(settings.members) ? settings.members : [];
   const WHO = {me: settings.me || 'שמעון', her: settings.her || 'שירן'};
   const msgs = [];
-  const remOf = t => +t.remind > 0 ? +t.remind : (t.time && settings.rem30 !== false ? 30 : 0);
+  const remsOf = t => { if (String(t.remind) === '0') return []; const a = String(t.remind || '').split(',').map(Number).filter(n => n > 0); return a.length ? [...new Set(a)].sort((x, y) => y - x) : (t.time && settings.rem30 !== false ? [30] : []); };
   for (const t of tasks) {
     if (t.done || !t.due || !t.time || !/^\d{4}-\d\d-\d\d$/.test(t.due) || !/^\d\d:\d\d$/.test(t.time)) continue;
-    const rem = remOf(t); if (!rem) continue;
+    const rs = remsOf(t); if (!rs.length) continue;
     const start = ilToMs(t.due, t.time);
-    if (now >= start - rem * 6e4 && now < start) {
+    const rem = rs.filter(r => now >= start - r * 6e4).pop(); /* ההתראה הקרובה ביותר שהגיע זמנה */
+    if (rem && now < start) {
       const roles = t.who === 'me' ? ['me'] : t.who === 'her' ? ['her'] : (!t.who || t.who === 'both') ? ['me', 'her'] : [];
       if (!roles.length) continue;
       const mins = Math.max(1, Math.round((start - now) / 6e4));
-      msgs.push({key: 't|' + t.id + '|' + t.due + '|' + t.time, roles, title: '🔔 ' + t.title, body: (mins >= 60 ? 'בעוד ' + Math.round(mins / 60 * 10) / 10 + ' שעות' : 'בעוד ' + mins + ' דקות') + ' · ' + t.time});
+      msgs.push({key: 't|' + t.id + '|' + t.due + '|' + t.time + '|' + rem, roles, title: '🔔 ' + t.title, body: (mins >= 1380 ? 'מחר' : mins >= 60 ? 'בעוד ' + Math.round(mins / 60 * 10) / 10 + ' שעות' : 'בעוד ' + mins + ' דקות') + ' · ' + t.time});
     }
   }
   if (settings.urn !== false && DOW === 5) {
