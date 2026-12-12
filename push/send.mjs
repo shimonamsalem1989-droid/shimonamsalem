@@ -58,6 +58,16 @@ const main = async () => {
       msgs.push({key: 't|' + t.id + '|' + t.due + '|' + t.time + '|' + rem, roles, title: '🔔 ' + t.title, body: (mins >= 1380 ? 'מחר' : mins >= 60 ? 'בעוד ' + Math.round(mins / 60 * 10) / 10 + ' שעות' : 'בעוד ' + mins + ' דקות') + ' · ' + t.time});
     }
   }
+  // 🆕 משימה חדשה שבן/בת הזוג הוסיפו לך, ו💬 הערה חדשה על משימה
+  const other = r => r === 'me' ? 'her' : 'me';
+  for (const t of tasks) {
+    if (t.done) continue;
+    if ((t.by === 'me' || t.by === 'her') && now - (+t.created || 0) < 3 * 36e5 && (t.who === other(t.by) || t.who === 'both'))
+      msgs.push({key: 'new|' + t.id, roles: [other(t.by)], title: '🆕 ' + WHO[t.by] + ' הוסיפ' + (t.by === 'her' ? 'ה' : '') + ' לך משימה', body: t.title + (t.due ? ' · ' + t.due.split('-').reverse().slice(0, 2).join('/') : '') + (t.time ? ' ' + t.time : '')});
+    const cs = Array.isArray(t.comments) ? t.comments : [], c = cs[cs.length - 1];
+    if (c && (c.by === 'me' || c.by === 'her') && now - (+c.at || 0) < 3 * 36e5)
+      msgs.push({key: 'c|' + t.id + '|' + c.at, roles: [other(c.by)], title: '💬 ' + WHO[c.by] + ' על "' + String(t.title).slice(0, 40) + '"', body: String(c.t || '').slice(0, 140)});
+  }
   // ☀️ הודעת בוקר: 7:30–10:00, פעם ביום לכל אחד, עם המשימות שלו להיום
   const hmNow = P.hour + ':' + P.minute;
   if (settings.morningPush !== false && hmNow >= '07:30' && hmNow < '10:00') {

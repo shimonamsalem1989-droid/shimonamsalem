@@ -1028,6 +1028,17 @@ li.done{background:#faf7f0}
 :root.night .who button[aria-pressed=true]{background:#d2ad62!important;color:#0d1424!important}
 :root.night .chip.urn{background:#3a3220!important;color:#f3d999!important}
 .klink{border:1px dashed var(--line);background:transparent;border-radius:999px;padding:4px 12px;font:500 13px Heebo,sans-serif;color:var(--mute);margin:0 0 6px}
+
+.tplbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.tplbar button{border:1.5px solid var(--gold2,#d2ad62);background:var(--card);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font:600 14px Heebo,sans-serif}
+.cmts{grid-column:1/-1;display:grid;gap:6px;border-top:1px solid var(--line);padding-top:8px}.cmts b{font-size:13px}.cm{background:var(--chip,#f6efe0);border-radius:12px;padding:6px 10px;display:grid;gap:2px;max-width:85%}.cm.mine{justify-self:start;background:#e8eefb}.cm small{color:var(--mute);font-size:11px}.cmf{display:flex;gap:6px}.cmf input{flex:1;min-height:40px}.cmf button{border:0;border-radius:999px;background:var(--navy,#13213f);color:#fff;padding:0 14px;font:600 14px Heebo,sans-serif}
+.billc{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;margin:10px 0}.bch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.bch b{font-size:16px}.bch span{color:var(--mute);font-size:13px}
+.bcr{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);flex-wrap:wrap}.bcr>span:first-child{font-weight:700;flex:1}.bcd{color:var(--mute);font-size:13px}.bcr button{border:1px solid var(--line);background:transparent;border-radius:999px;min-height:34px;padding:0 10px;font:600 13px Heebo,sans-serif;color:var(--ink)}
+.bca{margin-top:8px;border:1.5px dashed var(--gold2,#d2ad62);background:transparent;border-radius:999px;min-height:38px;padding:0 14px;font:600 14px Heebo,sans-serif;color:var(--ink)}
+.msg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}.msg div{background:var(--bg);border-radius:12px;padding:8px 4px;display:grid}.msg b{font-size:22px}.msg span{font-size:12px;color:var(--mute)}
+.msb{display:grid;gap:6px;margin-top:10px}.msb div{display:grid;grid-template-columns:60px 1fr;align-items:center;gap:8px;font-size:13px}.msb i{display:block;height:10px;border-radius:6px;min-width:4px}
+.lockset{display:flex;gap:8px;flex-wrap:wrap}.lockset button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 12px;font:600 13px Heebo,sans-serif;color:var(--ink)}
+.lockscr{position:fixed;inset:0;z-index:100;background:#13213f;display:grid;place-items:center}.lockscr form{display:grid;gap:12px;width:min(320px,86vw);text-align:center}.lockscr h2{color:#f3d999;margin:0 0 8px}.lockscr input{font-size:28px;text-align:center;letter-spacing:8px;min-height:56px;border-radius:14px;border:0}.lockscr button{min-height:50px;border-radius:999px;border:0;background:#d2ad62;color:#13213f;font:700 17px Heebo,sans-serif}.lockscr .bio{background:transparent;border:1.5px solid #d2ad62;color:#f3d999}.lockscr p{color:#ffb3a8;margin:0;min-height:20px}
+:root.night .cm.mine{background:#22305a}:root.night .msg div{background:#0d1424}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -1072,6 +1083,7 @@ li.done{background:#faf7f0}
   </div>
   <div class="latebar" id="lateBar" hidden></div>
   <div class="planbar" id="planBar" hidden><button type="button" id="planBtn">🗓 תכנן לי את השבוע</button><span id="planInfo"></span></div>
+  <div class="tplbar" id="tplBar" hidden><button type="button" id="tplBtn">📋 רשימה מוכנה</button><button type="button" id="sayDay">🔊 מה יש לי היום?</button></div>
   <div class="rcard" id="planCard" hidden></div>
   <div class="closeday" id="closeDay" hidden></div>
   <div class="nextcard" id="nextCard" hidden></div>
@@ -1121,6 +1133,9 @@ li.done{background:#faf7f0}
       <label class="fl">העיר שלכם<select id="sCity"></select></label>
       <p class="small">כניסת השבת וצאתה יופיעו בלוח, בימי שישי ושבת. הזמנים מחושבים בקירוב, בטווח של דקה או שתיים.</p>
       <h3 class="sh">התראות</h3>
+      <h3 class="sh">🔒 נעילה בטלפון הזה</h3>
+      <div class="lockset"><select id="sLock" aria-label="נעילה"><option value="">בלי נעילה</option><option value="info">רק מידע ומסמכים</option><option value="app">כל האפליקציה</option></select><button type="button" id="sLockPin">קביעת קוד</button><button type="button" id="sLockBio">👆 טביעת אצבע / פנים</button></div>
+      <p class="vhint" id="sLockInfo"></p>
       <label class="tg"><input type="checkbox" id="sMorning"><span>☀️ הודעת בוקר לטלפון ב-7:30 עם המשימות של היום</span></label>
       <label class="tg"><input type="checkbox" id="sNight"><span>🌙 מצב לילה אוטומטי (כהה בין 19:00 ל-6:00)</span></label>
       <label class="tg"><input type="checkbox" id="sRem30"><span>🔔 התראה חצי שעה לפני כל משימה עם שעה</span></label>
@@ -1579,6 +1594,8 @@ function taskRow(t, t0){
   if (t.rotate && t.repeat) add('rot', '🔄 תורנות');
   { const rs = remsOf(t); if (!t.done && rs.length && t.time) { add('rem', '🔔 ' + rs.map(m => REMS[m] || m + ' דק׳ לפני').join(' + ')); } }
   if (Array.isArray(t.photos) && t.photos.length) add('', t.photos.length === 1 ? 'תמונה' : t.photos.length + ' תמונות');
+  if (Array.isArray(t.comments) && t.comments.length) add('cmc', '💬 ' + t.comments.length);
+  if (t.bill && +t.amount > 0) add('', '₪' + (+t.amount).toLocaleString('he-IL'));
   if (t.note) { const nn = document.createElement('div'); nn.className = 'tnote'; nn.textContent = t.note; m.after(nn); }
   { const st = cleanSteps(t.steps); if (st.length) add('stc', '☑ ' + st.filter(x => x.d).length + '/' + st.length); const qa = !t.done && quickActs(t); if (qa) m.after(qa); const sl2 = stepsList(t); if (sl2) m.after(sl2); }
   return li;
@@ -1618,6 +1635,13 @@ function editRow(li, t){
   const pl = document.createElement('label'); pl.textContent = '📍 מקום (לניווט ב-Waze)'; const pi = document.createElement('input'); pi.value = t.place || ''; pi.placeholder = 'למשל: הקריה, תל אביב'; pi.maxLength = 80; pl.append(pi);
   const evl = document.createElement('label'); evl.className = 'tgrow'; const ec = document.createElement('input'); ec.type = 'checkbox'; ec.checked = isEvent(t); evl.append(ec, document.createTextNode('📅 אירוע: נסגר לבד אחרי שהזמן עבר'));
   ex.append(sl, evl, rl, pl, tl);
+  { const cb = document.createElement('div'); cb.className = 'cmts'; const hh = document.createElement('b'); hh.textContent = '💬 הערות ושיחה על המשימה'; cb.append(hh);
+    const cs = Array.isArray(t.comments) ? t.comments : [];
+    cs.slice(-20).forEach(c => { const r = document.createElement('div'); r.className = 'cm' + (c.by === (alertRole === 'her' || alertRole === 'me' ? alertRole : speaker) ? ' mine' : ''); const w = document.createElement('small'); w.textContent = (WHO[c.by] || '') + ' · ' + new Date(c.at).toLocaleString('he-IL', {day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit'}); const tx = document.createElement('span'); tx.textContent = c.t; r.append(w, tx); cb.append(r); });
+    const f = document.createElement('div'); f.className = 'cmf'; const ci = document.createElement('input'); ci.placeholder = 'לכתוב הערה…'; ci.maxLength = 300; const cs2 = document.createElement('button'); cs2.type = 'button'; cs2.textContent = 'שליחה';
+    const send = async () => { const v = ci.value.trim(); if (!v) return; ci.value = ''; const c = {by: (alertRole === 'her' || alertRole === 'me' ? alertRole : speaker), t: v, at: Date.now()}; try { await db.collection('tasks').doc(t.id).update({comments: [...cs, c].slice(-50)}); } catch(e){ status('השמירה נכשלה'); } };
+    cs2.onclick = send; ci.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); send(); } };
+    f.append(ci, cs2); cb.append(f); ex.append(cb); }
   let steps = cleanSteps(t.steps);
   const sted = document.createElement('div'); sted.className = 'sted';
   const drawSt = () => { sted.textContent = ''; const lb = document.createElement('span'); lb.className = 'elbl'; lb.textContent = '☑ שלבים בתוך המשימה'; sted.append(lb);
@@ -1704,6 +1728,8 @@ function render(){
   $('swHint').style.display = (view === 'list' || view === 'month') ? '' : 'none'; $('instBar').style.display = (view === 'list' || view === 'month') ? '' : 'none'; if (view !== 'settings' && view !== 'list' && view !== 'month') $('instCard').hidden = true;
   $('lateBar').hidden = true; $('kidsCard').hidden = true; $('shabCard').hidden = true; $('stepCard').hidden = true; $('datesCard').hidden = true; $('nextCard').hidden = true; $('closeDay').hidden = true; $('planBar').hidden = true; if (view !== 'list' && view !== 'month') $('planCard').hidden = true;
   document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === view));
+  $('tplBar').hidden = view !== 'month';
+  if (lockNeeded()) setTimeout(() => lockScreen(() => render()), 0);
   $('info').hidden = view !== 'info';
   if (view === 'info') { ['month','list','empty','doneBox','shop','budget','settings'].forEach(i => $(i).hidden = true); $('calbar').style.display = 'none'; renderInfo(); renderDocs(); showDocUi(); applyNames(); return; }
   $('settings').hidden = view !== 'settings';
@@ -1740,7 +1766,7 @@ function status(msg){ $('st').textContent = msg || ''; }
 async function write(id, patch){ if (!db) return status('אין חיבור לשמירה'); try { await db.collection('tasks').doc(id).update(patch); } catch(e){ status('השמירה נכשלה'); } }
 async function addTask(s){
   if (!db) { status('אין חיבור לשמירה. נסו לרענן את הדף.'); return null; }
-  const row = {...(typeof s.ev === 'boolean' ? {ev: s.ev} : {}), place: s.place || '', steps: cleanSteps(s.steps), star: !!s.star, remind: s.remind || '', rotate: !!(s.rotate && s.repeat), title: s.title.trim().slice(0,200), who: s.who || 'both', due: s.due || '', time: s.time || '', repeat: s.repeat || '', note: s.note || '', done: false, created: Date.now(), doneAt: null};
+  const row = {...(typeof s.ev === 'boolean' ? {ev: s.ev} : {}), place: s.place || '', steps: cleanSteps(s.steps), star: !!s.star, remind: s.remind || '', rotate: !!(s.rotate && s.repeat), title: s.title.trim().slice(0,200), who: s.who || 'both', due: s.due || '', time: s.time || '', repeat: s.repeat || '', note: s.note || '', done: false, created: Date.now(), doneAt: null, by: (alertRole === 'her' || alertRole === 'me' ? alertRole : speaker), ...(s.bill ? {bill: true, amount: +s.amount || 0} : {})};
   if (row.repeat && !row.due) row.due = today();
   try { const ref = await db.collection('tasks').add(row); return ref.id; } catch(e){ status('ההוספה נכשלה'); return null; }
 }
@@ -1749,6 +1775,7 @@ async function removeTask(t){ const {id, ...old} = t; try { await del(id); } cat
 async function finish(t, quiet){
   const was = {done: false, doneAt: null};
   await write(t.id, {done: true, doneAt: Date.now()});
+  if (t.bill && +t.amount > 0) addExpense({amount: t.amount, cat: 'חשבונות', note: t.title.replace(/^לשלם\s*/, ''), who: t.who, date: today()});
   let nextId = null;
   if (t.repeat) { const nw = t.rotate ? ({me: 'her', her: 'me'}[t.who] || t.who) : t.who; nextId = await addTask({...t, who: nw, due: nextDate(t.due || today(), t.repeat), steps: cleanSteps(t.steps).map(x => ({...x, d: false}))}); }
   const undo = async () => { await write(t.id, was); if (nextId) await del(nextId); };
@@ -1931,6 +1958,7 @@ $('mic').onclick = () => {
   dict = window.claude ? await claude.use('dictation') : null;
   if (!dict) return;
   $('mic').hidden = false; $('vhint').hidden = false;
+  { const qa = new URLSearchParams(location.search).get('add'); if (qa && qa !== 'mic') { history.replaceState(null, '', location.pathname + location.hash); const go = () => { if (!db || !tasks) return setTimeout(go, 400); view = 'month'; $('t').value = qa.slice(0, 300); $('sayForm').requestSubmit(); }; setTimeout(go, 1200); } }
   if (/[?&]add=mic/.test(location.search)) { history.replaceState(null, '', location.pathname + location.hash); view = 'month'; setTimeout(() => { window.scrollTo(0, 0); $('t').focus(); $('mic').click(); }, 600); }
   const show = () => { $('t').value = baseText + (baseText && partial ? ' ' : '') + partial; };
   dict.onPartial(({text}) => { partial = text; if (text) { gotWords = true; if ($('note').textContent.startsWith('מקשיב')) note('מקשיב… ✓ שומע אותך'); } show(); });
@@ -2110,7 +2138,39 @@ function applyNames(){
   if (acc && /^#[0-9a-f]{6}$/i.test(acc)) document.documentElement.style.setProperty('--red', acc);
   else document.documentElement.style.removeProperty('--red');
 }
+
+/* ---- 🔒 נעילה (לכל טלפון בנפרד; הקוד משותף) ---- */
+const LK = {get mode(){ try { return localStorage.getItem('amsalem-lock') || ''; } catch(e){ return ''; } }, set mode(v){ try { localStorage.setItem('amsalem-lock', v); } catch(e){} }, get cred(){ try { return localStorage.getItem('amsalem-lockcred') || ''; } catch(e){ return ''; } }, open: 0, hidAt: 0};
+const lockHash = async p => pinHash('lock:' + p);
+const b64 = a => btoa(String.fromCharCode(...new Uint8Array(a))), unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+function lockInfo(){ const i = $('sLockInfo'); if (!i) return; $('sLock').value = LK.mode; i.textContent = !settings.lockPin ? 'קודם קובעים קוד (4–8 ספרות). הקוד משותף לכם, והנעילה נבחרת בכל טלפון בנפרד.' : 'יש קוד ✓' + (LK.cred ? ' · טביעת אצבע/פנים פעילה בטלפון הזה ✓' : ''); }
+$('sLock').onchange = e => { if (e.target.value && !settings.lockPin) { e.target.value = ''; toast('קודם קובעים קוד'); return; } LK.mode = e.target.value; LK.open = Date.now(); lockInfo(); };
+$('sLockPin').onclick = () => editPop('קוד נעילה', [{label: 'קוד חדש (4–8 ספרות)', type: 'password', value: ''}], async ([v]) => { if (!/^\d{4,8}$/.test(v)) return false; saveSettings({lockPin: await lockHash(v)}); setTimeout(lockInfo, 300); toast('הקוד נשמר ✓'); return true; });
+$('sLockBio').onclick = async () => {
+  if (!window.PublicKeyCredential) return toast('הטלפון הזה לא תומך');
+  try { const c = await navigator.credentials.create({publicKey: {challenge: crypto.getRandomValues(new Uint8Array(16)), rp: {name: 'אמסלם משימות'}, user: {id: crypto.getRandomValues(new Uint8Array(16)), name: 'amsalem', displayName: 'אמסלם'}, pubKeyCredParams: [{type: 'public-key', alg: -7}, {type: 'public-key', alg: -257}], authenticatorSelection: {authenticatorAttachment: 'platform', userVerification: 'required'}, timeout: 60000}});
+    localStorage.setItem('amsalem-lockcred', b64(c.rawId)); lockInfo(); toast('טביעת אצבע/פנים הופעלה ✓'); } catch(e){ toast('לא הופעל'); }
+};
+async function bioOk(){ if (!LK.cred || !window.PublicKeyCredential) return false; try { await navigator.credentials.get({publicKey: {challenge: crypto.getRandomValues(new Uint8Array(16)), allowCredentials: [{type: 'public-key', id: unb64(LK.cred)}], userVerification: 'required', timeout: 60000}}); return true; } catch(e){ return false; } }
+function lockScreen(then){
+  if ($('lockScr')) return;
+  const w = document.createElement('div'); w.id = 'lockScr'; w.className = 'lockscr';
+  const f = document.createElement('form'); f.autocomplete = 'off'; const h = document.createElement('h2'); h.textContent = '🔒 אמסלם משימות';
+  const i = document.createElement('input'); i.type = 'password'; i.inputMode = 'numeric'; i.maxLength = 8; i.placeholder = 'קוד'; i.setAttribute('aria-label', 'קוד');
+  const go = document.createElement('button'); go.type = 'submit'; go.textContent = 'כניסה'; const m = document.createElement('p');
+  const done = () => { LK.open = Date.now(); w.remove(); document.documentElement.style.overflow = ''; then && then(); };
+  f.onsubmit = async e => { e.preventDefault(); if ((await lockHash(i.value.trim())) === settings.lockPin) done(); else { m.textContent = 'קוד שגוי'; i.value = ''; } };
+  f.append(h, i, go, m);
+  if (LK.cred) { const bb = document.createElement('button'); bb.type = 'button'; bb.className = 'bio'; bb.textContent = '👆 טביעת אצבע / פנים'; bb.onclick = async () => { if (await bioOk()) done(); }; f.append(bb); setTimeout(() => bb.click(), 300); }
+  if (view === 'info' && LK.mode === 'info') { const x = document.createElement('button'); x.type = 'button'; x.className = 'bio'; x.textContent = 'חזרה'; x.onclick = () => { w.remove(); view = 'month'; render(); }; f.append(x); }
+  w.append(f); document.body.append(w); document.documentElement.style.overflow = 'hidden'; setTimeout(() => { if (!LK.cred) i.focus(); }, 100);
+}
+const lockNeeded = () => settings.lockPin && (LK.mode === 'app' || (LK.mode === 'info' && view === 'info')) && Date.now() - LK.open > 3 * 6e4;
+document.addEventListener('visibilitychange', () => { if (document.hidden) { LK.hidAt = Date.now(); if (LK.open) LK.open = Math.min(LK.open, Date.now()); } else if (lockNeeded()) lockScreen(); });
+setInterval(() => { if (!document.hidden && LK.open && lockNeeded() && LK.mode === 'app') { /* פעיל – מאריכים */ LK.open = Date.now(); } }, 60000);
+
 function fillSettings(){
+  setTimeout(lockInfo, 0);
   $('sMorning').checked = settings.morningPush !== false; $('sNight').checked = settings.night !== false;
   const set = (id, v) => { const el = $(id); if (el && document.activeElement !== el) el.value = v || ''; };
   set('sMe', settings.meName); set('sHer', settings.herName); set('sHerEmail', settings.herEmail || 'shirangueta1988@gmail.com');
@@ -2162,7 +2222,7 @@ $('logoDel').onclick = () => change({logo: ''});
 /* ---- דחייה ואיחורים ---- */
 async function postpone(list, toIso){
   const olds = list.map(t => [t.id, t.due || '']);
-  for (const t of list) await write(t.id, {due: toIso});
+  for (const t of list) await write(t.id, {due: toIso, moved: (+t.moved || 0) + 1});
   toast((list.length === 1 ? 'נדחה ל' : list.length + ' משימות הועברו ל') + (toIso === today() ? 'היום' : toIso === addDays(today(), 1) ? 'מחר' : fmt(toIso)), async () => { for (const [id, d] of olds) await write(id, {due: d}); });
 }
 function renderLate(late, t0){
@@ -2473,6 +2533,15 @@ function firstAlert(k){
 }
 function chime(){
   try { const A = window.AudioContext || window.webkitAudioContext; const a = new A(); [0, .28].forEach((d, i) => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = i ? 880 : 660; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.0001, a.currentTime + d); g.gain.exponentialRampToValueAtTime(.25, a.currentTime + d + .02); g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + d + .5); o.start(a.currentTime + d); o.stop(a.currentTime + d + .55); }); } catch(e){}
+}
+function newsTick(prev){
+  const r = alertRole; if (r !== 'me' && r !== 'her') return;
+  for (const t of tasks) {
+    const o = prev.get(t.id);
+    if (!o && !t.done && t.by && t.by !== r && (t.who === r || t.who === 'both') && Date.now() - (t.created || 0) < 6e5) popAlert('n|' + t.id, '📌', (WHO[t.by] || '') + ' הוסיף/ה לך משימה', t.title + (t.due ? ' · ' + whenTxt(t.due, t.time, today()) : ''));
+    const cs = Array.isArray(t.comments) ? t.comments : [], oc = o && Array.isArray(o.comments) ? o.comments.length : cs.length;
+    if (o && cs.length > oc) { const c = cs[cs.length - 1]; if (c && c.by !== r) popAlert('c|' + t.id + '|' + c.at, '💬', t.title, (WHO[c.by] || '') + ': ' + c.t); }
+  }
 }
 function popAlert(key, icon, title, body){
   if (!firstAlert(key)) return;
@@ -3180,7 +3249,76 @@ const CATS = ['סופר', 'חשבונות', 'רכב ודלק', 'ילדים', 'ב
 let expenses = [], bCur = null;
 const nis = n => '₪' + Math.round(n).toLocaleString('he-IL');
 CATS.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; $('bCat').append(o); });
+
+/* ---- 📋 רשימות מוכנות ---- */
+const TEMPLATES = {
+  '🧳 אריזה לטיול': ['בגדים לכל הבנות', 'כלי רחצה ומברשות שיניים', 'תרופות ופלסטרים', 'מטענים וסוללה ניידת', 'אוכל ושתייה לדרך', 'כובעים וקרם הגנה', 'מסמכים ותעודות', 'לסגור דוד וחשמל בבית'],
+  '🧹 ניקיון לפסח': ['מטבח: ארונות ומגירות', 'מקרר ומקפיא', 'תנור וכיריים', 'חדרי הבנות', 'סלון וספות', 'רכב', 'מכירת חמץ', 'קניות לפסח', 'הגעלת כלים'],
+  '🎂 יום הולדת לבת': ['לבחור מתנה', 'להזמין עוגה', 'קישוטים ובלונים', 'להזמין חברות', 'כיבוד ושתייה', 'נרות וגפרורים', 'שקיות הפתעה'],
+  '🕎 הכנות לחג': ['תפריט לחג', 'קניות לחג', 'לנקות את הבית', 'לסדר שולחן חג', 'מתנות למשפחה', 'לתאם עם המשפחה מי מגיע'],
+  '🏫 תחילת שנה': ['ציוד לבית הספר', 'ספרים', 'תיקים וקלמרים', 'רישום לחוגים', 'תספורות', 'בגדים ונעליים']
+};
+const myTemplates = () => (Array.isArray(settings.templates) ? settings.templates : []).filter(x => x && x.name && Array.isArray(x.items) && x.items.length);
+$('tplBtn').onclick = () => {
+  const all = {...TEMPLATES}; myTemplates().forEach(x => all['⭐ ' + x.name] = x.items);
+  editPop('רשימה מוכנה', [{label: 'איזו רשימה', type: 'select', options: [...Object.keys(all), ['__new', '+ ליצור רשימה משלי…']], value: Object.keys(all)[0]}, {label: 'עד איזה תאריך (לא חובה)', type: 'date', value: ''}, {label: 'של מי', type: 'select', options: [['both', 'שנינו'], ['me', WHO.me], ['her', WHO.her]], value: 'both'}], async ([name, due, who]) => {
+    if (name === '__new') { setTimeout(() => editPop('רשימה חדשה משלי', [{label: 'שם הרשימה', value: '', max: 40}, {label: 'המשימות (מפרידים בפסיקים)', value: '', max: 1500}], ([n, it]) => { const items = it.split(/[,،\n]+/).map(x => x.trim()).filter(Boolean).slice(0, 40).map(x => x.slice(0, 100)); if (!n.trim() || !items.length) return false; saveSettings({templates: [...myTemplates().filter(x => x.name !== n.trim()), {name: n.trim().slice(0, 40), items}]}); toast('הרשימה נשמרה ✓'); return true; }), 50); return true; }
+    const items = all[name] || []; let n = 0;
+    for (const it of items) if (await addTask({title: it, who, due: okDate(due) || ''})) n++;
+    toast('נוספו ' + n + ' משימות מ"' + name + '"'); return true;
+  });
+};
+/* ---- 🔊 מה יש לי היום ---- */
+$('sayDay').onclick = async () => {
+  const r = alertRole === 'her' ? 'her' : 'me', t0 = today();
+  const mine = tasks.filter(t => !t.done && t.due && (t.who === r || t.who === 'both')), td = mine.filter(t => t.due === t0).sort((a, b) => (a.time || '99') < (b.time || '99') ? -1 : 1), late = mine.filter(t => t.due < t0);
+  let txt = td.length ? 'היום יש לך ' + (td.length === 1 ? 'משימה אחת: ' : td.length + ' משימות: ') + td.map(t => t.title + (t.time ? ' בשעה ' + t.time : '')).join('. ') + '.' : 'אין לך משימות להיום.';
+  if (late.length) txt += ' ויש ' + (late.length === 1 ? 'משימה אחת' : late.length + ' משימות') + ' באיחור.';
+  const was = settings.voiceReply; settings.voiceReply = true; await speakBack(txt); settings.voiceReply = was;
+};
+/* ---- 📑 חשבונות קבועים + 📊 סיכום חודשי (בקופה) ---- */
+function renderBills(){
+  let box = $('billCard'); if (!box) { box = document.createElement('div'); box.id = 'billCard'; box.className = 'billc'; $('budget').prepend(box); }
+  box.textContent = '';
+  const bills = tasks.filter(t => t.bill && !t.done).sort((a, b) => key(a) < key(b) ? -1 : 1);
+  const h = document.createElement('div'); h.className = 'bch'; const hb = document.createElement('b'); hb.textContent = '📑 חשבונות קבועים';
+  const tot = bills.filter(t => t.repeat === 'monthly').reduce((a, t) => a + (+t.amount || 0), 0);
+  const hs = document.createElement('span'); hs.textContent = tot ? 'בחודש: ₪' + tot.toLocaleString('he-IL') : ''; h.append(hb, hs); box.append(h);
+  bills.forEach(t => { const r = document.createElement('div'); r.className = 'bcr'; const a = document.createElement('span'); a.textContent = t.title.replace(/^לשלם\s*/, ''); const b = document.createElement('span'); b.className = 'bcd'; b.textContent = '₪' + (+t.amount || 0).toLocaleString('he-IL') + ' · ' + whenTxt(t.due, '', today()) + ' · ' + (REP[t.repeat] || '');
+    const ok = document.createElement('button'); ok.type = 'button'; ok.textContent = '✓ שולם'; ok.onclick = () => finish(t);
+    r.append(a, b, ok, edBtn(t.title, () => billPop(t))); box.append(r); });
+  if (!bills.length) { const p = document.createElement('p'); p.className = 'vhint'; p.textContent = 'ארנונה, חשמל, ביטוחים, חוגים… מקבלים תזכורת יום לפני, וכשמסמנים "שולם" זה נכנס לקופה.'; box.append(p); }
+  const ad = document.createElement('button'); ad.type = 'button'; ad.className = 'bca'; ad.textContent = '+ חשבון קבוע'; ad.onclick = () => billPop(null); box.append(ad);
+  renderMonthSum();
+}
+function billPop(t){
+  const day = t && t.due ? +t.due.slice(8) : 1;
+  editPop(t ? 'חשבון קבוע' : 'חשבון קבוע חדש', [{label: 'מה משלמים', value: t ? t.title.replace(/^לשלם\s*/, '') : '', max: 60}, {label: 'סכום ₪', type: 'number', value: t ? t.amount : ''}, {label: 'באיזה יום בחודש', type: 'number', value: day}, {label: 'כל כמה זמן', type: 'select', options: [['monthly', 'כל חודש'], ['yearly', 'כל שנה']], value: t ? t.repeat : 'monthly'}, {label: 'מי משלם', type: 'select', options: [['me', WHO.me], ['her', WHO.her], ['both', 'שנינו']], value: t ? t.who : 'me'}], async ([name, amt, d, rp, who]) => {
+    const dd = Math.max(1, Math.min(28, Math.round(+d || 1))); if (!name.trim()) return false;
+    const t0 = today(); let due = t0.slice(0, 8) + String(dd).padStart(2, '0'); if (due < t0) due = nextDate(due, 'monthly');
+    const row = {title: 'לשלם ' + name.trim(), amount: +amt || 0, due, repeat: rp, who, time: '09:00', remind: '1440'};
+    if (t) { await upd('tasks', t.id, row); } else { await addTask({...row, bill: true}); toast('נוסף ✓ תזכורת יום לפני'); }
+    return true;
+  }, t ? async () => { await removeTask(t); } : null);
+}
+function renderMonthSum(){
+  let box = $('monSum'); if (!box) { box = document.createElement('div'); box.id = 'monSum'; box.className = 'billc'; $('billCard').after(box); }
+  box.textContent = '';
+  const n = new Date(), ms = new Date(n.getFullYear(), n.getMonth(), 1).getTime();
+  const done = tasks.filter(t => t.done && (t.doneAt || 0) >= ms && !members().some(m => m.id === t.who));
+  const by = w => done.filter(t => t.who === w).length;
+  const h = document.createElement('div'); h.className = 'bch'; const hb = document.createElement('b'); hb.textContent = '📊 החודש שלנו · ' + MONTHS[n.getMonth()]; h.append(hb); box.append(h);
+  const g = document.createElement('div'); g.className = 'msg';
+  [[WHO.me, by('me')], [WHO.her, by('her')], ['ביחד', by('both')], ['פתוחות', tasks.filter(t => !t.done && !members().some(m => m.id === t.who)).length]].forEach(([l, v]) => { const c = document.createElement('div'); const b = document.createElement('b'); b.textContent = v; const s2 = document.createElement('span'); s2.textContent = l; c.append(b, s2); g.append(c); });
+  box.append(g);
+  const mx = Math.max(1, by('me'), by('her'), by('both'));
+  const bars = document.createElement('div'); bars.className = 'msb'; [[WHO.me, by('me'), '#13213f'], [WHO.her, by('her'), '#c2185b'], ['ביחד', by('both'), '#d2ad62']].forEach(([l, v, c]) => { const r = document.createElement('div'); const s1 = document.createElement('span'); s1.textContent = l; const bar = document.createElement('i'); bar.style.width = Math.round(v / mx * 100) + '%'; bar.style.background = c; r.append(s1, bar); bars.append(r); }); box.append(bars);
+  const mv = tasks.filter(t => !t.done && +t.moved >= 2).sort((a, b) => b.moved - a.moved).slice(0, 3);
+  if (mv.length) { const p = document.createElement('p'); p.className = 'vhint'; p.textContent = '🔁 נדחו הכי הרבה: ' + mv.map(t => t.title + ' (' + t.moved + ')').join(' · ') + '. אולי שווה לקבוע להן זמן קבוע?'; box.append(p); }
+}
+
 function renderBudget(){
+  try { renderBills(); } catch(e){}
   if (!bCur) { const n = new Date(); bCur = {y: n.getFullYear(), m: n.getMonth()}; }
   const key = bCur.y + '-' + p2(bCur.m + 1);
   $('bTitle').textContent = MONTHS[bCur.m] + ' ' + bCur.y;
@@ -3229,7 +3367,9 @@ const timer = setTimeout(() => status('החיבור לוקח זמן… ודאו 
   if (!db){ clearTimeout(timer); status('צריך את הקישור המשפחתי כדי להיכנס.'); return; }
   db.collection('tasks').onSnapshot(snap => {
     clearTimeout(timer); status('');
+    const prevT = new Map(tasks.map(t => [t.id, t])), first = !tasks.length && !newsTick.done;
     tasks = snap.docs.map(d => ({id: d.id, ...d.data()}));
+    newsTick.done = true; if (!first) newsTick(prevT);
     calSoon();
     if (editId && !tasks.some(t => t.id === editId)) editId = null;
     const ae = document.activeElement;
