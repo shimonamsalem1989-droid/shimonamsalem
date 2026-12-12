@@ -247,6 +247,7 @@
 </script>
 </head>
 <body>
+<script>try{document.documentElement.dataset.pal=localStorage.getItem('amsalem-pal')||'sapphire'}catch(e){document.documentElement.dataset.pal='sapphire'}</script>
 <title>אמסלם משימות</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1053,6 +1054,39 @@ li.done{background:#faf7f0}
 .qrow{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 12px;border:1px solid #eadfc3}.qrow div{flex:1;display:grid;cursor:pointer;min-width:0}.qrow small{color:#6b7280;font-size:12px}.qrow button{min-height:40px;border-radius:999px;border:0;background:#13213f;color:#f3d999;font:700 14px Heebo,sans-serif;padding:0 14px}.qrow.qdone{opacity:.45}.qrow.qdone b{text-decoration:line-through}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:1200;overflow:hidden}.confetti span{position:absolute;top:-40px;animation:cfall 2s ease-in forwards}@keyframes cfall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
 :root.night .catbar button{background:#1a2440;color:#e8ecf6}:root.night .askbox{background:#3a3220;color:#f3e6c4;border-color:#5a4a26}:root.night .stuck{background:#3a2226;color:#f6d6d6;border-color:#5a2e34}:root.night .askbox button,:root.night .stuck button{background:#1a2440;color:#e8ecf6}
+
+/* ==== 🎨 ערכת צבעים בהירה ויוקרתית ==== */
+:root{color-scheme:light;--p1:#1747c9;--p2:#2f7bf5;--p3:#38c6f4;--pg:linear-gradient(135deg,var(--p1) 0%,var(--p2) 70%,var(--p3) 130%);--psoft:#eaf2ff;
+ --bg:#fffaf4;--card:#ffffff;--ink:#241a1f;--mute:#76666d;--line:#f1e3d3;--chip:#fff3e6;--gold:#a97b17;--gold2:#d9a93a;--goldsoft:#fff4dc;--navy:var(--p1);--navy2:var(--p2);--silver:#e9c98b;--red:#d6342b;--blue:#7c3aed;--bluechip:#f3ecff}
+:root[data-pal=ruby]{--p1:#a8124a;--p2:#e23a74;--p3:#ff8a5c;--psoft:#fdebf1}
+:root[data-pal=emerald]{--p1:#03704f;--p2:#0fa877;--p3:#7fdc9f;--psoft:#e4f7ef}
+:root[data-pal=royal]{--p1:#4c1d95;--p2:#8b2fe0;--p3:#e879f9;--psoft:#f2eaff}
+:root[data-pal=coral]{--p1:#c2410c;--p2:#f26b3a;--p3:#ffb347;--psoft:#fff0e6}
+body{background:radial-gradient(1200px 500px at 100% -10%,var(--psoft),transparent 60%),radial-gradient(900px 500px at -10% 10%,#fff3d6,transparent 55%),var(--bg) fixed;color:var(--ink)}
+h1{background:linear-gradient(100deg,var(--p1),var(--p2) 55%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.alrt button.ok,.askbox .ay,.catbar button[aria-pressed=true],.cert button,.chips button[aria-pressed=true],.cmf button,.go,.go:hover,.instcard .ract a,.instcard .seg button[aria-pressed=true],.kid .kc .apr .y,.kids .kmbtn,.kids .kreq .y,.kleader button,.mh button,.nextcard .big,.ok,.edp .ok,.qrow button,.rcpt label,.remp button[aria-pressed=true],.smode .smh button,.stepc .sadd,.wdp button[aria-pressed=true],.who button[aria-pressed=true],.xl,.supbtn,.btotal,.toast div,.day.today .n{background:var(--pg)!important;color:#fff!important;border-color:transparent!important}
+.mic,.mic.think{background:var(--pg)!important;color:#fff!important;box-shadow:0 0 0 3px var(--gold2),0 8px 22px color-mix(in srgb,var(--p1) 40%,transparent)!important}
+.go,.nextcard .big,.edp .ok{box-shadow:0 8px 20px color-mix(in srgb,var(--p1) 30%,transparent),inset 0 -3px 0 var(--gold2)!important}
+.stepc .sbar div,.stepc .schart div.t i,.stepc .sn i{background:var(--pg)!important}
+.lockscr{background:radial-gradient(circle at 30% 20%,var(--p2),var(--p1) 70%)!important}
+.alrt .ab{background:linear-gradient(160deg,#fff,#fff6ea)!important;color:var(--ink)!important}
+/* 🎯 החשובות של היום – כרטיס בהיר עם מסגרת צבעונית */
+.top3{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,var(--p1),var(--gold2),var(--p2)) border-box!important;border:2px solid transparent;color:var(--ink)!important;box-shadow:0 10px 28px color-mix(in srgb,var(--p1) 14%,transparent)}
+.t3h b{color:var(--p1)!important;font-size:16px}.t3h span{color:#e0590b!important;font-weight:700}
+.t3r{background:var(--psoft)!important}.t3r small{color:var(--mute)!important}.t3r b{color:var(--ink)}
+.t3r i{color:#fff!important}.t3r:nth-of-type(2) i{background:linear-gradient(135deg,var(--p1),var(--p2))!important}.t3r:nth-of-type(3) i{background:linear-gradient(135deg,#d97706,#fbbf24)!important}.t3r:nth-of-type(4) i{background:linear-gradient(135deg,#0d9488,#2dd4bf)!important}
+.t3ok{border-color:var(--p2)!important;color:var(--p1)!important;background:#fff!important}.t3ok:active{background:var(--pg)!important;color:#fff!important}
+/* כרטיס המשימה הבאה */
+.nextcard{background:linear-gradient(150deg,#fff,var(--goldsoft))!important;border-color:var(--gold2)!important}
+/* קטגוריות בצבעים עזים */
+.meta .ctg{filter:saturate(1.3)}
+.catbar button{border-color:var(--line)!important}
+.palrow select{min-height:44px}
+/* פינות מוזהבות עדינות בכרטיסים */
+li.task{box-shadow:0 2px 10px rgba(23,71,201,.07)}
+li.task.star{border-inline-start:4px solid var(--p2)!important}
+.chk{border-color:var(--p2)!important}li.task.done .chk{background:linear-gradient(135deg,#059669,#34d399)!important;border-color:transparent!important}
+.tabbar [aria-pressed=true],.tabbar [aria-current=page]{color:var(--p1)!important}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -1154,6 +1188,7 @@ li.done{background:#faf7f0}
       <p class="vhint" id="sLockInfo"></p>
       <label class="tg"><input type="checkbox" id="sMorning"><span>☀️ הודעת בוקר לטלפון ב-7:30 עם המשימות של היום</span></label>
       <label class="tg"><input type="checkbox" id="sNight"><span>🌙 מצב לילה אוטומטי (כהה בין 19:00 ל-6:00)</span></label>
+      <label class="fl palrow">🎨 צבע ראשי<select id="sPal"><option value="sapphire">💙 כחול ספיר וזהב</option><option value="ruby">💎 רובי וזהב</option><option value="emerald">💚 אמרלד וזהב</option><option value="royal">💜 סגול מלכותי וזהב</option><option value="coral">🧡 אלמוג וזהב</option></select></label>
       <label class="tg"><input type="checkbox" id="sRem30"><span>🔔 התראה חצי שעה לפני כל משימה עם שעה</span></label>
       <label class="tg"><input type="checkbox" id="sSteps"><span>👟 אתגר צעדים משפחתי במסך הראשי</span></label>
       <label class="tg"><input type="checkbox" id="sShab"><span>🕯 צ'קליסט הכנות לשבת בימי חמישי ושישי</span></label>
@@ -2201,7 +2236,7 @@ setInterval(() => { if (!document.hidden && LK.open && lockNeeded() && LK.mode =
 
 function fillSettings(){
   setTimeout(lockInfo, 0);
-  $('sMorning').checked = settings.morningPush !== false; $('sNight').checked = settings.night !== false;
+  $('sMorning').checked = settings.morningPush !== false; $('sNight').checked = settings.night === true; $('sPal').value = PALS[settings.pal] ? settings.pal : 'sapphire';
   const set = (id, v) => { const el = $(id); if (el && document.activeElement !== el) el.value = v || ''; };
   set('sMe', settings.meName); set('sHer', settings.herName); set('sHerEmail', settings.herEmail || 'shirangueta1988@gmail.com');
   $('sCity').value = cityName(); drawFam();
@@ -2544,8 +2579,11 @@ function remsOf(t){ if (t && String(t.remind) === '0') return []; const a = Stri
 function remOf(t){ const a = remsOf(t); return a.length ? a[0] : 0; }
 $('sRem30').addEventListener('change', e => change({rem30: e.target.checked}));
 $('sMorning').addEventListener('change', e => change({morningPush: e.target.checked}));
+var PALS = {sapphire: 1, ruby: 1, emerald: 1, royal: 1, coral: 1};
+function applyPal(){ const v = PALS[settings.pal] ? settings.pal : 'sapphire'; try { localStorage.setItem('amsalem-pal', v); } catch(e){} if (document.documentElement.dataset.pal !== v) document.documentElement.dataset.pal = v; }
+$('sPal').addEventListener('change', e => { change({pal: e.target.value}); document.documentElement.dataset.pal = e.target.value; });
 $('sNight').addEventListener('change', e => { change({night: e.target.checked}); setTimeout(nightTick, 300); });
-function nightTick(){ const h = new Date().getHours(); document.documentElement.classList.toggle('night', settings.night !== false && (h >= 19 || h < 6)); }
+function nightTick(){ const h = new Date().getHours(); document.documentElement.classList.toggle('night', settings.night === true && (h >= 19 || h < 6)); applyPal(); }
 setInterval(nightTick, 60000); setTimeout(nightTick, 800);
 $('sUrn').addEventListener('change', e => change({urn: e.target.checked}));
 let alertRole = '';
