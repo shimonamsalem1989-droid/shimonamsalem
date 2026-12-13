@@ -1145,23 +1145,23 @@ html{transition:background-color .3s}
       <button type="button" data-v="info" aria-pressed="false">מידע ומסמכים</button>
     </div>
   </div>
-  <div class="latebar" id="lateBar" hidden></div>
-  <div class="planbar" id="planBar" hidden><button type="button" id="planBtn">🗓 תכנן לי את השבוע</button><span id="planInfo"></span></div>
-  <div class="tplbar" id="tplBar" hidden><button type="button" id="tplBtn">📋 רשימה מוכנה</button><button type="button" id="sayDay">🔊 מה יש לי היום?</button><button type="button" id="quickBtn">⏱ יש לי 10 דקות</button></div>
   <div class="catbar" id="catBar" hidden></div>
-  <div class="rcard" id="planCard" hidden></div>
-  <div class="closeday" id="closeDay" hidden></div>
-  <div class="top3" id="top3" hidden></div>
-  <div class="nextcard" id="nextCard" hidden></div>
   <div class="shab" id="shabCard" hidden></div>
   <div class="kids" id="kidsCard" hidden></div>
   <div class="stepc" id="stepCard" hidden></div>
   <div class="smode" id="supMode" hidden></div>
   <div class="kmode" id="kidsMode" hidden></div>
+  <div id="list"></div>
+  <div class="latebar" id="lateBar" hidden></div>
+  <div class="planbar" id="planBar" hidden><button type="button" id="planBtn">🗓 תכנן לי את השבוע</button><span id="planInfo"></span></div>
+  <div class="tplbar" id="tplBar" hidden><button type="button" id="tplBtn">📋 רשימה מוכנה</button><button type="button" id="sayDay">🔊 מה יש לי היום?</button><button type="button" id="quickBtn">⏱ יש לי 10 דקות</button></div>
+  <div class="rcard" id="planCard" hidden></div>
+  <div class="closeday" id="closeDay" hidden></div>
+  <div class="top3" id="top3" hidden></div>
+  <div class="nextcard" id="nextCard" hidden></div>
   <div class="instbar" id="instBar" hidden><span>📲 להוסיף את אמסלם משימות למסך הבית, כמו אפליקציה?</span><button type="button" id="instHow">איך?</button><button type="button" class="x" id="instX" aria-label="סגירה">×</button></div>
   <div class="instcard" id="instCard" hidden></div>
   <p class="swhint" id="swHint" hidden>👆 טיפ: מחליקים משימה ימינה ✓ בוצע, שמאלה ⏰ לדחות (הערב, מחר, סוף השבוע…). נגיעה פותחת לעריכה.</p>
-  <div id="list"></div>
   <div class="calbar" id="calbar" hidden><button type="button" id="calBtn" aria-pressed="false">סנכרון עם יומן Google</button><span id="calst"></span></div>
   <div id="month" hidden></div>
   <div class="datescard" id="datesCard" hidden>
@@ -1207,7 +1207,7 @@ html{transition:background-color .3s}
       <label class="fl palrow">🎨 צבע ראשי<select id="sPal"><option value="sapphire">💙 כחול ספיר וזהב</option><option value="ruby">💎 רובי וזהב</option><option value="emerald">💚 אמרלד וזהב</option><option value="royal">💜 סגול מלכותי וזהב</option><option value="coral">🧡 אלמוג וזהב</option></select></label>
       <label class="tg"><input type="checkbox" id="sRem30"><span>🔔 התראה חצי שעה לפני כל משימה עם שעה</span></label>
       <label class="tg"><input type="checkbox" id="sSteps"><span>👟 אתגר צעדים משפחתי במסך הראשי</span></label>
-      <label class="tg"><input type="checkbox" id="sShab"><span>🕯 צ'קליסט הכנות לשבת בימי חמישי ושישי</span></label>
+      <label class="tg" hidden><input type="checkbox" id="sShab"><span>🕯 צ'קליסט הכנות לשבת בימי חמישי ושישי</span></label>
       <label class="tg"><input type="checkbox" id="sUrn"><span>🫖 התראה להדליק את המיחם חצי שעה לפני כניסת שבת</span></label>
       <div class="eb"><button class="ghost" type="button" id="notifBtn">🔔 הפעלת התראות במכשיר הזה</button><button class="ghost" type="button" id="notifTest">בדיקת התראה</button></div>
       <p class="small" id="notifSt"></p>
@@ -2384,7 +2384,7 @@ const SHAB_DEF = ['🫖 להדליק את המיחם', '🔥 להדליק את �
 const shabList = () => Array.isArray(settings.shabList) && settings.shabList.length ? settings.shabList : SHAB_DEF;
 $('sShab').addEventListener('change', e => change({shabOn: e.target.checked}));
 function renderShab(t0){
-  const box = $('shabCard'); if (!box) return;
+  const box = $('shabCard'); if (!box) return; box.hidden = true; return; /* layout2-done: הכנות לשבת הוסרו */
   const dow = parse(t0).getDay();
   if ((view !== 'list' && view !== 'month') || settings.shabOn === false || (!PREVIEW && dow !== 4 && dow !== 5)) { box.hidden = true; return; }
   const fri = addDays(t0, (12 - dow) % 7), list = shabList();
