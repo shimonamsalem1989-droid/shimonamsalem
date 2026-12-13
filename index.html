@@ -1103,6 +1103,12 @@ html{transition:background-color .3s}
 :root.night .lpop .ghost{color:#eef1f8}
 :root.night li.task{box-shadow:none}
 :root.night .tabbar [aria-pressed=true],:root.night .tabbar [aria-current=page]{color:var(--p3)!important}
+
+.herstars{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#f59e0b,var(--gold2),var(--p2)) border-box;border:2px solid transparent;border-radius:20px;padding:12px 14px;margin:12px 0;display:grid;gap:8px}
+.hsh{display:flex;justify-content:space-between;align-items:center}.hsh b{font-size:16px;color:#b45309}.hsc{font-weight:800;color:#b45309;background:#fff4d6;border-radius:999px;padding:4px 12px}
+.hsr{display:flex;align-items:center;gap:10px;background:#fffaf0;border:1px solid #f3e2b8;border-radius:14px;padding:8px 12px}.hsr span{flex:1;font-weight:600}.hsr.got{background:#fff4d6}
+.hsr button{min-height:38px;border-radius:999px;border:0;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#fff;font:700 14px Heebo,sans-serif;padding:0 14px}.hsr.got button{background:transparent;font-size:20px;padding:0 6px}
+:root.night .herstars{background:linear-gradient(#141e36,#141e36) padding-box,linear-gradient(120deg,#f59e0b,var(--gold2),var(--p2)) border-box}:root.night .hsr{background:#1b2747;border-color:#28345a}:root.night .hsr.got{background:#2a2618}:root.night .hsh b,:root.night .hsc{color:#fbbf24}:root.night .hsc{background:#2a2618}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><button type="button" class="modebtn" id="modeBtn" aria-label="מעבר למצב לילה">🌙</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -1148,6 +1154,7 @@ html{transition:background-color .3s}
   <div class="catbar" id="catBar" hidden></div>
   <div class="shab" id="shabCard" hidden></div>
   <div class="kids" id="kidsCard" hidden></div>
+  <div class="herstars" id="herStars" hidden></div>
   <div class="stepc" id="stepCard" hidden></div>
   <div class="smode" id="supMode" hidden></div>
   <div class="kmode" id="kidsMode" hidden></div>
@@ -1798,7 +1805,7 @@ function render(){
   document.querySelectorAll('[data-p]').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === person));
   document.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === view));
   $('swHint').style.display = (view === 'list' || view === 'month') ? '' : 'none'; $('instBar').style.display = (view === 'list' || view === 'month') ? '' : 'none'; if (view !== 'settings' && view !== 'list' && view !== 'month') $('instCard').hidden = true;
-  $('lateBar').hidden = true; $('kidsCard').hidden = true; $('shabCard').hidden = true; $('stepCard').hidden = true; $('datesCard').hidden = true; $('nextCard').hidden = true; $('closeDay').hidden = true; $('top3').hidden = true; $('planBar').hidden = true; if (view !== 'list' && view !== 'month') $('planCard').hidden = true;
+  $('lateBar').hidden = true; $('kidsCard').hidden = true; $('herStars').hidden = true; $('shabCard').hidden = true; $('stepCard').hidden = true; $('datesCard').hidden = true; $('nextCard').hidden = true; $('closeDay').hidden = true; $('top3').hidden = true; $('planBar').hidden = true; if (view !== 'list' && view !== 'month') $('planCard').hidden = true;
   document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === view));
   $('tplBar').hidden = view !== 'month'; renderCatBar();
   if (lockNeeded()) setTimeout(() => lockScreen(() => render()), 0);
@@ -1808,7 +1815,7 @@ function render(){
   if (view === 'settings') { ['month','list','empty','doneBox','shop','budget'].forEach(i => $(i).hidden = true); $('calbar').style.display = 'none'; fillSettings(); applyNames(); return; }
   $('budget').hidden = view !== 'budget';
   if (view === 'budget') { ['month','list','empty','doneBox','shop','settings'].forEach(i => $(i).hidden = true); $('calbar').style.display = 'none'; renderBudget(); applyNames(); return; }
-  if (view === 'kids') { ['month','list','empty','doneBox','shop','budget','settings','info'].forEach(i => $(i).hidden = true); $('calbar').style.display = 'none'; renderKids(t0); renderSteps(t0); applyNames(); return; }
+  if (view === 'kids') { ['month','list','empty','doneBox','shop','budget','settings','info'].forEach(i => $(i).hidden = true); $('calbar').style.display = 'none'; renderKids(t0); renderHerStars(t0); renderSteps(t0); applyNames(); return; }
   $('shop').hidden = view !== 'shop'; $('calbar').style.display = view === 'shop' ? 'none' : '';
   if (view === 'shop') { renderMenu(); showReceiptUi(); $('month').hidden = true; $('list').hidden = true; $('empty').hidden = true; $('doneBox').hidden = true; renderShop(); updateWa(); return; }
   { const und = tasks.filter(t => !t.done && !t.due && !kidT(t)); $('planBar').hidden = !und.length || !(view === 'list' || view === 'month'); $('planInfo').textContent = und.length ? (und.length === 1 ? 'משימה אחת בלי תאריך' : und.length + ' משימות בלי תאריך') : ''; }
@@ -2624,6 +2631,7 @@ function newsTick(prev){
   const r = alertRole; if (r !== 'me' && r !== 'her') return;
   for (const t of tasks) {
     const o = prev.get(t.id);
+    if (o && r === 'her' && t.herStar && !o.herStar) popAlert('hs|' + t.id, '⭐', WHO.me + ' נתן לך כוכב!', t.title);
     if (o && t.ask && t.ask.st === 'wait' && t.ask.from !== r && (!o.ask || o.ask.at !== t.ask.at)) popAlert('ask|' + t.id + '|' + t.ask.at, '🤝', (WHO[t.ask.from] || '') + ' ' + gx(t.ask.from, 'מבקש', 'מבקשת') + ' ' + gx(r, 'שתיקח', 'שתיקחי') + ' משימה', t.title);
     if (o && t.ask && t.ask.from === r && t.ask.st !== 'wait' && o.ask && o.ask.st === 'wait') { const ot = r === 'me' ? 'her' : 'me'; popAlert('askr|' + t.id + '|' + t.ask.rAt, t.ask.st === 'ok' ? '👍' : '🙅', t.ask.st === 'ok' ? WHO[ot] + ' ' + gx(ot, 'לקח', 'לקחה') + ' את המשימה' : WHO[ot] + ' לא ' + gx(ot, 'יכול', 'יכולה') + ' – המשימה חזרה אליך', t.title); }
     if (!o && !t.done && t.by && t.by !== r && (t.who === r || t.who === 'both') && Date.now() - (t.created || 0) < 6e5) popAlert('n|' + t.id, '📌', (WHO[t.by] || '') + ' הוסיף/ה לך משימה', t.title + (t.due ? ' · ' + whenTxt(t.due, t.time, today()) : ''));
@@ -3110,7 +3118,8 @@ function drawSnap(){
 let kidAdd = '', kidUnlock = 0, kidPinUi = '', kidPinMsg = '';
 const kidOpen = () => Date.now() < kidUnlock;
 async function pinHash(p){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('amsalem-kids:' + p)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
-async function kidApprove(t){ await finish(t, true); await write(t.id, {kidOk: true, kidDone: false}); toast('⭐ כוכב ל' + (WHO[t.who] || ''), async () => { await write(t.id, {done: false, doneAt: null, kidOk: false, kidDone: true}); }); }
+async function kidApprove(t){
+  if (!starBoss()) { await write(t.id, {kidDone: true, kidDoneAt: Date.now()}); toast('⭐ רק ' + WHO.me + ' מאשר כוכבים · נשלח לאישור שלו ⏳'); return; } await finish(t, true); await write(t.id, {kidOk: true, kidDone: false}); toast('⭐ כוכב ל' + (WHO[t.who] || ''), async () => { await write(t.id, {done: false, doneAt: null, kidOk: false, kidDone: true}); }); }
 
 function kidAsk(){ kidPinUi = 'open'; kidPinMsg = 'כדי לערוך מטלה מקלידים את קוד ההורה 🔒'; render(); setTimeout(() => { const i = document.querySelector('.kids .klock input'); if (i) { i.scrollIntoView({behavior: 'smooth', block: 'center'}); i.focus(); } }, 0); }
 function kidEdBtn(t, m){
@@ -3154,14 +3163,14 @@ function renderKids(t0){
     const did = tasks.filter(t => t.done && t.who === m.id && (t.doneAt || 0) >= dayMs && t.kidOk);
     todo.forEach(t => {
       const late = t.due && t.due < t0 ? ' (מ-' + fmt(t.due) + ')' : '';
-      if (t.kidDone && parent) {
+      if (t.kidDone && parent && starBoss()) {
         const w = document.createElement('span'); w.className = 'apr'; const sp = document.createElement('span'); sp.textContent = '⏳ ' + t.title + late;
         const y = document.createElement('button'); y.type = 'button'; y.className = 'y'; y.textContent = '⭐ אישור'; y.setAttribute('aria-label', 'אישור כוכב ל' + m.name + ': ' + t.title); y.onclick = () => kidApprove(t);
         const n = document.createElement('button'); n.type = 'button'; n.className = 'n'; n.textContent = '✗'; n.setAttribute('aria-label', 'לא בוצע: ' + t.title); n.onclick = () => write(t.id, {kidDone: false});
         w.append(sp, y, n); kc.append(w); return;
       }
       const b = document.createElement('button'); b.type = 'button';
-      if (t.kidDone) { b.className = 'pend'; b.textContent = '⏳ ' + t.title + late; b.setAttribute('aria-label', 'מחכה לאישור. לחיצה מבטלת: ' + t.title); b.onclick = () => write(t.id, {kidDone: false}); }
+      if (t.kidDone) { b.className = 'pend'; b.textContent = '⏳ ' + t.title + late; b.setAttribute('aria-label', 'מחכה לאישור. לחיצה מבטלת: ' + t.title); b.onclick = () => parent && !starBoss() ? toast('⏳ מחכה לאישור של ' + WHO.me) : write(t.id, {kidDone: false}); }
       else { b.textContent = '◯ ' + t.title + late; b.setAttribute('aria-label', m.name + ' סיימה: ' + t.title); b.onclick = () => parent ? kidApprove(t) : write(t.id, {kidDone: true, kidDoneAt: Date.now()}).then(() => toast('נשלח לאישור של ' + WHO.me + ' ⏳', () => write(t.id, {kidDone: false}))); }
       kc.append(b);
       kc.append(kidEdBtn(t, m));
@@ -3571,6 +3580,46 @@ function dayDone(t){
   if (st.d === t0) n = +st.n || 1; else { n = st.d === addDays(t0, -1) ? (+st.n || 0) + 1 : 1; saveSettings({dayStreak: {d: t0, n}}); }
   confetti(); chime && chime();
   toast('🎉 סגרת את כל המשימות של היום!' + (n > 1 ? ' 🔥 רצף של ' + n + ' ימים' : ''));
+}
+
+
+/* ==== ⭐ כוכבים: רק שמעון נותן, גם לשירן ==== */
+function starBoss(){ return (alertRole === 'her' || alertRole === 'me' ? alertRole : speaker) === 'me'; }
+function renderHerStars(t0){
+  const box = $('herStars'); box.textContent = '';
+  if (view !== 'kids' || kidsMode) { box.hidden = true; return; }
+  const boss = starBoss();
+  const mine = tasks.filter(t => t.who === 'her' && t.done);
+  const total = mine.filter(t => t.herStar).length;
+  const ws = parse(addDays(t0, -parse(t0).getDay())).getTime();
+  const week = mine.filter(t => t.herStar && (t.herStarAt || t.doneAt || 0) >= ws).length;
+  const h = document.createElement('div'); h.className = 'hsh';
+  const hb = document.createElement('b'); hb.textContent = '💛 הכוכבים של ' + WHO.her;
+  const hc = document.createElement('span'); hc.className = 'hsc'; hc.textContent = '⭐ ' + total + (week ? ' · השבוע ' + week : '');
+  h.append(hb, hc); box.append(h);
+  const cut = Date.now() - 7 * 864e5;
+  const recent = mine.filter(t => (t.doneAt || 0) >= cut).sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0)).slice(0, 12);
+  if (boss) {
+    const wait = recent.filter(t => !t.herStar);
+    const p = document.createElement('p'); p.className = 'vhint';
+    p.textContent = wait.length ? WHO.her + ' סיימה משימות השבוע. לחיצה על ⭐ נותנת לה כוכב:' : (recent.length ? 'נתת כוכב על כל המשימות שהיא סיימה השבוע 💛' : 'כש' + WHO.her + ' תסיים משימות שלה, הן יופיעו כאן ותוכל לתת לה כוכב.');
+    box.append(p);
+    recent.forEach(t => {
+      const r = document.createElement('div'); r.className = 'hsr' + (t.herStar ? ' got' : '');
+      const sp = document.createElement('span'); sp.textContent = t.title;
+      const b = document.createElement('button'); b.type = 'button';
+      if (t.herStar) { b.textContent = '⭐'; b.title = 'ביטול הכוכב'; b.setAttribute('aria-label', 'ביטול הכוכב: ' + t.title); b.onclick = () => write(t.id, {herStar: false, herStarAt: null}); }
+      else { b.textContent = '⭐ כוכב'; b.setAttribute('aria-label', 'כוכב ל' + WHO.her + ': ' + t.title); b.onclick = async () => { await write(t.id, {herStar: true, herStarAt: Date.now()}); confetti(); toast('⭐ כוכב ל' + WHO.her + '!'); }; }
+      r.append(sp, b); box.append(r);
+    });
+  } else {
+    const got = recent.filter(t => t.herStar);
+    const p = document.createElement('p'); p.className = 'vhint';
+    p.textContent = got.length ? 'קיבלת כוכבים מ' + WHO.me + ' על:' : 'כשתסיימי משימות, ' + WHO.me + ' יוכל לתת לך עליהן כוכבים ⭐';
+    box.append(p);
+    got.forEach(t => { const r = document.createElement('div'); r.className = 'hsr got'; const sp = document.createElement('span'); sp.textContent = t.title; const st = document.createElement('b'); st.textContent = '⭐'; r.append(sp, st); box.append(r); });
+  }
+  box.hidden = false;
 }
 
 function renderBudget(){
