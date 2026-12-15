@@ -1154,6 +1154,15 @@ html{transition:background-color .3s}
 .kcp{background:linear-gradient(135deg,#fff5fa,#fffaf0);border:1px solid #fbcfe8;border-radius:16px;padding:10px 12px;display:grid;gap:8px}.kcp small{color:var(--mute);font-size:12.5px}
 .kcp .cp:disabled{opacity:.55}
 :root.night .kcp{background:#2a1a28;border-color:#5b2547}
+
+.smgb{border:1.5px dashed var(--gold2)!important;background:#fff!important;color:var(--ink)!important;font:600 13.5px Heebo,sans-serif!important;border-radius:999px;min-height:40px;padding:0 12px;flex:0 0 auto!important;animation:none!important}
+.smg2{max-height:86vh;overflow:auto;display:grid;gap:10px}.smg2 h3{color:var(--mc)}
+.sadj{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff8e6;border-radius:14px;padding:8px}.sadj span{font-weight:700}.sadj span{text-align:center}.sadj button{white-space:nowrap;padding:0 14px;min-height:42px;min-width:80px;border-radius:999px;border:1.5px solid var(--gold2);background:#fff;font:700 15px Heebo,sans-serif;color:var(--ink)}
+.snote{color:var(--mute);font-size:12.5px}
+.slist{display:grid;gap:6px}.sli{display:grid;grid-template-columns:1fr auto auto auto;gap:6px;align-items:center;border:1px solid #eee3c8;border-radius:12px;padding:6px 8px;background:#fff}.sli span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.sli small{color:var(--mute);font-size:12px}
+.sli button{min-height:36px;border-radius:999px;border:1px solid #e5d8b8;background:#fff;font:600 13px Heebo,sans-serif;padding:0 10px;color:var(--ink)}.sli .sx{color:#b91c1c;border-color:#fecaca}.sli .sback{color:#047857;border-color:#a7f3d0}
+.sli.off{opacity:.6;background:#f7f7f7}.sli.off span{text-decoration:line-through}
+:root.night .sadj{background:#2a2410}:root.night .sli{background:#1b2747;border-color:#28345a}:root.night .sli button,:root.night .sadj button,:root.night .smgb{background:#101a30!important;color:#eef1f8!important}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><button type="button" class="modebtn" id="modeBtn" aria-label="מעבר למצב לילה">🌙</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -3285,7 +3294,8 @@ var rewards = [], kidsMode = false, kmSel = '', kmPin = false, kmMsg = '';
 var kidLock = ''; try { const mk = location.hash.match(/[&#]k=(m[0-9a-z]{3,12})/); if (mk) { localStorage.setItem('amsalem-kidlock', mk[1]); localStorage.setItem('amsalem-kidsmode', '1'); localStorage.setItem('amsalem-role', 'kids'); history.replaceState(null, '', location.pathname + location.search + location.hash.replace(/&k=m[0-9a-z]+/, '')); } kidLock = localStorage.getItem('amsalem-kidlock') || ''; } catch(e){}
 try { const v = localStorage.getItem('amsalem-kidsmode'); kidsMode = v === '1' || (v === null && localStorage.getItem('amsalem-role') === 'kids'); } catch(e){}
 const prizes = () => (Array.isArray(settings.kidPrizes) ? settings.kidPrizes : []).filter(p => p && p.t && +p.c > 0).slice(0, 20);
-const earnedOf = id => tasks.filter(t => t.done && t.who === id && t.kidOk).length;
+const starAdj = id => Math.round(+((settings.starAdj || {})[id]) || 0);
+const earnedOf = id => Math.max(0, tasks.filter(t => t.done && t.who === id && t.kidOk).length + starAdj(id));
 const spentOf = id => rewards.filter(r => r.who === id && r.status !== 'no').reduce((a, r) => a + (+r.cost || 0), 0);
 const balanceOf = id => Math.max(0, earnedOf(id) - spentOf(id));
 function drawRewardReqs(box, parent){
@@ -3643,7 +3653,7 @@ function renderHerStars(t0){
   const h = document.createElement('div'); h.className = 'hsh';
   const hb = document.createElement('b'); hb.textContent = '💛 הכוכבים של ' + WHO.her;
   const hc = document.createElement('span'); hc.className = 'hsc'; hc.textContent = '⭐ ' + total + (week ? ' · השבוע ' + week : '');
-  h.append(hb, hc); box.append(h);
+  h.append(hb, hc); if (boss) { const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'smgb'; mb.textContent = '✏️ ניהול'; mb.onclick = () => starManage('her'); h.append(mb); } box.append(h);
   const cut = Date.now() - 7 * 864e5;
   const recent = mine.filter(t => (t.doneAt || 0) >= cut).sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0)).slice(0, 12);
   if (boss) {
@@ -3717,7 +3727,7 @@ function kidRow(m, parent){
   const bt = document.createElement('div'); bt.className = 'swb';
   const wb = document.createElement('button'); wb.type = 'button'; wb.className = 'spin' + (sp ? ' on' : ''); wb.textContent = '🎡 ' + (sp ? (sp === 1 ? 'סיבוב אחד' : sp + ' סיבובים') : 'עוד ' + (10 - e % 10) + ' ⭐'); wb.disabled = !sp; wb.onclick = () => wheelPop(m);
   const cb = document.createElement('button'); cb.type = 'button'; cb.textContent = '🏅 תעודה'; cb.onclick = () => certPop([m]);
-  bt.append(wb, cb); r.append(tx, bt);
+  bt.append(wb, cb); if (parent && starBoss()) { const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'smgb'; mb.textContent = '✏️ כוכבים'; mb.onclick = () => starManage(m.id); bt.append(mb); } r.append(tx, bt);
   return r;
 }
 function famGoalBox(parent){
@@ -3842,7 +3852,7 @@ function wheelPop(m){
 }
 /* ⭐ כוכבים לשירן: הפתעות ושוברים */
 const HER_NOTES = ['את המלכה של הבית 👑', 'בלעדייך זה לא היה קורה ❤️', 'תודה על הכול, אהובה 🌹', 'את מדהימה 💛', 'הצוות הכי טוב שיש 💪'];
-const herEarned = () => tasks.filter(t => t.who === 'her' && t.done && t.herStar).reduce((a, t) => a + (t.herBonus ? 2 : 1), 0);
+const herEarned = () => Math.max(0, tasks.filter(t => t.who === 'her' && t.done && t.herStar).reduce((a, t) => a + (t.herBonus ? 2 : 1), 0) + starAdj('her'));
 const COUPON_DEF = [{t: '☕ ארוחת בוקר במיטה', c: 10}, {t: '🌹 ערב זוגי', c: 25}, {t: '💆 יום פינוק', c: 40}, {t: '🙌 יום ה״כן״', c: 100}]; /* stars3-done */
 const coupons = () => (Array.isArray(settings.coupons) && settings.coupons.length ? settings.coupons : COUPON_DEF).filter(c => c && c.t && +c.c > 0).slice(0, 12);
 const couponUsed = () => Array.isArray(settings.couponUsed) ? settings.couponUsed : [];
@@ -4090,6 +4100,49 @@ setInterval(() => { try {
   if (kidsMode) { const me = kmSel || kidLock; if (me) kidCpUsed().filter(c => c.kid === me && c.st === 'ok' && c.okAt && Date.now() - c.okAt < 864e5).forEach(c => popAlert('kco|' + c.id, '💌', 'אבא אישר את השובר!', c.t)); return; }
   if (starBoss()) kidCpUsed().filter(c => c.st === 'wait').forEach(c => popAlert('kcw|' + c.id, '💌', kName(c.kid) + ' פדתה שובר אהבה!', c.t + ' · ' + c.c + ' ⭐'));
 } catch(e){} }, 15000);
+
+
+/* ✏️ ביטול ועריכת כוכבים · starmgr-done */
+function starManage(who){
+  if (!starBoss()) return;
+  const her = who === 'her', m = her ? {name: WHO.her, color: '#c2577a'} : members().find(x => x.id === who); if (!m) return;
+  const isStar = t => her ? t.herStar : t.kidOk;
+  const w = document.createElement('div'); w.className = 'alrt edp'; w.setAttribute('role', 'dialog');
+  const f = document.createElement('div'); f.className = 'ab lpop smg2'; f.style.setProperty('--mc', m.color);
+  const h = document.createElement('h3'); f.append(h);
+  const tot = () => her ? herEarned() : earnedOf(who);
+  const head = () => { h.textContent = '⭐ הכוכבים של ' + m.name + ': ' + tot(); };
+  head();
+  // תיקון ידני
+  const adj = document.createElement('div'); adj.className = 'sadj';
+  const lb = document.createElement('span'); const setLb = () => { const a = starAdj(who); lb.textContent = 'תיקון ידני: \u200E' + (a > 0 ? '+' : '') + a; }; setLb();
+  const step = d => { const a = starAdj(who) + d; const sa = {...(settings.starAdj || {}), [who]: a}; saveSettings({starAdj: sa}); if (db) { clearTimeout(setTimer); db.doc('settings/main').set({...settings, starAdj: sa}).catch(() => status('שמירת ההגדרות נכשלה')); } setLb(); head(); render(); };
+  const mn = document.createElement('button'); mn.type = 'button'; mn.textContent = '− כוכב'; mn.onclick = () => { if (tot() <= 0) return; step(-1); };
+  const pl = document.createElement('button'); pl.type = 'button'; pl.textContent = '+ כוכב'; pl.onclick = () => step(1);
+  adj.append(mn, lb, pl); f.append(adj);
+  const note = document.createElement('small'); note.className = 'snote'; note.textContent = 'אפשר לבטל כוכב של משימה מסוימת (✕) או לתקן את שם המשימה (✏️). התיקון הידני מוסיף או מוריד כוכבים בלי משימה.'; f.append(note);
+  const list = document.createElement('div'); list.className = 'slist'; const offIds = new Set();
+  const draw = () => {
+    list.textContent = '';
+    const ts = tasks.filter(t => t.who === who && t.done && (isStar(t) || offIds.has(t.id))).sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0)).slice(0, 80);
+    if (!ts.length) { const e = document.createElement('p'); e.textContent = 'עוד אין כוכבים על משימות.'; list.append(e); }
+    ts.forEach(t => {
+      const on = isStar(t), r = document.createElement('div'); r.className = 'sli' + (on ? '' : ' off');
+      const tx = document.createElement('span'); tx.textContent = (on ? (her && t.herBonus ? '🌹 ' : '⭐ ') : '✕ ') + t.title;
+      const dt = document.createElement('small'); const d = new Date(t.doneAt || t.created || Date.now()); dt.textContent = d.getDate() + '/' + (d.getMonth() + 1);
+      const ed = document.createElement('button'); ed.type = 'button'; ed.textContent = '✏️'; ed.setAttribute('aria-label', 'עריכה'); ed.onclick = () => editPop('שם המשימה', [{label: 'שם', value: t.title, max: 80}], async ([v]) => { if (!v.trim()) return false; await write(t.id, {title: v.trim().slice(0, 80)}); const cur = tasks.find(y => y.id === t.id); if (cur) cur.title = v.trim().slice(0, 80); draw(); return true; });
+      const x = document.createElement('button'); x.type = 'button'; x.className = on ? 'sx' : 'sback'; x.textContent = on ? '✕ לבטל' : '↩️ להחזיר';
+      x.onclick = async () => {
+        const patch = her ? (on ? {herStar: false, herStarAt: null, herBonus: false, herNote: ''} : {herStar: true, herStarAt: Date.now()}) : {kidOk: !on};
+        const cur = tasks.find(y => y.id === t.id) || t; Object.assign(cur, patch); offIds.add(t.id); draw(); head(); await write(t.id, patch); toast(on ? 'הכוכב בוטל' : 'הכוכב חזר ⭐');
+      };
+      r.append(tx, dt, ed, x); list.append(r);
+    });
+  };
+  draw(); f.append(list);
+  const cl = document.createElement('button'); cl.type = 'button'; cl.textContent = 'סגירה'; cl.onclick = () => { w.remove(); render(); }; f.append(cl);
+  w.append(f); w.onclick = e => { if (e.target === w) { w.remove(); render(); } }; document.body.append(w);
+}
 
 function renderBudget(){
   try { renderBills(); } catch(e){}
