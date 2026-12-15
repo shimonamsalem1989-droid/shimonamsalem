@@ -1150,6 +1150,10 @@ html{transition:background-color .3s}
 .nchips{display:flex;flex-wrap:wrap;gap:6px}.nchips button{min-height:40px;border-radius:999px;border:1.5px solid var(--mc);background:#fff;color:var(--mc);font:700 14px Heebo,sans-serif;padding:0 14px}.nchips button[aria-pressed=true]{background:var(--mc);color:#fff}
 .lpop textarea{width:100%;box-sizing:border-box;border:1.5px solid #f3d27a;border-radius:14px;padding:10px;font:16px Heebo,sans-serif}
 :root.night .nach{background:#2a1a28;border-color:#5b2547}:root.night .nrow button,:root.night .nbox{background:#101a30;color:#fbcfe8}
+
+.kcp{background:linear-gradient(135deg,#fff5fa,#fffaf0);border:1px solid #fbcfe8;border-radius:16px;padding:10px 12px;display:grid;gap:8px}.kcp small{color:var(--mute);font-size:12.5px}
+.kcp .cp:disabled{opacity:.55}
+:root.night .kcp{background:#2a1a28;border-color:#5b2547}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><button type="button" class="modebtn" id="modeBtn" aria-label="מעבר למצב לילה">🌙</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -3748,7 +3752,7 @@ function renderStarWorld(t0){
   const q = queenBox(); if (q) box.append(q);
   box.append(famGoalBox(true));
   ms.forEach(m => box.append(kidRow(m, true)));
-  box.append(nachatBox());
+  box.append(nachatBox()); box.append(kidCpBoss());
   if (starBoss()) { const sg = document.createElement('button'); sg.type = 'button'; sg.className = 'swsig'; sg.textContent = settings.signature ? '✍️ לשנות את החתימה שלי' : '✍️ להוסיף את החתימה שלי לתעודות'; sg.onclick = () => signPad(); box.append(sg); }
   box.hidden = false;
 }
@@ -3756,7 +3760,7 @@ function kidWorld(card, m){
   const w = document.createElement('div'); w.className = 'starworld inkid'; w.style.setProperty('--mc', m.color);
   const q = queenBox(); if (q) w.append(q);
   w.append(kidRow(m, false), famGoalBox(false));
-  const nb = kidNotesBtn(m); if (nb) w.append(nb);
+  w.append(kidCpBox(m)); const nb = kidNotesBtn(m); if (nb) w.append(nb);
   card.append(w); setTimeout(nachatTick, 400);
 }
 /* 💌 מילה טובה עם הכוכב */
@@ -3865,7 +3869,7 @@ function drawCoupons(box, boss){
     box.append(r); });
   done.forEach(c => { const r = document.createElement('div'); r.className = 'hsr got'; const sp = document.createElement('span'); sp.textContent = '✅ ' + c.t; r.append(sp); box.append(r); });
 }
-setInterval(() => { try { if (!starBoss()) { couponUsed().filter(c => c.st === 'ok' && c.okAt && Date.now() - c.okAt < 864e5).forEach(c => popAlert('cpo|' + c.id, '💌', WHO.me + ' אישר את השובר!', c.t)); return; } couponUsed().filter(c => c.st === 'wait').forEach(c => popAlert('cpw|' + c.id, '💌', WHO.her + ' פדתה שובר אהבה!', c.t + ' · ' + c.c + ' ⭐')); } catch(e){} }, 15000);
+setInterval(() => { try { if (alertRole === 'kids' || kidsMode) return; if (!starBoss()) { couponUsed().filter(c => c.st === 'ok' && c.okAt && Date.now() - c.okAt < 864e5).forEach(c => popAlert('cpo|' + c.id, '💌', WHO.me + ' אישר את השובר!', c.t)); return; } couponUsed().filter(c => c.st === 'wait').forEach(c => popAlert('cpw|' + c.id, '💌', WHO.her + ' פדתה שובר אהבה!', c.t + ' · ' + c.c + ' ⭐')); } catch(e){} }, 15000);
 /* ✍️ חתימה */
 function signPad(){
   const w = document.createElement('div'); w.className = 'alrt edp'; w.setAttribute('role', 'dialog');
@@ -4047,6 +4051,45 @@ function nachatBox(){
   notes.slice(0, 6).forEach(n => { const r = document.createElement('div'); r.className = 'nli'; const a = document.createElement('span'); a.textContent = nm(n.kid) + ': ' + n.txt; const st = document.createElement('em'); st.textContent = n.thx ? '💛 תודה' : n.seen ? '✓ נקרא' : n.at > Date.now() ? '🤫 ' + nDay(n.at) : '⏳ מחכה'; r.append(a, st); d.append(r); });
   return d;
 }
+
+
+/* 💌 שוברי אהבה לבנות · kidcp-done */
+const KCP_DEF = [{t: '🤗 חיבוק דוב ענק', c: 5}, {t: '📖 סיפור לפני השינה מאבא', c: 10}, {t: '🌙 חצי שעה לישון מאוחר', c: 15}, {t: '🍦 גלידה עם אבא', c: 20}, {t: '🎬 ערב סרט שאני בוחרת', c: 30}, {t: '☕ בוקר כיף רק אני ואבא', c: 50}, {t: '🎢 יום כיף עם אבא', c: 100}];
+const kidCps = () => (Array.isArray(settings.kidCoupons) && settings.kidCoupons.length ? settings.kidCoupons : KCP_DEF).filter(c => c && c.t && +c.c > 0).slice(0, 14);
+const kidCpUsed = () => Array.isArray(settings.kidCpUsed) ? settings.kidCpUsed.filter(c => c && c.kid) : [];
+const kidBal = id => Math.max(0, earnedOf(id) - kidCpUsed().filter(c => c.kid === id).reduce((a, c) => a + (+c.c || 0), 0));
+const kName = id => (members().find(x => x.id === id) || {}).name || '';
+function kidCpBox(m){
+  const d = document.createElement('div'); d.className = 'kcp';
+  const bal = kidBal(m.id), used = kidCpUsed().filter(c => c.kid === m.id);
+  const h = document.createElement('div'); h.className = 'cph'; const b1 = document.createElement('b'); b1.textContent = '💌 שוברי אהבה'; const b2 = document.createElement('span'); b2.textContent = 'יש לך ' + bal + ' ⭐ לפדות'; h.append(b1, b2); d.append(h);
+  const g = document.createElement('div'); g.className = 'cpg';
+  kidCps().forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cp' + (bal >= c.c ? ' can' : ''); const a = document.createElement('span'); a.textContent = c.t; const n = document.createElement('b'); n.textContent = bal >= c.c ? c.c + ' ⭐' : 'עוד ' + (c.c - bal) + ' ⭐'; b.append(a, n); b.disabled = bal < c.c;
+    b.onclick = () => { if (kidBal(m.id) < c.c) return; if (!confirm('לפדות את "' + c.t + '" ב-' + c.c + ' כוכבים?')) return; saveSettings({kidCpUsed: [...kidCpUsed(), {id: 'k' + Date.now().toString(36), kid: m.id, t: c.t, c: c.c, at: Date.now(), st: 'wait'}].slice(-150)}); confetti(); toast('💌 פדית: ' + c.t + ' · אבא יקבל הודעה'); setTimeout(render, 700); };
+    g.append(b); });
+  d.append(g);
+  used.filter(c => c.st === 'wait').forEach(c => { const r = document.createElement('div'); r.className = 'hsr cpw'; const sp = document.createElement('span'); sp.textContent = '💌 ' + c.t; const st = document.createElement('small'); st.textContent = '⏳ מחכה לאבא'; r.append(sp, st); d.append(r); });
+  used.filter(c => c.st === 'ok').slice(-3).reverse().forEach(c => { const r = document.createElement('div'); r.className = 'hsr got'; const sp = document.createElement('span'); sp.textContent = '✅ ' + c.t; r.append(sp); d.append(r); });
+  return d;
+}
+function kidCpBoss(){
+  const d = document.createElement('div'); d.className = 'kcp';
+  const h = document.createElement('div'); h.className = 'cph'; const b1 = document.createElement('b'); b1.textContent = '💌 שוברי האהבה של הבנות'; h.append(b1);
+  if (starBoss()) h.append(edBtn('שוברי אהבה לבנות', () => editPop('שוברי אהבה לבנות', [{label: 'שובר = כוכבים, מופרדים בפסיק (למשל: 🍦 גלידה עם אבא = 20)', value: kidCps().map(c => c.t + ' = ' + c.c).join(', '), max: 900}], ([v]) => { const out = v.split(/[,\n]+/).map(x => x.split('=')).filter(x => x[0].trim() && +x[1] > 0).map(x => ({t: x[0].trim().slice(0, 40), c: Math.min(500, Math.round(+x[1]))})).slice(0, 14); if (!out.length) return false; saveSettings({kidCoupons: out}); toast('נשמר ✓'); return true; })));
+  d.append(h);
+  const p = document.createElement('small'); p.textContent = kidCps().map(c => c.t + ' ' + c.c + '⭐').join(' · '); d.append(p);
+  const bl = document.createElement('small'); bl.textContent = 'יתרות: ' + members().map(m => m.name + ' ' + kidBal(m.id) + '⭐').join(' · '); d.append(bl);
+  const used = kidCpUsed();
+  used.filter(c => c.st === 'wait').forEach(c => { const r = document.createElement('div'); r.className = 'hsr cpw'; const sp = document.createElement('span'); sp.textContent = '💌 ' + kName(c.kid) + ' פדתה: ' + c.t; r.append(sp);
+    if (starBoss()) { const ok = document.createElement('button'); ok.type = 'button'; ok.textContent = '✓ קיים!'; ok.onclick = () => { saveSettings({kidCpUsed: kidCpUsed().map(x => x.id === c.id ? {...x, st: 'ok', okAt: Date.now()} : x)}); confetti(); setTimeout(render, 700); }; r.append(ok); }
+    d.append(r); });
+  used.filter(c => c.st === 'ok').slice(-3).reverse().forEach(c => { const r = document.createElement('div'); r.className = 'hsr got'; const sp = document.createElement('span'); sp.textContent = '✅ ' + kName(c.kid) + ': ' + c.t; r.append(sp); d.append(r); });
+  return d;
+}
+setInterval(() => { try {
+  if (kidsMode) { const me = kmSel || kidLock; if (me) kidCpUsed().filter(c => c.kid === me && c.st === 'ok' && c.okAt && Date.now() - c.okAt < 864e5).forEach(c => popAlert('kco|' + c.id, '💌', 'אבא אישר את השובר!', c.t)); return; }
+  if (starBoss()) kidCpUsed().filter(c => c.st === 'wait').forEach(c => popAlert('kcw|' + c.id, '💌', kName(c.kid) + ' פדתה שובר אהבה!', c.t + ' · ' + c.c + ' ⭐'));
+} catch(e){} }, 15000);
 
 function renderBudget(){
   try { renderBills(); } catch(e){}
