@@ -1163,6 +1163,16 @@ html{transition:background-color .3s}
 .sli button{min-height:36px;border-radius:999px;border:1px solid #e5d8b8;background:#fff;font:600 13px Heebo,sans-serif;padding:0 10px;color:var(--ink)}.sli .sx{color:#b91c1c;border-color:#fecaca}.sli .sback{color:#047857;border-color:#a7f3d0}
 .sli.off{opacity:.6;background:#f7f7f7}.sli.off span{text-decoration:line-through}
 :root.night .sadj{background:#2a2410}:root.night .sli{background:#1b2747;border-color:#28345a}:root.night .sli button,:root.night .sadj button,:root.night .smgb{background:#101a30!important;color:#eef1f8!important}
+
+.swhd{display:flex;align-items:center;justify-content:space-between;gap:8px}.swhn{display:grid;gap:3px;min-width:0}.swhn b{font-size:17px;color:var(--mc)}.swhn small{color:var(--mute);font-size:12.5px}
+.medal{position:relative;width:84px;height:100px;flex:0 0 auto;animation:mdrop .8s cubic-bezier(.2,1.5,.4,1)}@keyframes mdrop{from{transform:translateY(-14px) scale(.6);opacity:0}}
+.mrib{position:absolute;top:0;left:50%;width:44px;height:34px;transform:translateX(-50%)}
+.mrib::before,.mrib::after{content:"";position:absolute;top:0;width:20px;height:36px;background:linear-gradient(var(--mc),color-mix(in srgb,var(--mc) 70%,#000));clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.mrib::before{left:0;transform:skewX(14deg)}.mrib::after{right:0;transform:skewX(-14deg)}
+.mcoin{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:76px;height:76px;border-radius:50%;display:grid;place-items:center;align-content:center;gap:0;
+background:radial-gradient(circle at 32% 28%,#fffdf0 0,color-mix(in srgb,var(--md) 55%,#fff) 28%,var(--md) 62%,color-mix(in srgb,var(--md) 70%,#5a3b00) 100%);
+border:3px solid color-mix(in srgb,var(--md) 75%,#000);box-shadow:0 6px 14px rgba(0,0,0,.22),inset 0 0 0 5px rgba(255,255,255,.35),inset 0 0 0 7px color-mix(in srgb,var(--md) 80%,#000)}
+.mcoin b{font:900 30px/1 Heebo,sans-serif;color:#3b2a00;text-shadow:0 1px 0 rgba(255,255,255,.7)}.mcoin b.sm{font-size:23px}.mcoin small{font-size:13px;line-height:1;margin-top:2px}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><button type="button" class="modebtn" id="modeBtn" aria-label="מעבר למצב לילה">🌙</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -3722,7 +3732,7 @@ function kidRow(m, parent){
   const bar = document.createElement('div'); bar.className = 'swbar'; const fl = document.createElement('i'); fl.style.width = (lv.next ? lv.next.pct : 100) + '%'; bar.append(fl);
   const nx = document.createElement('small'); nx.textContent = lv.next ? 'עוד ' + lv.next.left + ' ⭐ ל' + lv.next.name + ' ' + lv.next.icon : 'הדרגה הכי גבוהה! 👑';
   const jr = document.createElement('small'); jr.className = 'swj'; jr.textContent = '🫙 ' + (cur === 0 && e > 0 ? 'הצנצנת מלאה! ' + jarPrize() : cur + '/' + sz + ' בצנצנת') + (jars ? ' · מילאה ' + jars : '');
-  tx.append(nm, lvl, bar, nx, jr);
+  const hd = document.createElement('div'); hd.className = 'swhd'; const hn = document.createElement('div'); hn.className = 'swhn'; hn.append(nm, lvl); hd.append(hn, medalEl(e, lv)); tx.append(hd, bar, nx, jr);
   const tl = kidTitles(m.id); if (tl.length) { const tg = document.createElement('div'); tg.className = 'swtags'; tl.forEach(x => { const s2 = document.createElement('span'); s2.textContent = x; tg.append(s2); }); tx.append(tg); }
   const bt = document.createElement('div'); bt.className = 'swb';
   const wb = document.createElement('button'); wb.type = 'button'; wb.className = 'spin' + (sp ? ' on' : ''); wb.textContent = '🎡 ' + (sp ? (sp === 1 ? 'סיבוב אחד' : sp + ' סיבובים') : 'עוד ' + (10 - e % 10) + ' ⭐'); wb.disabled = !sp; wb.onclick = () => wheelPop(m);
@@ -4142,6 +4152,18 @@ function starManage(who){
   draw(); f.append(list);
   const cl = document.createElement('button'); cl.type = 'button'; cl.textContent = 'סגירה'; cl.onclick = () => { w.remove(); render(); }; f.append(cl);
   w.append(f); w.onclick = e => { if (e.target === w) { w.remove(); render(); } }; document.body.append(w);
+}
+
+
+/* 🏅 מדליה עם מספר הכוכבים · medal-done */
+const MEDAL_COL = ['#34d399', '#cd7f32', '#b8c2cc', '#f5c542', '#67d4f5', '#a78bfa'];
+function medalEl(n, lv){
+  const d = document.createElement('div'); d.className = 'medal'; d.style.setProperty('--md', MEDAL_COL[lv.i] || '#f5c542'); d.setAttribute('aria-label', n + ' כוכבים');
+  const r = document.createElement('i'); r.className = 'mrib';
+  const c = document.createElement('div'); c.className = 'mcoin';
+  const b = document.createElement('b'); b.textContent = n; if (String(n).length >= 3) b.className = 'sm';
+  const st = document.createElement('small'); st.textContent = '⭐';
+  c.append(b, st); d.append(r, c); return d;
 }
 
 function renderBudget(){
