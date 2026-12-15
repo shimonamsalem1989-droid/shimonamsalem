@@ -1137,6 +1137,19 @@ html{transition:background-color .3s}
 .certpop .ab{max-width:720px}.certimg{width:100%;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.15)}
 :root.night .starworld{background:linear-gradient(#141e36,#141e36) padding-box,linear-gradient(120deg,var(--p1),#f59e0b,var(--p2)) border-box}:root.night .swk{background:#1b2747;border-color:#28345a}:root.night .swg{background:#132a26;border-color:#1f4d44}:root.night .swq{background:#3a2f12;border-color:#a16207}:root.night .swq b,:root.night .swq small{color:#fde68a}
 :root.night .swall,:root.night .swsig,:root.night .cbtn,:root.night .swgb button,:root.night .swb button,:root.night .smg button{background:#101a30;color:#eef1f8}:root.night .cp{background:#2a1a28;color:#fbe7f3}:root.night .swbar{background:#28345a}
+
+.nach{background:linear-gradient(135deg,#fff1f6,#fffaf0);border:1px solid #fbcfe8;border-radius:16px;padding:10px 12px;display:grid;gap:8px}.nach small{color:var(--mute);font-size:12.5px}
+.nrow{display:flex;gap:8px;flex-wrap:wrap}.nrow button{flex:1;min-height:44px;border-radius:999px;border:1.5px solid #f9a8d4;background:#fff;font:700 14px Heebo,sans-serif;color:#9d174d}
+.nli{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;border-top:1px dashed #fbcfe8;padding-top:6px}.nli span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nli em{font-style:normal;color:#be185d;white-space:nowrap;font-weight:600}
+.npop .nenv{font-size:130px!important;line-height:1;background:none!important;border:0!important;min-height:0!important;animation:nwig 1.2s ease-in-out infinite;cursor:pointer;margin:0!important}@keyframes nwig{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.06)}}
+.npaper{background:#fffdf5;color:#1f2a44;border-radius:6px 6px 18px 18px;padding:18px 16px;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.2);border-top:6px solid var(--mc);display:grid;gap:8px;background-image:repeating-linear-gradient(#fffdf5 0 29px,#f3e8d0 29px 30px)}
+.npaper.open{animation:wpop .7s cubic-bezier(.2,1.4,.4,1)}.npaper p{font:600 21px/1.45 "Frank Ruhl Libre",serif;margin:0}.npaper b{color:var(--mc);font-size:18px}.npaper small{color:#8a7a5a;font-size:12px}
+.npop .nrow button{background:#fff;color:var(--mc);border:0;min-height:52px;font-size:17px}.npop .nrow .ghost{background:rgba(255,255,255,.25);color:#fff}
+.nbox{min-height:46px;border-radius:999px;border:1.5px dashed #f9a8d4;background:#fff5fa;font:700 15px Heebo,sans-serif;color:#9d174d}
+.nlist{display:grid;gap:12px;max-height:80vh;overflow:auto}.nlist .npaper p{font-size:18px}
+.nchips{display:flex;flex-wrap:wrap;gap:6px}.nchips button{min-height:40px;border-radius:999px;border:1.5px solid var(--mc);background:#fff;color:var(--mc);font:700 14px Heebo,sans-serif;padding:0 14px}.nchips button[aria-pressed=true]{background:var(--mc);color:#fff}
+.lpop textarea{width:100%;box-sizing:border-box;border:1.5px solid #f3d27a;border-radius:14px;padding:10px;font:16px Heebo,sans-serif}
+:root.night .nach{background:#2a1a28;border-color:#5b2547}:root.night .nrow button,:root.night .nbox{background:#101a30;color:#fbcfe8}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><button type="button" class="modebtn" id="modeBtn" aria-label="מעבר למצב לילה">🌙</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -1183,7 +1196,6 @@ html{transition:background-color .3s}
   <div class="shab" id="shabCard" hidden></div>
   <div class="kids" id="kidsCard" hidden></div>
   <div class="starworld" id="starWorld" hidden></div>
-  <div class="herstars" id="herStars" hidden></div>
   <div class="stepc" id="stepCard" hidden></div>
   <div class="smode" id="supMode" hidden></div>
   <div class="kmode" id="kidsMode" hidden></div>
@@ -1197,6 +1209,7 @@ html{transition:background-color .3s}
   <div class="nextcard" id="nextCard" hidden></div>
   <div class="instbar" id="instBar" hidden><span>📲 להוסיף את אמסלם משימות למסך הבית, כמו אפליקציה?</span><button type="button" id="instHow">איך?</button><button type="button" class="x" id="instX" aria-label="סגירה">×</button></div>
   <div class="instcard" id="instCard" hidden></div>
+  <div class="herstars" id="herStars" hidden></div>
   <p class="swhint" id="swHint" hidden>👆 טיפ: מחליקים משימה ימינה ✓ בוצע, שמאלה ⏰ לדחות (הערב, מחר, סוף השבוע…). נגיעה פותחת לעריכה.</p>
   <div class="calbar" id="calbar" hidden><button type="button" id="calBtn" aria-pressed="false">סנכרון עם יומן Google</button><span id="calst"></span></div>
   <div id="month" hidden></div>
@@ -1844,11 +1857,11 @@ function render(){
   if (view === 'settings') { ['month','list','empty','doneBox','shop','budget'].forEach(i => $(i).hidden = true); $('calbar').style.display = 'none'; fillSettings(); applyNames(); return; }
   $('budget').hidden = view !== 'budget';
   if (view === 'budget') { ['month','list','empty','doneBox','shop','settings'].forEach(i => $(i).hidden = true); $('calbar').style.display = 'none'; renderBudget(); applyNames(); return; }
-  if (view === 'kids') { ['month','list','empty','doneBox','shop','budget','settings','info'].forEach(i => $(i).hidden = true); $('calbar').style.display = 'none'; renderKids(t0); renderStarWorld(t0); renderHerStars(t0); renderSteps(t0); applyNames(); return; }
+  if (view === 'kids') { ['month','list','empty','doneBox','shop','budget','settings','info'].forEach(i => $(i).hidden = true); $('calbar').style.display = 'none'; renderKids(t0); renderStarWorld(t0); renderSteps(t0); applyNames(); return; }
   $('shop').hidden = view !== 'shop'; $('calbar').style.display = view === 'shop' ? 'none' : '';
   if (view === 'shop') { renderMenu(); showReceiptUi(); $('month').hidden = true; $('list').hidden = true; $('empty').hidden = true; $('doneBox').hidden = true; renderShop(); updateWa(); return; }
   { const und = tasks.filter(t => !t.done && !t.due && !kidT(t)); $('planBar').hidden = !und.length || !(view === 'list' || view === 'month'); $('planInfo').textContent = und.length ? (und.length === 1 ? 'משימה אחת בלי תאריך' : und.length + ' משימות בלי תאריך') : ''; }
-  renderTop3(tasks.filter(t => !t.done && mine(t)), t0); renderNext(tasks.filter(t => !t.done && mine(t)), t0); renderClose(tasks.filter(t => !t.done && mine(t) && t.due === t0), t0); renderKids(t0); renderShab(t0); renderSteps(t0); autoClose(t0);
+  renderTop3(tasks.filter(t => !t.done && mine(t)), t0); renderNext(tasks.filter(t => !t.done && mine(t)), t0); renderClose(tasks.filter(t => !t.done && mine(t) && t.due === t0), t0); renderKids(t0); renderHerStars(t0); renderShab(t0); renderSteps(t0); autoClose(t0);
   renderLate(tasks.filter(t => !t.done && mine(t) && t.due && t.due < t0), t0);
   const isM = view === 'month';
   $('month').hidden = !isM; $('list').hidden = false;
@@ -3617,7 +3630,7 @@ function dayDone(t){
 function starBoss(){ return (alertRole === 'her' || alertRole === 'me' ? alertRole : speaker) === 'me'; }
 function renderHerStars(t0){
   const box = $('herStars'); box.textContent = '';
-  if (view !== 'kids' || kidsMode) { box.hidden = true; return; }
+  if ((view !== 'list' && view !== 'month') || kidsMode || alertRole === 'kids') { box.hidden = true; return; }
   const boss = starBoss();
   const mine = tasks.filter(t => t.who === 'her' && t.done);
   const total = herEarned();
@@ -3735,6 +3748,7 @@ function renderStarWorld(t0){
   const q = queenBox(); if (q) box.append(q);
   box.append(famGoalBox(true));
   ms.forEach(m => box.append(kidRow(m, true)));
+  box.append(nachatBox());
   if (starBoss()) { const sg = document.createElement('button'); sg.type = 'button'; sg.className = 'swsig'; sg.textContent = settings.signature ? '✍️ לשנות את החתימה שלי' : '✍️ להוסיף את החתימה שלי לתעודות'; sg.onclick = () => signPad(); box.append(sg); }
   box.hidden = false;
 }
@@ -3742,7 +3756,8 @@ function kidWorld(card, m){
   const w = document.createElement('div'); w.className = 'starworld inkid'; w.style.setProperty('--mc', m.color);
   const q = queenBox(); if (q) w.append(q);
   w.append(kidRow(m, false), famGoalBox(false));
-  card.append(w);
+  const nb = kidNotesBtn(m); if (nb) w.append(nb);
+  card.append(w); setTimeout(nachatTick, 400);
 }
 /* 💌 מילה טובה עם הכוכב */
 const STAR_MSGS = ['גאה בך! ❤️', 'כל הכבוד! 👏', 'את אלופה! 🏆', 'איזו עזרה! 🤝', 'ככה עושים את זה! 💪', 'מושלם! ✨'];
@@ -3922,6 +3937,117 @@ async function certPop(list, queen){
   if (!settings.signature && starBoss()) { const sg = document.createElement('button'); sg.type = 'button'; sg.className = 'swsig'; sg.textContent = '✍️ להוסיף את החתימה שלי'; sg.onclick = () => { w.remove(); signPad(); }; f.append(sg); }
 }
 
+
+/* 💌 פתקי נחת · nachat-done */
+let nSetOk = false;
+const N_GEN = ['סתם רציתי להגיד שאני אוהב אותך ❤️', 'את מיוחדת, ואני כל כך גאה להיות אבא שלך 💛', 'יש לך לב ענק. תמשיכי להיות בדיוק את 🌸', 'איזה כיף שיש אותך בבית 🏡', 'את יכולה הכול. אני מאמין בך 💪', 'החיוך שלך עושה לי את היום 😊', 'גם כשקשה, את לא מוותרת. זה מה שהכי חשוב 🌟'];
+const N_TASK = ['על "{t}": תודה מכל הלב. איזו אחריות! 💛', 'ראיתי את "{t}". את עוזרת לכל הבית להרגיש טוב 🏡', '"{t}": עוד צעד קטן שעושה הבדל גדול 🌟'];
+const N_STARS = ['כבר {n} ⭐! כמה התמדה, גאה בך 🔥', '{n} כוכבים! את כוכבת אמיתית ✨'];
+const nNotes = () => { const seen = new Set(); return (Array.isArray(settings.notes) ? settings.notes : []).filter(n => n && n.id && n.kid && !seen.has(n.id) && seen.add(n.id)); };
+const nAutoOn = () => settings.nachatAuto !== false;
+const nDay = at => { const d = new Date(at); return d.getDate() + '/' + (d.getMonth() + 1); };
+function nHash(x){ let h = 7; for (const c of x) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+function nSave(list){ saveSettings({notes: list.slice(-80)}); }
+function nachatAuto(){
+  if (!nSetOk || !nAutoOn() || !db) return;
+  const d = today(), now = new Date(), notes = nNotes(), add = [];
+  members().forEach(m => {
+    const h = nHash(m.id + d); if (h % 3) return;
+    const hr = 15 + (h >>> 3) % 5, mi = (h >>> 6) % 60; if (now.getHours() * 60 + now.getMinutes() < hr * 60 + mi) return;
+    const id = 'a' + d.replace(/-/g, '') + m.id; if (notes.some(n => n.id === id)) return;
+    const wk = Date.now() - 7 * 864e5, done = tasks.filter(t => t.who === m.id && t.done && t.kidOk && (t.doneAt || 0) >= wk), e = earnedOf(m.id), k = (h >>> 9) % 10;
+    let txt;
+    if (done.length && k < 5) txt = N_TASK[k % N_TASK.length].replace('{t}', String(done[(h >>> 4) % done.length].title || '').slice(0, 40));
+    else if (e >= 5 && k < 7) txt = N_STARS[k % 2].replace('{n}', e);
+    else txt = N_GEN[k % N_GEN.length];
+    add.push({id, kid: m.id, txt, at: new Date(d + 'T' + String(hr).padStart(2, '0') + ':' + String(mi).padStart(2, '0')).getTime(), auto: true});
+  });
+  if (add.length) nSave([...notes, ...add]);
+}
+function nMarkSeen(n, thx){ nSave(nNotes().map(x => x.id === n.id ? {...x, seen: x.seen || Date.now(), ...(thx ? {thx: Date.now()} : {})} : x)); }
+function nCard(n, open){
+  const m = members().find(x => x.id === n.kid) || {};
+  const c = document.createElement('div'); c.className = 'npaper' + (open ? ' open' : ''); c.style.setProperty('--mc', m.color || '#2f7bf5');
+  const t = document.createElement('p'); t.textContent = n.txt;
+  const sg = document.createElement('b'); sg.textContent = 'אבא 💛';
+  const dt = document.createElement('small'); dt.textContent = nDay(n.at) + (n.thx ? ' · 💛 אמרת תודה' : '');
+  c.append(t, sg, dt); return c;
+}
+function notePop(n){
+  if ($('notePop') || $('wowScr')) return;
+  const m = members().find(x => x.id === n.kid); if (!m) return;
+  const w = document.createElement('div'); w.id = 'notePop'; w.className = 'wow npop'; w.style.setProperty('--mc', m.color); w.setAttribute('role', 'dialog');
+  const b = document.createElement('div'); b.className = 'wb';
+  const env = document.createElement('button'); env.type = 'button'; env.className = 'nenv'; env.textContent = '💌'; env.setAttribute('aria-label', 'לפתוח את הפתק');
+  const h = document.createElement('h2'); h.textContent = m.name + ', יש לך פתק!';
+  const hint = document.createElement('p'); hint.textContent = 'לחצי על המעטפה לפתוח 👆';
+  b.append(env, h, hint); w.append(b); document.body.append(w);
+  try { chime(); } catch(e){}
+  env.onclick = () => {
+    b.textContent = ''; const card = nCard(n, true);
+    const row = document.createElement('div'); row.className = 'nrow';
+    const ty = document.createElement('button'); ty.type = 'button'; ty.textContent = '💛 תודה אבא!'; ty.onclick = () => { nMarkSeen(n, true); w.remove(); confetti(); toast('💛 אבא יקבל את התודה'); };
+    const cl = document.createElement('button'); cl.type = 'button'; cl.className = 'ghost'; cl.textContent = 'לשמור בתיבה 📬'; cl.onclick = () => { nMarkSeen(n); w.remove(); };
+    row.append(ty, cl); b.append(card, row); confetti();
+  };
+}
+function nachatTick(){
+  nachatAuto();
+  if (kidsMode) { const me = kmSel || kidLock; if (!me) return; const due = nNotes().filter(n => n.kid === me && !n.seen && n.at <= Date.now()).sort((a, b) => a.at - b.at); if (due.length) notePop(due[0]); return; }
+  if (starBoss()) nNotes().filter(n => n.thx && Date.now() - n.thx < 2 * 864e5).forEach(n => { const m = members().find(x => x.id === n.kid); if (m) popAlert('nt|' + n.id, '💛', m.name + ' אמרה תודה על הפתק!', n.txt); });
+}
+setInterval(() => { try { nachatTick(); } catch(e){} }, 30000);
+function kidNotesBtn(m){
+  const mine = nNotes().filter(n => n.kid === m.id && n.seen).sort((a, b) => b.at - a.at); if (!mine.length) return null;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'nbox'; b.textContent = '📬 הפתקים שלי מאבא (' + mine.length + ')';
+  b.onclick = () => {
+    const w = document.createElement('div'); w.className = 'alrt edp'; w.setAttribute('role', 'dialog');
+    const f = document.createElement('div'); f.className = 'ab lpop nlist';
+    const h = document.createElement('h3'); h.textContent = '📬 הפתקים של ' + m.name; f.append(h);
+    mine.slice(0, 40).forEach(n => f.append(nCard(n)));
+    const cl = document.createElement('button'); cl.type = 'button'; cl.textContent = 'סגירה'; cl.onclick = () => w.remove(); f.append(cl);
+    w.append(f); w.onclick = e => { if (e.target === w) w.remove(); }; document.body.append(w);
+  };
+  return b;
+}
+function noteWrite(){
+  const ms = members(); if (!ms.length) return;
+  const w = document.createElement('div'); w.className = 'alrt edp'; w.setAttribute('role', 'dialog');
+  const f = document.createElement('div'); f.className = 'ab lpop';
+  const h = document.createElement('h3'); h.textContent = '💌 פתק נחת'; f.append(h);
+  const sel = new Set(); const ch = document.createElement('div'); ch.className = 'nchips';
+  ms.forEach(m => { const b = document.createElement('button'); b.type = 'button'; b.textContent = m.name; b.style.setProperty('--mc', m.color); b.setAttribute('aria-pressed', 'false'); b.onclick = () => { sel.has(m.id) ? sel.delete(m.id) : sel.add(m.id); b.setAttribute('aria-pressed', sel.has(m.id)); }; ch.append(b); });
+  const ta = document.createElement('textarea'); ta.rows = 3; ta.maxLength = 200; ta.placeholder = 'מה תרצה לכתוב לה?';
+  const ideas = document.createElement('div'); ideas.className = 'smg'; N_GEN.slice(0, 4).forEach(x => { const b = document.createElement('button'); b.type = 'button'; b.textContent = x; b.onclick = () => { ta.value = x; }; ideas.append(b); });
+  const go = (later) => {
+    const txt = ta.value.trim(); if (!sel.size) { toast('בחר למי הפתק'); return; } if (!txt) { toast('כתוב משהו בפתק'); return; }
+    const notes = nNotes(), now = Date.now();
+    sel.forEach(id => { let at = now; if (later) { const d = new Date(now + (3 + Math.random() * 60) * 36e5); if (d.getHours() < 8) d.setHours(8 + Math.floor(Math.random() * 3)); if (d.getHours() >= 20) d.setHours(16 + Math.floor(Math.random() * 3)); at = d.getTime(); } notes.push({id: 'n' + now.toString(36) + id, kid: id, txt: txt.slice(0, 200), at, from: 'me'}); });
+    nSave(notes); w.remove(); toast(later ? '🤫 הפתק יופיע לה בהפתעה' : '💌 הפתק נשלח'); render();
+  };
+  const row = document.createElement('div'); row.className = 'nrow';
+  const now = document.createElement('button'); now.type = 'button'; now.textContent = '💌 לשלוח עכשיו'; now.onclick = () => go(false);
+  const lt = document.createElement('button'); lt.type = 'button'; lt.textContent = '🤫 בהפתעה (ב-3 הימים הקרובים)'; lt.onclick = () => go(true);
+  row.append(now, lt);
+  const cl = document.createElement('button'); cl.type = 'button'; cl.className = 'ghost'; cl.textContent = 'ביטול'; cl.onclick = () => w.remove();
+  f.append(ch, ta, ideas, row, cl); w.append(f); w.onclick = e => { if (e.target === w) w.remove(); }; document.body.append(w); ta.focus();
+}
+function nachatBox(){
+  const d = document.createElement('div'); d.className = 'nach';
+  const h = document.createElement('div'); h.className = 'swgh'; const b = document.createElement('b'); b.textContent = '💌 פתקי נחת'; h.append(b);
+  d.append(h);
+  const notes = nNotes().sort((a, b2) => b2.at - a.at), nm = id => (members().find(x => x.id === id) || {}).name || '';
+  if (starBoss()) {
+    const row = document.createElement('div'); row.className = 'nrow';
+    const wr = document.createElement('button'); wr.type = 'button'; wr.textContent = '✍️ לכתוב פתק לבת'; wr.onclick = noteWrite;
+    const au = document.createElement('button'); au.type = 'button'; au.className = 'ghost'; au.textContent = nAutoOn() ? '🎲 פתקים אוטומטיים: פועל' : '🎲 פתקים אוטומטיים: כבוי'; au.onclick = () => { saveSettings({nachatAuto: !nAutoOn()}); render(); };
+    row.append(wr, au); d.append(row);
+  }
+  const p = document.createElement('small'); p.textContent = nAutoOn() ? 'מדי כמה ימים כל בת מקבלת פתק מאבא בשעה אקראית אחר הצהריים, לפי מה שהיא עשתה באמת.' : 'הפתקים האוטומטיים כבויים. אפשר לכתוב פתקים ידנית.'; d.append(p);
+  notes.slice(0, 6).forEach(n => { const r = document.createElement('div'); r.className = 'nli'; const a = document.createElement('span'); a.textContent = nm(n.kid) + ': ' + n.txt; const st = document.createElement('em'); st.textContent = n.thx ? '💛 תודה' : n.seen ? '✓ נקרא' : n.at > Date.now() ? '🤫 ' + nDay(n.at) : '⏳ מחכה'; r.append(a, st); d.append(r); });
+  return d;
+}
+
 function renderBudget(){
   try { renderBills(); } catch(e){}
   if (!bCur) { const n = new Date(); bCur = {y: n.getFullYear(), m: n.getMonth()}; }
@@ -3989,7 +4115,7 @@ const timer = setTimeout(() => status('החיבור לוקח זמן… ודאו 
   db.doc('prices/all').onSnapshot(sn => { prices = (sn.data() || {}).items || {}; if (view === 'shop') renderShop(); }, () => {});
   db.collection('steps').onSnapshot(sn => { const nd = sn.docs.map(d => ({id: d.id, ...d.data()})); stepsData = PREVIEW ? [...stepsData.filter(r => !nd.some(x => x.id === r.id)), ...nd] : nd; stepsPrune(); if (view === 'list' || view === 'month') render(); }, () => {});
   db.collection('shop').onSnapshot(sn => { shopItems = sn.docs.map(d => ({id: d.id, ...d.data()})); if (view === 'shop') render(); }, () => {});
-  db.doc('settings/main').onSnapshot(s => { const d = s.data() || {}; settings = {...d}; if (document.activeElement !== $('herName')) $('herName').value = d.herName || ''; if (document.activeElement !== $('phone')) $('phone').value = d.phone || ''; applyNames(); if (view === 'settings') fillSettings(); else render(); updateWa(); });
+  db.doc('settings/main').onSnapshot(s => { const d = s.data() || {}; settings = {...d}; nSetOk = true; if (document.activeElement !== $('herName')) $('herName').value = d.herName || ''; if (document.activeElement !== $('phone')) $('phone').value = d.phone || ''; applyNames(); if (view === 'settings') fillSettings(); else render(); updateWa(); });
 })();
 }
 </script>
