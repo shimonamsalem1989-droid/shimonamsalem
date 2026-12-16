@@ -1198,6 +1198,20 @@ border:3px solid color-mix(in srgb,var(--md) 75%,#000);box-shadow:0 6px 14px rgb
 .balloons{position:fixed;inset:0;pointer-events:none;overflow:hidden}.balloons span{position:absolute;bottom:-60px;font-size:44px;animation:bfly 6s linear infinite}@keyframes bfly{to{transform:translateY(-120vh) rotate(20deg)}}
 .bday .wb button{background:#fff!important;color:var(--mc)!important}
 :root.night .krtn,:root.night .kpet{background:#1b2747;border-color:#28345a}:root.night .krt,:root.night .ktools button,:root.night .kxtra>button{background:#101a30;color:#eef1f8}:root.night .ksum,:root.night .ktb{background:#141e36;border-color:#28345a}:root.night .kidea{background:#2a2410}:root.night .stk{background:#1b2747}
+
+.k5{background:#fff;border:1.5px solid color-mix(in srgb,var(--mc) 25%,#eee);border-radius:18px;padding:12px;margin:10px 0;display:grid;gap:8px}.k5h{font-weight:800;font-size:16.5px;color:var(--mc)}.k5 small{color:var(--mute);font-size:13px}
+.k5>button,.k5 .nrow button{min-height:44px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--mc) 40%,#e5d8b8);background:#fff;font:700 14.5px Heebo,sans-serif;color:var(--ink)}.k5>button.on{background:color-mix(in srgb,var(--mc) 15%,#fff);border-color:var(--mc)}.k5>button.go{background:var(--mc);color:#fff;border:0}.k5>button.ghost{border-style:dashed;min-height:38px;font-weight:600}
+.kmg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.kmg button{display:grid;justify-items:center;gap:2px;min-height:70px;border-radius:16px;border:2px solid #eee;background:#fff;font:600 11.5px Heebo,sans-serif;color:var(--mute);padding:4px 0}.kmg button span{font-size:32px;line-height:1}.kmg button.on{border-color:var(--mc);background:color-mix(in srgb,var(--mc) 14%,#fff);transform:scale(1.06)}
+.krq{font-size:18px;font-weight:700;margin:0}.kro{display:grid;gap:6px}.kro button{min-height:46px;border-radius:14px;border:1.5px solid #e5e7eb;background:#f9fafb;font:600 16px Heebo,sans-serif;color:var(--ink)}.kro button.ok{background:#d1fae5;border-color:#10b981;color:#065f46}.kro button.no{background:#fee2e2;border-color:#f87171;color:#991b1b}.kro button:disabled{opacity:1}
+.kgq{font:600 17px/1.5 "Frank Ruhl Libre",serif;margin:0}
+.kchg{display:grid;gap:4px}.kchr{display:flex;justify-content:space-between;font-size:14px}.kchr span{color:var(--mc);font-weight:700}
+.kwr{display:flex;justify-content:space-between;gap:8px;align-items:center}.kwr b{font-size:17px}.kwr span{font-weight:800;color:var(--mc)}
+.krch{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;height:90px;align-items:end}.krc{display:grid;grid-template-rows:auto 1fr auto;height:100%;justify-items:center;gap:2px}.krc i{width:70%;align-self:end;background:linear-gradient(var(--mc),color-mix(in srgb,var(--mc) 50%,#fff));border-radius:6px 6px 2px 2px;min-height:3px}.krc em{font-style:normal;font-size:10.5px;color:var(--mute)}.krc small{font-size:11px!important}
+.kevr{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;font-size:14.5px;border-top:1px dashed #eee;padding-top:6px}.kevr em{font-style:normal;color:var(--mc);font-weight:700;font-size:13px}.kevx{border:0;background:none;color:var(--mute);min-height:32px;min-width:32px}
+.thg{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}.thb{display:grid;gap:2px;min-height:78px;border-radius:16px;border:2px solid #e5e7eb;font:700 14px Heebo,sans-serif;color:#1f2a44;padding:8px}.thb small{font-weight:600;color:#555}.thb.on{border-color:#7c3aed;box-shadow:0 0 0 3px #ddd6fe}.thb.lock{filter:grayscale(.7);opacity:.6}
+.kme.themed{border-radius:24px}
+.k5b .k5r{display:grid;gap:3px;border-top:1px dashed #e2e8f0;padding-top:6px}.k5n{font-weight:800;color:var(--mc)}.k5g{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13.5px}.k5l{border:1px solid #e5e7eb;background:#fff;border-radius:999px;min-height:32px;min-width:38px}
+:root.night .k5,:root.night .kmg button,:root.night .kro button{background:#141e36;border-color:#28345a;color:#eef1f8}:root.night .k5>button,:root.night .k5 .nrow button{background:#101a30;color:#eef1f8}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><button type="button" class="modebtn" id="modeBtn" aria-label="מעבר למצב לילה">🌙</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -3385,11 +3399,11 @@ function renderKidsMode(){
     ms.forEach(x => { const b = document.createElement('button'); b.type = 'button'; b.className = 'kname'; b.style.setProperty('--mc', x.color); const open = tasks.filter(t => !t.done && !t.kidDone && t.who === x.id && (!t.due || t.due <= t0)).length; b.append(x.name); const sm = document.createElement('small'); sm.textContent = '⭐ ' + weekOf(x.id) + (open ? ' · ' + open + ' לעשות' : ' · הכל בוצע 🎉'); b.append(sm); b.onclick = () => { kmSel = x.id; render(); }; g.append(b); });
     inn.append(g);
   } else {
-    const card = document.createElement('div'); card.className = 'kme'; card.style.setProperty('--mc', m.color);
+    const card = document.createElement('div'); card.className = 'kme'; card.style.setProperty('--mc', m.color); kidThemeApply(card, m);
     const wk = weekOf(m.id), bal = balanceOf(m.id);
     const stt = document.createElement('div'); stt.className = 'kstat'; stt.append('⭐ השבוע: ' + wk + ' / ' + goal); const s2 = document.createElement('span'); s2.textContent = '💰 בקופה שלי: ' + bal; stt.append(s2);
     const bar = document.createElement('div'); bar.className = 'kbar'; const fl = document.createElement('div'); fl.style.width = Math.min(100, Math.round(wk / goal * 100)) + '%'; bar.append(fl);
-    card.append(stt, bar); kidBday(m); kidPet(card, m); kidRoutine(card, m); kmFun(card, m); kidWorld(card, m); kidExtras(card, m);
+    card.append(stt, bar); kidBday(m); kidPet(card, m); kidRoutine(card, m); kidMore(card, m); kmFun(card, m); kidWorld(card, m); kidExtras(card, m);
     if (wk >= goal) { const p = document.createElement('p'); p.style.cssText = 'font-size:18px;font-weight:700;color:var(--mc);margin:0 0 8px'; p.textContent = '🎉 הגעת ליעד השבועי!' + (settings.kidPrize ? ' 🎁 ' + settings.kidPrize : ''); card.append(p); }
     const s1 = document.createElement('div'); s1.className = 'ksec'; s1.textContent = 'המטלות שלי להיום'; card.append(s1);
     const ch = document.createElement('div'); ch.className = 'kch';
@@ -3797,7 +3811,7 @@ function renderStarWorld(t0){
   const q = queenBox(); if (q) box.append(q);
   box.append(famGoalBox(true));
   ms.forEach(m => box.append(kidRow(m, true)));
-  box.append(weekSumBox()); box.append(kidsToolsBox()); box.append(nachatBox()); box.append(kidCpBoss());
+  box.append(weekSumBox()); box.append(dailyBoss()); box.append(kidsToolsBox()); box.append(nachatBox()); box.append(kidCpBoss());
   if (starBoss()) { const sg = document.createElement('button'); sg.type = 'button'; sg.className = 'swsig'; sg.textContent = settings.signature ? '✍️ לשנות את החתימה שלי' : '✍️ להוסיף את החתימה שלי לתעודות'; sg.onclick = () => signPad(); box.append(sg); }
   box.hidden = false;
 }
@@ -4368,7 +4382,7 @@ setInterval(() => { try { if (starBoss() && !kidsMode) tasks.filter(t => t.kidId
 /* תוספות בעולם של הבת */
 function kidExtras(card, m){
   const r = K4('div', 'kxtra');
-  r.append(K4b('💡 אני רוצה לעזור ב…', () => kidIdea(m)));
+  r.append(K4b('💡 אני רוצה לעזור ב…', () => kidIdea(m)), K4b('💝 עשיתי מעשה טוב', () => kidDeed(m)), K4b('🎨 העיצוב שלי', () => kidThemePick(m)));
   const mine = tasks.filter(t => t.kidIdea && !t.done && t.who === m.id); mine.forEach(t => r.append(K4('div', 'hsr cpw', '💡 ' + t.title + ' · מחכה לאבא')));
   const vs = voiceData.filter(v => v.kid === m.id && v.seen).sort((a, b) => b.at - a.at);
   if (vs.length) r.append(K4b('🎙 ההודעות של אבא (' + vs.length + ')', () => { const P = k4Pop('🎙 ההודעות של אבא'); vs.slice(0, 20).forEach(v => { const row = K4('div', 'vli'); const d = new Date(v.at); row.append(K4('span', '', d.getDate() + '/' + (d.getMonth() + 1) + (v.thx ? ' · 💛' : ''))); const a = document.createElement('audio'); a.controls = true; a.src = v.data; row.append(a); P.f.append(row); }); P.f.append(K4b('סגירה', P.close)); }, 'nbox'));
@@ -4384,7 +4398,7 @@ function kidsToolsBox(){
   g.append(K4b('🎙 הודעה קולית', voiceRec));
   g.append(K4b('🌅 שגרות ✏️', () => editPop('שגרת בוקר וערב', [{label: 'שגרת בוקר (מפרידים בפסיק)', value: rtnList('am').join(', '), max: 300}, {label: 'שגרת ערב (מפרידים בפסיק)', value: rtnList('pm').join(', '), max: 300}, {label: 'להציג שגרות לבנות', type: 'check', value: rtnOn()}], ([a, b2, on]) => { const sp = v => String(v).split(/[,،]+/).map(x => x.trim()).filter(Boolean).slice(0, 8); const A = sp(a), B = sp(b2); if (!A.length || !B.length) return false; saveSettings({routines: {am: A, pm: B}, routinesOn: !!on}); toast('נשמר ✓'); render(); return true; })));
   g.append(K4b('🎂 מתנה: ' + bdayN() + ' ⭐ ✏️', () => editPop('מתנת יום הולדת', [{label: 'כמה כוכבים מקבלת הבת ביום ההולדת שלה?', type: 'number', value: bdayN()}], ([v]) => { const n = Math.round(+v); if (!(n >= 0 && n <= 100)) return false; saveSettings({bdayStars: n}); render(); return true; })));
-  d.append(g);
+  d.append(g); d.append(kidsTools2());
   const vs = voiceData.slice().sort((a, b) => b.at - a.at).slice(0, 4);
   vs.forEach(v => { const r = K4('div', 'nli'); r.append(K4('span', '', '🎙 ' + ((kidOf(v.kid) || {}).name || '')), K4('em', '', v.thx ? '💛 תודה' : v.seen ? '✓ נשמע' : '⏳ מחכה')); d.append(r); });
   d.append(K4('small', '', 'ימי הולדת נלקחים מ"ימי הולדת ותאריכים" בלוח. השם בתאריך צריך לכלול את שם הבת.'));
@@ -4445,6 +4459,173 @@ function apprExtras(w, sp, t){
   const ex = [t.team ? '🤝 עם ' + ((kidOf(t.team) || {}).name || '') : '', t.speedWin ? '⚡ בזמן' : '', t.rtn ? '' : ''].filter(Boolean);
   if (ex.length) sp.textContent += ' · ' + ex.join(' · ');
   if (t.photo) { const b = K4b('📸', () => { const P = k4Pop('📸 ' + t.title); const im = document.createElement('img'); im.src = t.photo; im.className = 'kphoto'; im.alt = t.title; P.f.append(im, K4b('סגירה', P.close)); }, 'phb'); b.setAttribute('aria-label', 'לראות את התמונה'); w.insertBefore(b, sp.nextSibling); }
+}
+
+
+/* ===== 🧒 שדרוג בנות 2 · kids5-done ===== */
+let dailyData = [], readData = [], kevData = [];
+const dKey = (id, d) => (d || today()) + '_' + id;
+const dOf = (id, d) => dailyData.find(x => x.id === dKey(id, d)) || {};
+async function dSet(id, patch){ const k = dKey(id), cur = {...dOf(id), kid: id, d: today(), ...patch}; delete cur.id; dailyData = [...dailyData.filter(x => x.id !== k), {id: k, ...cur}]; try { await db.collection('daily').doc(k).set(cur); } catch(e){ status('השמירה נכשלה'); } }
+const k5Sec = (cls, title) => { const b = K4('div', 'k5 ' + cls); b.append(K4('div', 'k5h', title)); return b; };
+
+/* 1 · 😊 מצב רוח */
+const MOODS = [['😄', 'מעולה'], ['🙂', 'טוב'], ['😐', 'ככה ככה'], ['😢', 'עצובה'], ['😡', 'כועסת']];
+const sadMood = e => e === '😢' || e === '😡';
+function kidMood(card, m){
+  const cur = dOf(m.id).mood, b = k5Sec('kmood', cur ? 'היום אני מרגישה ' + cur : '😊 איך את מרגישה היום?');
+  const g = K4('div', 'kmg'); MOODS.forEach(([e, l]) => { const x = K4b('', async () => { await dSet(m.id, {mood: e, moodAt: Date.now()}); toast(sadMood(e) ? '💛 אבא יידע ויבוא לחבק' : 'יופי! ' + e); render(); }, cur === e ? 'on' : ''); x.append(K4('span', '', e), K4('small', '', l)); x.setAttribute('aria-label', l); g.append(x); });
+  b.append(g); card.append(b);
+}
+/* 4 · 🧩 חידה יומית */
+const RIDDLES = [['מה עולה ולא יורד אף פעם?', ['הגיל', 'הגשם', 'המעלית'], 0], ['למה יש שיניים אבל הוא לא נושך?', ['מסרק', 'כלב', 'תנין'], 0], ['כמה רגליים יש לעכביש?', ['6', '8', '10'], 1], ['איזה צבע יוצא מכחול וצהוב?', ['ירוק', 'סגול', 'כתום'], 0], ['מה נהיה רטוב ככל שהוא מייבש?', ['מגבת', 'השמש', 'מייבש שיער'], 0], ['מה עיר הבירה של ישראל?', ['ירושלים', 'תל אביב', 'חיפה'], 0], ['כמה ימים יש בשבוע?', ['5', '7', '10'], 1], ['מי החיה הגדולה בעולם?', ['פיל', 'לווייתן כחול', 'ג׳ירפה'], 1], ['כמה זה 7 + 8?', ['14', '15', '16'], 1], ['למה יש מחוגים ואין ידיים?', ['שעון', 'מספריים', 'עץ'], 0], ['מה נשבר כשאומרים את השם שלו?', ['השקט', 'הכוס', 'הביצה'], 0], ['כמה צבעים יש בקשת?', ['5', '7', '9'], 1], ['איזה כוכב לכת הכי קרוב לשמש?', ['מאדים', 'כוכב חמה', 'נוגה'], 1], ['למה יש עין אחת אבל הוא לא רואה?', ['מחט', 'פיראט', 'ציפור'], 0], ['כמה זה 3 × 4?', ['7', '12', '14'], 1], ['כמה חודשים יש בשנה?', ['10', '12', '13'], 1], ['באיזה חג מדליקים חנוכייה?', ['פסח', 'חנוכה', 'פורים'], 1], ['איזה ירק כתום ארנבים אוהבים?', ['גזר', 'מלפפון', 'בצל'], 0], ['כמה זה 20 − 7?', ['12', '13', '14'], 1], ['כמה צלעות יש למשולש?', ['3', '4', '5'], 0], ['מי הכי מהיר?', ['צב', 'ברדלס', 'סוס'], 1], ['ממה עשוי קרח?', ['מים', 'חול', 'סוכר'], 0], ['מה אפשר לתפוס אבל אי אפשר לזרוק?', ['הצטננות', 'כדור', 'דג'], 0], ['כמה אפסים יש במספר אלף?', ['2', '3', '4'], 1], ['איזו ציפור לא יכולה לעוף?', ['יען', 'יונה', 'נשר'], 0], ['איפה גרים רוב הפינגווינים?', ['באנטארקטיקה', 'במדבר', 'בג׳ונגל'], 0], ['כמה זה 5 × 5?', ['20', '25', '30'], 1], ['מה תמיד לפנייך אבל אי אפשר לראות?', ['העתיד', 'האף', 'הקיר'], 0], ['איזה חג חוגגים בתחפושות?', ['פורים', 'סוכות', 'שבועות'], 0], ['כמה רגליים יש לחרק?', ['4', '6', '8'], 1], ['מה יש לו צוואר ואין לו ראש?', ['בקבוק', 'ג׳ירפה', 'עט'], 0], ['כמה זה 9 + 6?', ['15', '14', '16'], 0]];
+function riddleOf(m){ const h = nHash(m.id + today()); return RIDDLES[h % RIDDLES.length]; }
+function kidRiddle(card, m){
+  const [q, opts, a] = riddleOf(m), st = dOf(m.id).riddle, b = k5Sec('kriddle', '🧩 החידה של היום');
+  b.append(K4('p', 'krq', q));
+  const g = K4('div', 'kro'); opts.forEach((o, i) => { const x = K4b(o, async () => {
+      if (st) return; const ok = i === a; await dSet(m.id, {riddle: {pick: i, ok, at: Date.now()}});
+      if (ok) { await k4Add('🧩 פתרתי את החידה של היום', m.id, {kidDone: true, kidDoneAt: Date.now(), riddle: true}); confetti(); toast('🎉 נכון! כוכב בונוס נשלח לאבא לאישור'); } else toast('לא נורא! התשובה הנכונה: ' + opts[a] + ' 💪 מחר חידה חדשה'); render();
+    }, st ? (i === a ? 'ok' : st.pick === i ? 'no' : '') : ''); x.disabled = !!st; g.append(x); });
+  b.append(g); if (st) b.append(K4('small', '', st.ok ? '⭐ פתרת! מחר מחכה לך חידה חדשה' : 'מחר מחכה לך חידה חדשה 🧩'));
+  card.append(b);
+}
+/* 5 · 🙏 דבר טוב שקרה לי היום */
+function kidGrat(card, m){
+  const st = dOf(m.id), b = k5Sec('kgrat', '🙏 דבר טוב שקרה לי היום');
+  if (st.grat) { b.append(K4('p', 'kgq', '„' + st.grat + '”')); if (st.like) b.append(K4('small', '', '❤️ אבא קרא ושלח לב')); b.append(K4b('✏️ לשנות', () => gratEdit(m, st.grat), 'ghost')); }
+  else b.append(K4b('✍️ לכתוב', () => gratEdit(m, '')));
+  card.append(b);
+}
+function gratEdit(m, v){ editPop('🙏 דבר טוב שקרה לי היום', [{label: 'מה היה טוב היום?', value: v, max: 140}], async ([x]) => { if (!String(x).trim()) return false; await dSet(m.id, {grat: String(x).trim().slice(0, 140), gratAt: Date.now(), like: 0}); toast('💛 איזה יופי'); render(); return true; }); }
+/* 6 · 🏁 אתגר משפחתי שבועי */
+const famCh = () => { const c = settings.famCh || {}; return {t: String(c.t || ''), days: Math.max(1, Math.min(7, +c.days || 5)), prize: String(c.prize || '')}; };
+const weekDays = () => { const t0 = today(), ws = addDays(t0, -parse(t0).getDay()); return Array.from({length: 7}, (_, i) => addDays(ws, i)); };
+const chCount = id => weekDays().filter(d => dOf(id, d).ch).length;
+function kidChallenge(card, m){
+  const c = famCh(); if (!c.t) return;
+  const b = k5Sec('kch5', '🏁 האתגר המשפחתי: ' + c.t), done = !!dOf(m.id).ch, ms = members();
+  b.append(K4b(done ? '✅ עמדתי באתגר היום!' : '◯ היום עמדתי באתגר', async () => { await dSet(m.id, {ch: !done}); if (!done) confetti(); render(); }, done ? 'on' : ''));
+  const g = K4('div', 'kchg'); ms.forEach(x => { const n = chCount(x.id); const r = K4('div', 'kchr'); r.style.setProperty('--mc', x.color); r.append(K4('span', '', x.name), K4('b', '', n + '/' + c.days + (n >= c.days ? ' ✅' : ''))); g.append(r); });
+  b.append(g);
+  const all = ms.every(x => chCount(x.id) >= c.days); b.append(K4('small', '', all ? '🎉 כולן עמדו באתגר!' + (c.prize ? ' 🎁 ' + c.prize : '') : 'כשכולן מגיעות ל-' + c.days + ' ימים' + (c.prize ? ' מקבלות: ' + c.prize : ' – יש פרס!')));
+  card.append(b);
+}
+/* 2 · 🎯 רשימת משאלות */
+const wishOf = id => (settings.wish || {})[id] || null;
+function kidWish(card, m){
+  const w = wishOf(m.id), b = k5Sec('kwish', '🎯 החלום שלי');
+  if (!w || !w.t) { b.append(K4('small', '', 'על מה את חולמת? אבא יקבע כמה כוכבים זה שווה')); b.append(K4b('✨ לבחור חלום', () => wishEdit(m))); card.append(b); return; }
+  const bal = balanceOf(m.id), c = Math.max(1, +w.c || 100), pct = Math.min(100, Math.round(bal / c * 100));
+  const r = K4('div', 'kwr'); r.append(K4('b', '', w.t), K4('span', '', Math.min(bal, c) + ' / ' + c + ' ⭐')); b.append(r);
+  const bar = K4('div', 'swbar big'); const fl = K4('i'); fl.style.width = pct + '%'; bar.append(fl); b.append(bar);
+  const wait = kidCpUsed().some(x => x.kid === m.id && x.wish && x.st === 'wait');
+  if (wait) b.append(K4('small', '', '⏳ ביקשת מאבא לממש את החלום!'));
+  else if (bal >= c) b.append(K4b('🎁 הגעתי! לבקש מאבא', () => { if (balanceOf(m.id) < c) return; saveSettings({kidCpUsed: [...kidCpUsed(), {id: 'k' + Date.now().toString(36), kid: m.id, t: '🎯 ' + w.t, c, at: Date.now(), st: 'wait', wish: true}].slice(-150), wish: {...(settings.wish || {}), [m.id]: {...w, asked: Date.now()}}}); confetti(); try { chime(); } catch(e){} toast('🎉 נשלח לאבא!'); setTimeout(render, 600); }, 'go'));
+  else b.append(K4('small', '', 'עוד ' + (c - bal) + ' ⭐ והחלום שלך מתגשם!' + (w.c ? '' : ' (אבא עוד יקבע את המחיר)')));
+  b.append(K4b('✏️ לשנות חלום', () => wishEdit(m), 'ghost'));
+  card.append(b);
+}
+function wishEdit(m){ const w = wishOf(m.id) || {}; editPop('🎯 החלום שלי', [{label: 'מה החלום? (למשל: 🚲 אופניים חדשים)', value: w.t || '', max: 40}], ([v]) => { if (!String(v).trim()) return false; saveSettings({wish: {...(settings.wish || {}), [m.id]: {t: String(v).trim().slice(0, 40), c: w.t === String(v).trim() ? w.c : 0, at: Date.now()}}}); toast('✨ אבא יקבל הודעה'); render(); return true; }); }
+/* 3 · 📚 יומן קריאה ושיעורי בית */
+const readMin = (id, d) => readData.filter(r => r.kid === id && r.d === (d || today())).reduce((a, r) => a + (+r.min || 0), 0);
+async function readAdd(m, min){
+  const before = readMin(m.id), after = before + min, d = today();
+  try { const r = await db.collection('reading').add({kid: m.id, d, min, at: Date.now()}); readData = [...readData, {id: r.id, kid: m.id, d, min}]; } catch(e){ status('השמירה נכשלה'); return; }
+  const n = Math.floor(after / 20) - Math.floor(before / 20);
+  for (let i = 0; i < n; i++) await k4Add('📚 קראתי 20 דקות', m.id, {kidDone: true, kidDoneAt: Date.now(), read: true});
+  if (n) { confetti(); toast('📚 כל הכבוד! ' + (n === 1 ? 'כוכב נשלח' : n + ' כוכבים נשלחו') + ' לאבא לאישור'); } else toast('📚 נרשם! עוד ' + (20 - after % 20) + ' דקות לכוכב');
+  render();
+}
+function kidRead(card, m){
+  const b = k5Sec('kread', '📚 קריאה ושיעורי בית'), today_ = readMin(m.id), hw = !!dOf(m.id).hw;
+  b.append(K4('small', '', 'היום קראתי ' + today_ + ' דקות · כל 20 דקות = ⭐'));
+  const g = K4('div', 'nrow'); [10, 20, 30].forEach(n => g.append(K4b('+' + n + ' דק׳', () => readAdd(m, n)))); b.append(g);
+  b.append(K4b(hw ? '✅ סיימתי שיעורי בית' : '✏️ סיימתי שיעורי בית', async () => { if (hw) return; await dSet(m.id, {hw: Date.now()}); await k4Add('✏️ סיימתי שיעורי בית', m.id, {kidDone: true, kidDoneAt: Date.now(), hw: true}); confetti(); toast('✏️ כל הכבוד! נשלח לאבא לאישור'); render(); }, hw ? 'on' : ''));
+  const ds = Array.from({length: 7}, (_, i) => addDays(today(), i - 6)), mins = ds.map(d => readMin(m.id, d)), mx = Math.max(20, ...mins);
+  const ch = K4('div', 'krch'); ds.forEach((d, i) => { const c = K4('div', 'krc'); const bar = K4('i'); bar.style.height = Math.round(mins[i] / mx * 100) + '%'; c.append(K4('em', '', mins[i] || ''), bar, K4('small', '', 'אבגדהוש'[parse(d).getDay()])); ch.append(c); });
+  b.append(ch); card.append(b);
+}
+/* 7 · 📅 החוגים והמבחנים שלי */
+const KEV_KIND = [['📝', 'מבחן'], ['🎨', 'חוג'], ['🎉', 'אירוע'], ['🩺', 'רופא'], ['📌', 'אחר']];
+const kevOf = id => kevData.filter(e => e.kid === id && e.d >= today() && e.d <= addDays(today(), 14)).sort((a, b) => (a.d + (a.time || '')) < (b.d + (b.time || '')) ? -1 : 1);
+function kevAdd(kid){
+  const ms = members(); editPop('📅 להוסיף ליומן', [...(kid ? [] : [{label: 'למי', type: 'select', options: ms.map(x => [x.id, x.name]), value: (ms[0] || {}).id}]), {label: 'מה?', value: '', max: 50}, {label: 'סוג', type: 'select', options: KEV_KIND.map(([e, l]) => [e, e + ' ' + l]), value: '📝'}, {label: 'תאריך', type: 'date', value: addDays(today(), 1)}, {label: 'שעה (לא חובה)', value: '', max: 5}],
+    async vals => { const v = kid ? [kid, ...vals] : vals; const [who, t, k, d, tm] = v; if (!String(t).trim() || !okDate(d)) return false; try { await db.collection('kidev').add({kid: who, t: String(t).trim().slice(0, 50), k, d, time: /^\d{1,2}:\d{2}$/.test(String(tm).trim()) ? String(tm).trim() : '', at: Date.now()}); } catch(e){ status('השמירה נכשלה'); return false; } toast('📅 נוסף ליומן'); return true; });
+}
+function kidCal(card, m){
+  const b = k5Sec('kcal', '📅 היומן שלי'), ev = kevOf(m.id).slice(0, 6);
+  if (!ev.length) b.append(K4('small', '', 'אין כלום בשבועיים הקרובים'));
+  ev.forEach(e => { const r = K4('div', 'kevr'); const dd = e.d === today() ? 'היום' : e.d === addDays(today(), 1) ? 'מחר' : fmt(e.d); r.append(K4('span', '', e.k + ' ' + e.t), K4('em', '', dd + (e.time ? ' · ' + e.time : ''))); const x = K4b('✕', async () => { try { await db.collection('kidev').doc(e.id).delete(); } catch(err){} }, 'kevx'); x.setAttribute('aria-label', 'מחיקה'); r.append(x); b.append(r); });
+  b.append(K4b('+ להוסיף מבחן / חוג', () => kevAdd(m.id), 'ghost')); card.append(b);
+}
+function kevTick(){
+  const me = kidsMode ? (kmSel || kidLock) : null, tm = addDays(today(), 1), h = new Date().getHours();
+  kevData.forEach(e => { const m = kidOf(e.kid); if (!m) return; if (me && e.kid !== me) return; if (!me && !starBoss()) return;
+    if (e.d === tm && h >= 16) popAlert('kev1|' + e.id, e.k || '📅', (me ? 'מחר' : 'מחר ל' + m.name) + ': ' + e.t, e.time ? 'בשעה ' + e.time : 'כדאי להתכונן 💪');
+    else if (e.d === today() && h >= 7 && h < 20) popAlert('kev0|' + e.id, e.k || '📅', (me ? 'היום' : 'היום ל' + m.name) + ': ' + e.t, e.time ? 'בשעה ' + e.time : 'בהצלחה! 🍀'); });
+}
+setInterval(() => { try { kevTick(); } catch(e){} }, 60000);
+/* 8 · 🎨 עיצוב אישי */
+const THEMES = [['plain', 'רגיל', 0, ''], ['sky', '☁️ שמיים', 1, 'linear-gradient(180deg,#e0f2fe,#fff)'], ['candy', '🍭 ממתקים', 1, 'linear-gradient(135deg,#fde2f3,#e0e7ff)'], ['sun', '🌅 שקיעה', 2, 'linear-gradient(160deg,#fff1c1,#fecdd3)'], ['sea', '🌊 ים', 2, 'linear-gradient(180deg,#cffafe,#dbeafe)'], ['forest', '🌳 יער', 3, 'linear-gradient(160deg,#dcfce7,#fef9c3)'], ['stars', '✨ לילה זוהר', 3, 'radial-gradient(circle at 30% 20%,#ede9fe,#c7d2fe)'], ['rainbow', '🌈 קשת', 4, 'linear-gradient(120deg,#fecaca,#fde68a,#bbf7d0,#bfdbfe,#ddd6fe)'], ['royal', '👑 ארמון', 5, 'linear-gradient(135deg,#fef3c7,#fde68a,#fbcfe8)']];
+const themeOf = id => (settings.kidTheme || {})[id] || 'plain';
+function kidThemeApply(card, m){ const th = THEMES.find(x => x[0] === themeOf(m.id)); if (th && th[3] && levelOf(earnedOf(m.id)).i >= th[2]) { card.style.background = th[3]; card.classList.add('themed'); } }
+function kidThemePick(m){
+  const lv = levelOf(earnedOf(m.id)).i, P = k4Pop('🎨 העיצוב שלי'); const g = K4('div', 'thg');
+  THEMES.forEach(([id, name, need, bg]) => { const open = lv >= need, b = K4b('', () => { if (!open) { toast('🔒 נפתח ב' + LEVELS[need][2] + ' ' + LEVELS[need][1]); return; } saveSettings({kidTheme: {...(settings.kidTheme || {}), [m.id]: id}}); P.close(); confetti(); render(); }, 'thb' + (themeOf(m.id) === id ? ' on' : '') + (open ? '' : ' lock'));
+    b.style.background = bg || '#fff'; b.append(K4('b', '', name), K4('small', '', open ? (themeOf(m.id) === id ? '✓ שלי' : 'לבחור') : '🔒 ' + LEVELS[need][1] + ' ' + LEVELS[need][2])); g.append(b); });
+  P.f.append(g, K4b('סגירה', P.close));
+}
+/* 10 · 💝 מעשה טוב */
+function kidDeed(m){ editPop('💝 עשיתי מעשה טוב', [{label: 'מה עשית? (למשל: עזרתי לחברה עם שיעורים)', value: '', max: 80}], async ([v]) => { if (!String(v).trim()) return false; await k4Add('💝 ' + String(v).trim(), m.id, {kidDone: true, kidDoneAt: Date.now(), deed: true}); confetti(); toast('💝 לב זהב! נשלח לאבא לאישור'); return true; }); }
+STK.push(['deed', '💝', 'לב זהב', m => tasks.filter(t => t.done && t.kidOk && t.who === m.id && t.deed).length >= 3], ['read', '📚', 'תולעת ספרים', m => readData.filter(r => r.kid === m.id).reduce((a, r) => a + (+r.min || 0), 0) >= 100], ['riddle', '🧩', 'אלופת החידות', m => tasks.filter(t => t.done && t.kidOk && t.who === m.id && t.riddle).length >= 5], ['grat', '🙏', 'לב מודה', m => dailyData.filter(x => x.kid === m.id && x.grat).length >= 5], ['wish', '🎯', 'החלום התגשם', m => kidCpUsed().some(x => x.kid === m.id && x.wish && x.st === 'ok')]);
+
+/* בעולם של הבת */
+function kidMore(card, m){ kidMood(card, m); kidChallenge(card, m); kidRiddle(card, m); kidWish(card, m); kidRead(card, m); kidCal(card, m); kidGrat(card, m); }
+
+/* אצל שמעון */
+function dailyBoss(){
+  const ms = members(); if (!ms.length) return K4('span');
+  const d = K4('div', 'ksum k5b'); d.append(K4('b', '', '💛 הבנות היום'));
+  ms.forEach(m => { const st = dOf(m.id), r = K4('div', 'k5r'); r.style.setProperty('--mc', m.color);
+    const w = wishOf(m.id), rm = readMin(m.id), ev = kevOf(m.id)[0];
+    r.append(K4('span', 'k5n', (st.mood || '·') + ' ' + m.name));
+    const info = [rm ? '📚 ' + rm + ' דק׳' : '', st.hw ? '✏️ שיעורים' : '', st.riddle ? (st.riddle.ok ? '🧩 ✓' : '🧩 ✗') : '', famCh().t ? '🏁 ' + chCount(m.id) + '/' + famCh().days : '', ev ? (ev.k || '📅') + ' ' + ev.t + ' ' + (ev.d === today() ? 'היום' : fmt(ev.d)) : ''].filter(Boolean).join(' · ');
+    r.append(K4('small', '', info || 'עוד לא היה פה היום'));
+    if (st.grat) { const g = K4('div', 'k5g'); g.append(K4('span', '', '🙏 „' + st.grat + '”')); if (starBoss()) g.append(K4b(st.like ? '❤️' : '🤍', async () => { try { await db.collection('daily').doc(dKey(m.id)).update({like: st.like ? 0 : Date.now()}); } catch(e){} }, 'k5l')); r.append(g); }
+    if (w && w.t) { const wr = K4('div', 'k5g'); wr.append(K4('span', '', '🎯 ' + w.t + ' · ' + (w.c ? balanceOf(m.id) + '/' + w.c + ' ⭐' : 'צריך לקבוע מחיר'))); if (starBoss()) wr.append(K4b('✏️', () => editPop('🎯 החלום של ' + m.name, [{label: 'החלום', value: w.t, max: 40}, {label: 'כמה כוכבים?', type: 'number', value: w.c || 100}], ([t, c]) => { const n = Math.round(+c); if (!String(t).trim() || !(n > 0 && n <= 2000)) return false; saveSettings({wish: {...(settings.wish || {}), [m.id]: {...w, t: String(t).trim().slice(0, 40), c: n}}}); render(); return true; }), 'k5l')); r.append(wr); }
+    d.append(r); });
+  return d;
+}
+function kidsTools2(){
+  const g = K4('div', 'nrow');
+  g.append(K4b('🏁 אתגר שבועי ✏️', () => { const c = famCh(); editPop('🏁 האתגר המשפחתי של השבוע', [{label: 'האתגר (ריק = בלי אתגר)', value: c.t, max: 60}, {label: 'כמה ימים בשבוע צריך?', type: 'number', value: c.days}, {label: 'הפרס כשכולן עומדות בו', value: c.prize, max: 40}], ([t, n, pz]) => { saveSettings({famCh: {t: String(t).trim().slice(0, 60), days: Math.max(1, Math.min(7, Math.round(+n) || 5)), prize: String(pz).trim().slice(0, 40)}}); toast('נשמר ✓'); render(); return true; }); }));
+  g.append(K4b('📅 להוסיף ליומן של בת', () => kevAdd('')));
+  g.append(K4b('🖨 טבלה למקרר', fridgePrint));
+  return g;
+}
+function dailyTick(){
+  if (!starBoss() || kidsMode) return;
+  members().forEach(m => { const a = dOf(m.id).mood, b = dOf(m.id, addDays(today(), -1)).mood;
+    if (sadMood(a) && sadMood(b)) popAlert('mood|' + m.id + '|' + today(), '💛', m.name + ' עצובה כבר יומיים', 'אולי חיבוק, שיחה קטנה או פתק נחת?');
+    const w = wishOf(m.id); if (w && w.t && !w.c) popAlert('wishc|' + m.id + '|' + w.t, '🎯', m.name + ' בחרה חלום: ' + w.t, 'בלשונית הבנות, ב"💛 הבנות היום", קובעים כמה כוכבים הוא שווה');
+  });
+}
+setInterval(() => { try { dailyTick(); } catch(e){} }, 60000);
+/* 9 · 🖨 טבלה למקרר */
+function fridgePrint(){
+  const ms = members(); if (!ms.length) return;
+  const esc = x => String(x).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+  const days = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'], ws = weekDays();
+  let html = '<html dir="rtl"><head><meta charset="utf-8"><title>טבלת מטלות<\/title><style>@page{size:A4;margin:12mm}body{font-family:Arial,sans-serif;margin:0}.pg{page-break-after:always;padding:6mm}h1{margin:0 0 4px;font-size:30px}h2{margin:0 0 10px;color:#666;font-size:15px;font-weight:normal}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border:2px solid #ddd;padding:8px;text-align:center}td:first-child{text-align:right;font-weight:bold;width:34%}th{background:#f6f6f6}.st{font-size:22px;color:#ccc}.ft{margin-top:12px;font-size:14px;color:#777}<\/style><\/head><body>';
+  ms.forEach(m => {
+    const rows = [...new Set([...tasks.filter(t => t.who === m.id && !t.kidIdea && (!t.done || t.repeat) && !/^(⚡|🧩|📚|✏️ סיימתי|💝|🤝|🌅|🌙|🎂)/.test(t.title || '')).map(t => t.title), ...rtnList('am'), ...rtnList('pm')])].slice(0, 14);
+    html += '<div class="pg"><h1 style="color:' + esc(m.color || '#333') + '">⭐ ' + esc(m.name) + '<\/h1><h2>שבוע ' + fmt(ws[0]) + ' – ' + fmt(ws[6]) + ' · ' + esc(levelOf(earnedOf(m.id)).icon + ' ' + levelOf(earnedOf(m.id)).name) + '<\/h2><table><tr><th>המטלה<\/th>' + days.map(d => '<th>' + d + '<\/th>').join('') + '<\/tr>';
+    rows.forEach(r => { html += '<tr><td>' + esc(r) + '<\/td>' + days.map(() => '<td class="st">☆<\/td>').join('') + '<\/tr>'; });
+    html += '<\/table><div class="ft">מסמנים ⭐ על כל מטלה שעשית · משפחת אמסלם 💛<\/div><\/div>';
+  });
+  html += '<script>setTimeout(()=>print(),400)<\/script><\/body><\/html>';
+  const x = window.open(''); if (!x) { toast('צריך לאפשר חלונות קופצים'); return; } x.document.write(html); x.document.close();
 }
 
 function renderBudget(){
@@ -4508,6 +4689,9 @@ const timer = setTimeout(() => status('החיבור לוקח זמן… ודאו 
   db.collection('routine').onSnapshot(sn => { rtnData = sn.docs.map(d => ({id: d.id, ...d.data()})); if (kidsMode) render(); }, () => {});
   db.collection('stickers').onSnapshot(sn => { stkData = sn.docs.map(d => ({id: d.id, ...d.data()})); stkLoaded = true; }, () => {});
   db.collection('voice').onSnapshot(sn => { voiceData = sn.docs.map(d => ({id: d.id, ...d.data()})); voiceTick(); if (view === 'kids' || kidsMode) render(); }, () => {});
+  db.collection('daily').onSnapshot(sn => { dailyData = sn.docs.map(d => ({id: d.id, ...d.data()})); dailyTick(); if (view === 'kids' || kidsMode) render(); }, () => {});
+  db.collection('reading').onSnapshot(sn => { readData = sn.docs.map(d => ({id: d.id, ...d.data()})); if (view === 'kids' || kidsMode) render(); }, () => {});
+  db.collection('kidev').onSnapshot(sn => { kevData = sn.docs.map(d => ({id: d.id, ...d.data()})); kevTick(); if (view === 'kids' || kidsMode) render(); }, () => {});
   db.collection('rewards').onSnapshot(sn => { rewards = sn.docs.map(d => ({id: d.id, ...d.data()})); render(); }, () => {});
   db.collection('docs').onSnapshot(sn => { docs = sn.docs.map(d => ({id: d.id, ...d.data()})); if (view === 'info') renderDocs(); }, () => {});
   db.collection('info').onSnapshot(sn => { infos = sn.docs.map(d => ({id: d.id, ...d.data()})); if (view === 'info') renderInfo(); }, () => {});
