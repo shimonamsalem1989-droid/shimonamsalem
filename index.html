@@ -23,7 +23,9 @@
   const LS = {get: k => { try { return localStorage.getItem(k); } catch(e){ return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch(e){} }};
 
   /* ---- קוד משפחה: בקישור אחרי #f= ---- */
+  const GR = (location.hash.match(/(?:^#|&)g=([a-z0-9]{24,64})/) || [])[1] || null;
   function famCode(){
+    if (GR) return null;
     const m = location.hash.match(/f=([a-z0-9]{24,64})/);
     const code = (m && m[1]) || LS.get('amsalem-family');
     if (code) { LS.set('amsalem-family', code); if (!m) history.replaceState(null, '', location.pathname + location.search + '#f=' + code); }
@@ -42,7 +44,8 @@
     if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
     return g;
   }
-  if (!configured) gate('<h1>אמסלם משימות</h1><p>האפליקציה עוד לא מחוברת למאגר הנתונים. צריך להדביק את הגדרות Firebase בקובץ firebase-config.js.</p>', []);
+  if (GR) {}
+  else if (!configured) gate('<h1>אמסלם משימות</h1><p>האפליקציה עוד לא מחוברת למאגר הנתונים. צריך להדביק את הגדרות Firebase בקובץ firebase-config.js.</p>', []);
   else if (!FAM) { const g0 = gate('<h1>אמסלם משימות</h1><p>כדי להיכנס צריך את <b>הקישור המשפחתי</b>.<br>בקשו אותו משמעון בוואטסאפ ופתחו אותו, או הדביקו אותו כאן:</p><input id="famPaste" dir="ltr" placeholder="https://...#f=..." aria-label="הקישור המשפחתי" style="width:100%;min-height:48px;border-radius:14px;border:0;padding:0 14px;font-size:15px;box-sizing:border-box">', [['כניסה', () => {
     const v = (document.getElementById('famPaste').value || '').trim(); const m = v.match(/(?:f=)?([a-z0-9]{24,64})\s*$/);
     if (!m) { document.getElementById('famPaste').style.outline = '3px solid #e8442e'; return; }
@@ -95,6 +98,41 @@
       doc: path => wrapDoc(f, f.doc(db, ...base(), ...path.split('/')))
     };
   }
+  /* ---- 👵 סבא וסבתא: אזור נפרד, רק סיכום ההישגים והודעות ---- */
+  window.__grand = {
+    publish: async (gc, data) => { const {f, db} = await fs(); await f.setDoc(f.doc(db, 'families', gc, 'public', 'summary'), data); },
+    listen: async (gc, cb) => { const {f, db} = await fs(); return f.onSnapshot(f.collection(db, 'families', gc, 'msgs'), s => cb(s.docs.map(d => ({id: d.id, ...d.data()})))); },
+    del: async (gc, id) => { const {f, db} = await fs(); await f.deleteDoc(f.doc(db, 'families', gc, 'msgs', id)); }
+  };
+  if (GR && configured) {
+    const gcss = document.createElement('style');
+    gcss.textContent = '.grand{position:fixed;inset:0;z-index:10000;overflow:auto;background:linear-gradient(170deg,#fff8ec,#fdf2f8);font-family:Heebo,system-ui,sans-serif;direction:rtl;color:#1f2a44;padding:20px 16px 40px}.grand h1{text-align:center;font-size:28px;margin:6px 0 2px}.grand .gs{text-align:center;color:#64748b;margin:0 0 16px}.gk{background:#fff;border-radius:22px;padding:16px;margin:0 auto 14px;max-width:520px;box-shadow:0 8px 24px rgba(15,23,42,.08);border-top:7px solid var(--c)}.gkh{display:flex;justify-content:space-between;align-items:center;gap:8px}.gkh b{font-size:24px;color:var(--c)}.gst{font:900 34px Heebo,sans-serif;color:#b7791f}.gk p{margin:6px 0;font-size:16px}.gq{background:#fff4d6;border-radius:999px;padding:2px 10px;font-weight:700;font-size:14px}.gk ul{margin:6px 0;padding-inline-start:20px;font-size:15.5px;color:#334155}.gb{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.gb button,.gfrom button{min-height:48px;border-radius:999px;border:0;padding:0 18px;font:700 16px Heebo,sans-serif;background:var(--c);color:#fff}.gb button.alt{background:#fff;color:var(--c);border:2px solid var(--c)}.gfrom{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}.gfrom button{background:#fff;color:#1f2a44;border:2px solid #e2e8f0}.gfrom button.on{border-color:#c2577a;background:#fdf2f8}.gw{text-align:center;color:#64748b;margin-top:40px}.gt{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1f2a44;color:#fff;border-radius:999px;padding:12px 20px;font-size:16px}';
+    const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+    const root = mk('div', 'grand'); root.setAttribute('role', 'main');
+    const toast = t => { const e = mk('div', 'gt', t); root.append(e); setTimeout(() => e.remove(), 2600); };
+    let from = LS.get('amsalem-gfrom') || 'סבא וסבתא', last = null;
+    const send = async (k, txt) => { try { const {f, db} = await fs(); await f.setDoc(f.doc(f.collection(db, 'families', GR, 'msgs')), {kid: k.id, txt, from, at: Date.now()}); toast('💌 נשלח ל' + k.n + '!'); } catch(e){ toast('השליחה נכשלה, נסו שוב'); } };
+    const draw = d => {
+      last = d; root.textContent = ''; root.append(mk('h1', '', '💛 הנכדות של ' + from), mk('p', 'gs', d ? (d.fam || '') + (d.at ? ' · עודכן ' + new Date(d.at).toLocaleDateString('he-IL') : '') : ''));
+      const fr = mk('div', 'gfrom'); ['סבא', 'סבתא', 'סבא וסבתא'].forEach(n => { const b = mk('button', n === from ? 'on' : '', n); b.type = 'button'; b.onclick = () => { from = n; LS.set('amsalem-gfrom', n); draw(last); }; fr.append(b); }); root.append(fr);
+      if (!d || !Array.isArray(d.kids)) { root.append(mk('p', 'gw', 'עוד אין כאן נתונים. בקרוב יופיעו פה ההישגים של הבנות 💛')); return; }
+      d.kids.forEach(k => {
+        const c = mk('div', 'gk'); c.style.setProperty('--c', /^#[0-9a-f]{3,8}$/i.test(k.c || '') ? k.c : '#c2577a');
+        const h = mk('div', 'gkh'); h.append(mk('b', '', k.n), mk('span', 'gst', (+k.s || 0) + ' ⭐')); c.append(h);
+        c.append(mk('p', '', (k.lv || '') + ' · השבוע: ' + (+k.w || 0) + ' ⭐ · ' + (+k.st || 0) + ' מדבקות'));
+        if (k.q) c.append(mk('span', 'gq', '👑 מלכת השבוע!'));
+        if (Array.isArray(k.rec) && k.rec.length) { c.append(mk('p', '', 'מה עשתה לאחרונה:')); const ul = mk('ul'); k.rec.forEach(r => ul.append(mk('li', '', r))); c.append(ul); }
+        const g = mk('div', 'gb');
+        const hb = mk('button', '', '❤️ לשלוח לב'); hb.type = 'button'; hb.onclick = () => send(k, '❤️ שולחים לך המון אהבה וגאווה!');
+        const nb = mk('button', 'alt', '✍️ לכתוב פתק'); nb.type = 'button'; nb.onclick = () => { const t = (prompt('מה לכתוב ל' + k.n + '?') || '').trim().slice(0, 140); if (t) send(k, t); };
+        g.append(hb, nb); c.append(g); root.append(c);
+      });
+    };
+    const start = () => { document.head.append(gcss); document.title = 'הנכדות 💛'; document.body.append(root); draw(null);
+      fs().then(({f, db}) => f.onSnapshot(f.doc(db, 'families', GR, 'public', 'summary'), s => draw(s.exists() ? s.data() : null), () => {})).catch(() => {}); };
+    if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+  }
+
   let dbP = null; const getDb = () => dbP || (dbP = makeDb());
 
   /* הגדרות AI (מפתח Gemini) – נשמרות בנפרד ונטענות פעם אחת */
@@ -1212,6 +1250,26 @@ border:3px solid color-mix(in srgb,var(--md) 75%,#000);box-shadow:0 6px 14px rgb
 .kme.themed{border-radius:24px}
 .k5b .k5r{display:grid;gap:3px;border-top:1px dashed #e2e8f0;padding-top:6px}.k5n{font-weight:800;color:var(--mc)}.k5g{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13.5px}.k5l{border:1px solid #e5e7eb;background:#fff;border-radius:999px;min-height:32px;min-width:38px}
 :root.night .k5,:root.night .kmg button,:root.night .kro button{background:#141e36;border-color:#28345a;color:#eef1f8}:root.night .k5>button,:root.night .k5 .nrow button{background:#101a30;color:#eef1f8}
+
+.duty{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:16px;padding:10px 12px;display:grid;gap:6px;margin:8px 0}.duty small{color:var(--mute);font-size:12.5px}.dur{display:grid;gap:2px;border-top:1px dashed #ddd6fe;padding-top:6px}.dur span{font-weight:700}.dur em{font-style:normal;font-size:13px;color:var(--mc);font-weight:600}.duty button{min-height:40px;border-radius:999px;border:1.5px dashed #a78bfa;background:#fff;font:700 14px Heebo,sans-serif;color:#5b21b6}
+.famscr{position:fixed;inset:0;z-index:1150;background:linear-gradient(160deg,#f8fbff,#fff8ec);overflow:auto;padding:max(14px,env(safe-area-inset-top)) 16px 24px;display:grid;gap:12px;align-content:start;color:#1f2a44}
+.fsh{display:flex;align-items:center;gap:14px}.fsck{font:900 clamp(44px,9vw,90px)/1 Heebo,sans-serif;color:#1747c9}.fsdt{display:grid;flex:1}.fsdt b{font-size:clamp(18px,3vw,28px)}.fsdt span{color:#64748b;font-size:clamp(14px,2vw,18px)}
+.fsx{border:0;background:#e2e8f0;border-radius:50%;width:44px;height:44px;min-height:44px;font-size:18px}
+.fsq{display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,#fff7d1,#ffe9b0);border:2px solid #f3c64b;border-radius:18px;padding:10px 14px;font-size:clamp(16px,2.6vw,24px)}.fsq span{font-size:1.6em}
+.fsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.fsc{background:#fff;border-radius:18px;padding:12px;border-top:6px solid var(--mc);box-shadow:0 6px 18px rgba(15,23,42,.08);display:grid;gap:6px;align-content:start}
+.fsch{display:flex;justify-content:space-between;align-items:center}.fsch b{font-size:clamp(18px,2.6vw,24px);color:var(--mc)}.fsch span{font-weight:800;background:#fff4d6;border-radius:999px;padding:2px 10px}
+.fst{display:flex;justify-content:space-between;gap:8px;font-size:clamp(15px,2vw,19px)}.fst em{font-style:normal;color:#64748b;white-space:nowrap}.fst.late em{color:#dc2626;font-weight:700}.fst.pend{color:#92400e}.fsok{color:#047857;font-weight:700;font-size:17px}.fsc small{color:#64748b}
+.fsu,.fsgoal{background:#fff;border-radius:18px;padding:12px;display:grid;gap:4px;font-size:clamp(15px,2vw,19px);box-shadow:0 6px 18px rgba(15,23,42,.06)}
+.glink{width:100%;box-sizing:border-box;border:1.5px solid #e5e7eb;border-radius:12px;padding:10px;font:14px monospace;direction:ltr}
+.meet .wb{max-width:520px;width:100%}.mtr,.mtv{display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(255,255,255,.18);border-radius:14px;padding:8px 12px;font-size:17px}.mtg{background:rgba(255,255,255,.92);color:#1f2a44;border-radius:14px;padding:8px 12px;text-align:right}
+.mto{display:flex;gap:4px;flex-wrap:wrap}.mto button{min-height:40px!important;min-width:44px;padding:0 6px!important;font-size:22px!important;margin:0!important;background:rgba(255,255,255,.3)!important}.mto button.on{background:#fff!important;transform:scale(1.12)}
+.meet .nrow button{margin:0!important}.mts{opacity:.8}.mtx{position:fixed;top:14px;left:14px;background:rgba(255,255,255,.3)!important;color:#fff!important;margin:0!important}.meet{--mc:#4f46e5}
+.couple{background:linear-gradient(135deg,#fff1f6,#f5f3ff);border:1px solid #fbcfe8;border-radius:18px;padding:10px 12px;margin:10px 0;display:grid;gap:8px}
+.cph2{display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;background:none;padding:0;min-height:36px;font:inherit;color:inherit;text-align:right}.cph2 b{font-size:16px;color:#be185d}.cph2 span{font-size:13.5px;color:var(--mute)}.cph2 span.due{color:#be185d;font-weight:800}
+.couple .nrow button{min-height:42px;border-radius:999px;border:1.5px solid #f9a8d4;background:#fff;font:700 14px Heebo,sans-serif;color:#9d174d}.couple>button{min-height:38px;border-radius:999px;border:1.5px dashed #f9a8d4;background:#fff;font:600 13.5px Heebo,sans-serif;color:#9d174d}
+.cpi{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px}.cpb{font-size:14px;color:#9d174d}.cpr{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;font-size:14.5px}.cpr.done span{text-decoration:line-through;color:var(--mute)}
+.bkbtn{min-height:44px;border-radius:999px;border:1.5px solid var(--gold2);background:#fff;font:700 14.5px Heebo,sans-serif;color:var(--ink);margin:6px 0;padding:0 16px}
+:root.night .famscr{background:#0b1324;color:#eef1f8}:root.night .fsc,:root.night .fsu,:root.night .fsgoal{background:#141e36}:root.night .couple,:root.night .duty{background:#2a1a28;border-color:#5b2547}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><button type="button" class="modebtn" id="modeBtn" aria-label="מעבר למצב לילה">🌙</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -1272,6 +1330,7 @@ border:3px solid color-mix(in srgb,var(--md) 75%,#000);box-shadow:0 6px 14px rgb
   <div class="instbar" id="instBar" hidden><span>📲 להוסיף את אמסלם משימות למסך הבית, כמו אפליקציה?</span><button type="button" id="instHow">איך?</button><button type="button" class="x" id="instX" aria-label="סגירה">×</button></div>
   <div class="instcard" id="instCard" hidden></div>
   <div class="herstars" id="herStars" hidden></div>
+  <div class="couple" id="coupleCard" hidden></div>
   <p class="swhint" id="swHint" hidden>👆 טיפ: מחליקים משימה ימינה ✓ בוצע, שמאלה ⏰ לדחות (הערב, מחר, סוף השבוע…). נגיעה פותחת לעריכה.</p>
   <div class="calbar" id="calbar" hidden><button type="button" id="calBtn" aria-pressed="false">סנכרון עם יומן Google</button><span id="calst"></span></div>
   <div id="month" hidden></div>
@@ -1317,6 +1376,7 @@ border:3px solid color-mix(in srgb,var(--md) 75%,#000);box-shadow:0 6px 14px rgb
       <label class="tg"><input type="checkbox" id="sNight"><span>🌙 מצב לילה אוטומטי (כהה בין 19:00 ל-6:00)</span></label>
       <label class="fl palrow">🎨 צבע ראשי<select id="sPal"><option value="sapphire">💙 כחול ספיר וזהב</option><option value="ruby">💎 רובי וזהב</option><option value="emerald">💚 אמרלד וזהב</option><option value="royal">💜 סגול מלכותי וזהב</option><option value="coral">🧡 אלמוג וזהב</option></select></label>
       <label class="tg"><input type="checkbox" id="sRem30"><span>🔔 התראה חצי שעה לפני כל משימה עם שעה</span></label>
+      <button type="button" class="bkbtn" id="bkBtn">💾 גיבוי עכשיו (קובץ להורדה)</button>
       <label class="tg" hidden><input type="checkbox" id="sSteps"><span>👟 אתגר צעדים משפחתי במסך הראשי</span></label>
       <label class="tg" hidden><input type="checkbox" id="sShab"><span>🕯 צ'קליסט הכנות לשבת בימי חמישי ושישי</span></label>
       <label class="tg"><input type="checkbox" id="sUrn"><span>🫖 התראה להדליק את המיחם חצי שעה לפני כניסת שבת</span></label>
@@ -1909,7 +1969,7 @@ function render(){
   document.querySelectorAll('[data-p]').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === person));
   document.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === view));
   $('swHint').style.display = (view === 'list' || view === 'month') ? '' : 'none'; $('instBar').style.display = (view === 'list' || view === 'month') ? '' : 'none'; if (view !== 'settings' && view !== 'list' && view !== 'month') $('instCard').hidden = true;
-  $('lateBar').hidden = true; $('kidsCard').hidden = true; $('herStars').hidden = true; $('starWorld').hidden = true; $('shabCard').hidden = true; $('stepCard').hidden = true; $('datesCard').hidden = true; $('nextCard').hidden = true; $('closeDay').hidden = true; $('top3').hidden = true; $('planBar').hidden = true; if (view !== 'list' && view !== 'month') $('planCard').hidden = true;
+  $('lateBar').hidden = true; $('kidsCard').hidden = true; $('herStars').hidden = true; $('coupleCard').hidden = true; $('starWorld').hidden = true; $('shabCard').hidden = true; $('stepCard').hidden = true; $('datesCard').hidden = true; $('nextCard').hidden = true; $('closeDay').hidden = true; $('top3').hidden = true; $('planBar').hidden = true; if (view !== 'list' && view !== 'month') $('planCard').hidden = true;
   document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === view));
   $('tplBar').hidden = view !== 'month'; renderCatBar();
   if (lockNeeded()) setTimeout(() => lockScreen(() => render()), 0);
@@ -1923,7 +1983,7 @@ function render(){
   $('shop').hidden = view !== 'shop'; $('calbar').style.display = view === 'shop' ? 'none' : '';
   if (view === 'shop') { renderMenu(); showReceiptUi(); $('month').hidden = true; $('list').hidden = true; $('empty').hidden = true; $('doneBox').hidden = true; renderShop(); updateWa(); return; }
   { const und = tasks.filter(t => !t.done && !t.due && !kidT(t)); $('planBar').hidden = !und.length || !(view === 'list' || view === 'month'); $('planInfo').textContent = und.length ? (und.length === 1 ? 'משימה אחת בלי תאריך' : und.length + ' משימות בלי תאריך') : ''; }
-  renderTop3(tasks.filter(t => !t.done && mine(t)), t0); renderNext(tasks.filter(t => !t.done && mine(t)), t0); renderClose(tasks.filter(t => !t.done && mine(t) && t.due === t0), t0); renderKids(t0); renderHerStars(t0); renderShab(t0); renderSteps(t0); autoClose(t0);
+  renderTop3(tasks.filter(t => !t.done && mine(t)), t0); renderNext(tasks.filter(t => !t.done && mine(t)), t0); renderClose(tasks.filter(t => !t.done && mine(t) && t.due === t0), t0); renderKids(t0); renderHerStars(t0); renderCouple(t0); renderShab(t0); renderSteps(t0); autoClose(t0);
   renderLate(tasks.filter(t => !t.done && mine(t) && t.due && t.due < t0), t0);
   const isM = view === 'month';
   $('month').hidden = !isM; $('list').hidden = false;
@@ -1960,7 +2020,7 @@ async function finish(t, quiet){
   await write(t.id, {done: true, doneAt: Date.now()});
   if (t.bill && +t.amount > 0) addExpense({amount: t.amount, cat: 'חשבונות', note: t.title.replace(/^לשלם\s*/, ''), who: t.who, date: today()});
   let nextId = null;
-  if (t.repeat) { const nw = t.rotate ? ({me: 'her', her: 'me'}[t.who] || t.who) : t.who; nextId = await addTask({...t, who: nw, due: nextDate(t.due || today(), t.repeat), steps: cleanSteps(t.steps).map(x => ({...x, d: false}))}); }
+  if (t.repeat) { const nw = t.rotate ? ({me: 'her', her: 'me'}[t.who] || rotNext(t.who)) : t.who; nextId = await addTask({...t, who: nw, due: nextDate(t.due || today(), t.repeat), steps: cleanSteps(t.steps).map(x => ({...x, d: false}))}); }
   const undo = async () => { await write(t.id, was); if (nextId) await del(nextId); };
   if (!quiet) setTimeout(() => dayDone(t), 350);
   if (!quiet) toast(nextId ? 'בוצע · הפעם הבאה ב-' + fmt(nextDate(t.due || today(), t.repeat)) : 'בוצע ✓', undo);
@@ -3252,7 +3312,7 @@ function renderKids(t0){
   hb.append(hb1, hb2); hb.onclick = () => { try { localStorage.setItem('amsalem-kids', open ? '0' : '1'); } catch(e){} render(); };
   box.append(hb); box.hidden = false;
   if (!open) return;
-  { const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'kmbtn'; mb.textContent = '🧒 מעבר למצב ילדים'; mb.onclick = () => setKidsMode(true); box.append(mb); }
+  { const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'kmbtn'; mb.textContent = '🧒 מעבר למצב ילדים'; mb.onclick = () => setKidsMode(true); box.append(mb); const fsb = document.createElement('button'); fsb.type = 'button'; fsb.className = 'kmbtn'; fsb.textContent = '📺 מסך משפחתי'; fsb.onclick = famScreen; box.append(fsb); box.append(dutyBox()); }
   drawRewardReqs(box, parent); kidIdeasBoss(box); kidLeaderBanner(box);
   if (pend.length && !parent) { const pn = document.createElement('p'); pn.className = 'pendnote'; pn.textContent = '⏳ ' + (pend.length === 1 ? 'מטלה אחת מחכה' : pend.length + ' מטלות מחכות') + ' לאישור של ' + WHO.me + '. הכוכב נכנס רק אחרי האישור.'; box.append(pn); }
   ms.forEach(m => {
@@ -3459,15 +3519,20 @@ const TEMPLATES = {
   '🧹 ניקיון לפסח': ['מטבח: ארונות ומגירות', 'מקרר ומקפיא', 'תנור וכיריים', 'חדרי הבנות', 'סלון וספות', 'רכב', 'מכירת חמץ', 'קניות לפסח', 'הגעלת כלים'],
   '🎂 יום הולדת לבת': ['לבחור מתנה', 'להזמין עוגה', 'קישוטים ובלונים', 'להזמין חברות', 'כיבוד ושתייה', 'נרות וגפרורים', 'שקיות הפתעה'],
   '🕎 הכנות לחג': ['תפריט לחג', 'קניות לחג', 'לנקות את הבית', 'לסדר שולחן חג', 'מתנות למשפחה', 'לתאם עם המשפחה מי מגיע'],
+  '🍯 ראש השנה': ['תפריט לחג', 'קניות לחג', 'סימנים: תפוח, דבש, רימון', 'להזמין את המשפחה', 'בגדי חג לבנות', 'לסדר שולחן חג', 'כרטיסי ברכה'],
+  '🌿 סוכות': ['לבנות סוכה', 'קישוטים לסוכה (הבנות)', 'ארבעת המינים', 'שולחן וכיסאות לסוכה', 'תאורה לסוכה', 'תפריט לחג'],
+  '🕎 חנוכה': ['חנוכייה ושמן או נרות', 'סופגניות', 'לביבות', 'סביבונים ודמי חנוכה', 'מתנות לבנות', 'מסיבת חנוכה משפחתית'],
+  '🎭 פורים': ['תחפושות לבנות', 'משלוחי מנות', 'לקנות ממתקים למשלוחים', 'מתנות לאביונים', 'סעודת פורים', 'רעשנים', 'קריאת מגילה'],
+  '🍷 ליל הסדר': ['הגדות לכולם', 'קערת הסדר', 'מצות ויין', 'לסדר שולחן', 'אפיקומן ומתנה', 'תפריט לחג', 'להזמין את המשפחה', 'בגדי חג לבנות'],
   '🏫 תחילת שנה': ['ציוד לבית הספר', 'ספרים', 'תיקים וקלמרים', 'רישום לחוגים', 'תספורות', 'בגדים ונעליים']
 };
 const myTemplates = () => (Array.isArray(settings.templates) ? settings.templates : []).filter(x => x && x.name && Array.isArray(x.items) && x.items.length);
 $('tplBtn').onclick = () => {
   const all = {...TEMPLATES}; myTemplates().forEach(x => all['⭐ ' + x.name] = x.items);
-  editPop('רשימה מוכנה', [{label: 'איזו רשימה', type: 'select', options: [...Object.keys(all), ['__new', '+ ליצור רשימה משלי…']], value: Object.keys(all)[0]}, {label: 'עד איזה תאריך (לא חובה)', type: 'date', value: ''}, {label: 'של מי', type: 'select', options: [['both', 'שנינו'], ['me', WHO.me], ['her', WHO.her]], value: 'both'}], async ([name, due, who]) => {
+  editPop('רשימה מוכנה', [{label: 'איזו רשימה', type: 'select', options: [...Object.keys(all), ['__new', '+ ליצור רשימה משלי…']], value: Object.keys(all)[0]}, {label: 'עד איזה תאריך (לא חובה)', type: 'date', value: ''}, {label: 'של מי', type: 'select', options: [['both', 'שנינו'], ['me', WHO.me], ['her', WHO.her], ['__split', '🔀 לחלק בין כולם (כולל הבנות)']], value: 'both'}], async ([name, due, who]) => {
     if (name === '__new') { setTimeout(() => editPop('רשימה חדשה משלי', [{label: 'שם הרשימה', value: '', max: 40}, {label: 'המשימות (מפרידים בפסיקים)', value: '', max: 1500}], ([n, it]) => { const items = it.split(/[,،\n]+/).map(x => x.trim()).filter(Boolean).slice(0, 40).map(x => x.slice(0, 100)); if (!n.trim() || !items.length) return false; saveSettings({templates: [...myTemplates().filter(x => x.name !== n.trim()), {name: n.trim().slice(0, 40), items}]}); toast('הרשימה נשמרה ✓'); return true; }), 50); return true; }
     const items = all[name] || []; let n = 0;
-    for (const it of items) if (await addTask({title: it, who, due: okDate(due) || ''})) n++;
+    { const pool = ['me', 'her', ...members().map(m => m.id)]; let k = 0; for (const it of items) if (await addTask({title: it, who: who === '__split' ? pool[k++ % pool.length] : who, due: okDate(due) || ''})) n++; }
     toast('נוספו ' + n + ' משימות מ"' + name + '"'); return true;
   });
 };
@@ -4032,7 +4097,7 @@ function nCard(n, open){
   const m = members().find(x => x.id === n.kid) || {};
   const c = document.createElement('div'); c.className = 'npaper' + (open ? ' open' : ''); c.style.setProperty('--mc', m.color || '#2f7bf5');
   const t = document.createElement('p'); t.textContent = n.txt;
-  const sg = document.createElement('b'); sg.textContent = 'אבא 💛';
+  const sg = document.createElement('b'); sg.textContent = n.sig || 'אבא 💛';
   const dt = document.createElement('small'); dt.textContent = nDay(n.at) + (n.thx ? ' · 💛 אמרת תודה' : '');
   c.append(t, sg, dt); return c;
 }
@@ -4049,7 +4114,7 @@ function notePop(n){
   env.onclick = () => {
     b.textContent = ''; const card = nCard(n, true);
     const row = document.createElement('div'); row.className = 'nrow';
-    const ty = document.createElement('button'); ty.type = 'button'; ty.textContent = '💛 תודה אבא!'; ty.onclick = () => { nMarkSeen(n, true); w.remove(); confetti(); toast('💛 אבא יקבל את התודה'); };
+    const ty = document.createElement('button'); ty.type = 'button'; ty.textContent = n.sig ? '💛 תודה!' : '💛 תודה אבא!'; ty.onclick = () => { nMarkSeen(n, true); w.remove(); confetti(); toast('💛 אבא יקבל את התודה'); };
     const cl = document.createElement('button'); cl.type = 'button'; cl.className = 'ghost'; cl.textContent = 'לשמור בתיבה 📬'; cl.onclick = () => { nMarkSeen(n); w.remove(); };
     row.append(ty, cl); b.append(card, row); confetti();
   };
@@ -4386,7 +4451,7 @@ function kidExtras(card, m){
   const mine = tasks.filter(t => t.kidIdea && !t.done && t.who === m.id); mine.forEach(t => r.append(K4('div', 'hsr cpw', '💡 ' + t.title + ' · מחכה לאבא')));
   const vs = voiceData.filter(v => v.kid === m.id && v.seen).sort((a, b) => b.at - a.at);
   if (vs.length) r.append(K4b('🎙 ההודעות של אבא (' + vs.length + ')', () => { const P = k4Pop('🎙 ההודעות של אבא'); vs.slice(0, 20).forEach(v => { const row = K4('div', 'vli'); const d = new Date(v.at); row.append(K4('span', '', d.getDate() + '/' + (d.getMonth() + 1) + (v.thx ? ' · 💛' : ''))); const a = document.createElement('audio'); a.controls = true; a.src = v.data; row.append(a); P.f.append(row); }); P.f.append(K4b('סגירה', P.close)); }, 'nbox'));
-  r.append(stickerBtn(m, true));
+  r.append(stickerBtn(m, true), K4b('🎊 הסיכום השנתי שלי', () => yearPrint([m]), 'nbox'));
   card.append(r);
 }
 
@@ -4601,7 +4666,7 @@ function kidsTools2(){
   const g = K4('div', 'nrow');
   g.append(K4b('🏁 אתגר שבועי ✏️', () => { const c = famCh(); editPop('🏁 האתגר המשפחתי של השבוע', [{label: 'האתגר (ריק = בלי אתגר)', value: c.t, max: 60}, {label: 'כמה ימים בשבוע צריך?', type: 'number', value: c.days}, {label: 'הפרס כשכולן עומדות בו', value: c.prize, max: 40}], ([t, n, pz]) => { saveSettings({famCh: {t: String(t).trim().slice(0, 60), days: Math.max(1, Math.min(7, Math.round(+n) || 5)), prize: String(pz).trim().slice(0, 40)}}); toast('נשמר ✓'); render(); return true; }); }));
   g.append(K4b('📅 להוסיף ליומן של בת', () => kevAdd('')));
-  g.append(K4b('🖨 טבלה למקרר', fridgePrint));
+  g.append(K4b('🖨 טבלה למקרר', fridgePrint), K4b('👵 קישור לסבא וסבתא', grandPop), K4b('🗓 ישיבת משפחה', meetPop), K4b('🎊 סיכום שנה', () => yearPrint(members())));
   return g;
 }
 function dailyTick(){
@@ -4627,6 +4692,193 @@ function fridgePrint(){
   html += '<script>setTimeout(()=>print(),400)<\/script><\/body><\/html>';
   const x = window.open(''); if (!x) { toast('צריך לאפשר חלונות קופצים'); return; } x.document.write(html); x.document.close();
 }
+
+
+/* ===== 👨‍👩‍👧 שדרוג משפחתי · famplus-done ===== */
+/* שמירה מיידית (בלי המתנה) כדי שעדכון שמגיע מהשרת לא ימחק אותה */
+function setNow(patch){ Object.assign(settings, patch); if (db) db.doc('settings/main').set({...settings}).catch(() => {}); }
+/* 7 · 🔁 תורנות בין הבנות */
+function rotNext(id){ const ms = members(), i = ms.findIndex(m => m.id === id); return i < 0 || ms.length < 2 ? id : ms[(i + 1) % ms.length].id; }
+function dutyBox(){
+  const ms = members(), d = K4('div', 'duty'); if (!ms.length) return d;
+  const ds = tasks.filter(t => t.rotate && t.repeat && !t.done && kidOf(t.who));
+  d.append(K4('b', '', '🔁 התורנויות של הבנות'));
+  if (!ds.length) d.append(K4('small', '', 'תורנות עוברת לבד לבת הבאה בכל פעם שהיא מסומנת כבוצעה.'));
+  ds.forEach(t => { const r = K4('div', 'dur'); const m = kidOf(t.who), nx = kidOf(rotNext(t.who)); r.style.setProperty('--mc', m.color); r.append(K4('span', '', t.title), K4('em', '', 'עכשיו: ' + m.name + (nx && nx.id !== m.id ? ' · אחריה: ' + nx.name : '') + ' · ' + REP[t.repeat])); d.append(r); });
+  if (starBoss()) d.append(K4b('+ תורנות חדשה', () => editPop('🔁 תורנות חדשה', [{label: 'מה התורנות?', value: '', max: 60}, {label: 'כל כמה זמן מתחלפת', type: 'select', options: [['daily', 'כל יום'], ['weekly', 'כל שבוע']], value: 'weekly'}, {label: 'מי מתחילה', type: 'select', options: ms.map(m => [m.id, m.name]), value: ms[0].id}], async ([t, rp, who]) => { if (!String(t).trim()) return false; const id = await addTask({title: '🔁 ' + String(t).trim(), who, repeat: rp, due: today(), rotate: true}); if (id) toast('🔁 התורנות נוצרה · מתחלפת בין הבנות'); return !!id; }), 'ghost'));
+  return d;
+}
+
+/* 1 · 📺 מסך משפחתי */
+let famScrT = null, famLock = null;
+function famUpcoming(days){
+  const out = [], ds = typeof dates !== 'undefined' ? dates : [];
+  for (let i = 0; i <= days; i++) { const d = addDays(today(), i);
+    ds.forEach(x => { if (dateHits(x, d)) out.push({d, t: (x.kind === 'יום הולדת' ? '🎂 ' : '🎉 ') + x.name + (x.kind && x.kind !== 'יום הולדת' ? ' · ' + x.kind : '')}); });
+    kevData.filter(e => e.d === d).forEach(e => out.push({d, t: (e.k || '📅') + ' ' + ((kidOf(e.kid) || {}).name || '') + ': ' + e.t + (e.time ? ' ' + e.time : '')}));
+    tasks.filter(t => !t.done && t.due === d && t.ev).forEach(t => out.push({d, t: '📌 ' + t.title + (t.time ? ' ' + t.time : '')})); }
+  return out;
+}
+function famScreen(){
+  const old = $('famScr'); if (old) old.remove();
+  const w = K4('div', 'famscr'); w.id = 'famScr'; w.setAttribute('role', 'dialog'); document.body.append(w);
+  try { navigator.wakeLock && navigator.wakeLock.request('screen').then(l => famLock = l).catch(() => {}); } catch(e){}
+  const close = () => { clearInterval(famScrT); w.remove(); try { famLock && famLock.release(); } catch(e){} famLock = null; };
+  const draw = () => {
+    if (!document.body.contains(w)) { clearInterval(famScrT); return; }
+    w.textContent = ''; const t0 = today(), now = new Date();
+    const hd = K4('div', 'fsh'); const ck = K4('div', 'fsck', String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'));
+    const dt = K4('div', 'fsdt'); dt.append(K4('b', '', ['יום ראשון', 'יום שני', 'יום שלישי', 'יום רביעי', 'יום חמישי', 'יום שישי', 'שבת'][now.getDay()]), K4('span', '', fmtFull(t0) + ' · ' + hebLabel(t0)));
+    hd.append(ck, dt, K4b('✕', close, 'fsx')); w.append(hd);
+    const L = kidLeader(); if (L) { const q = K4('div', 'fsq'); q.style.setProperty('--mc', L.m.color); q.append(K4('span', '', '👑'), K4('b', '', 'מלכת השבוע: ' + L.m.name + ' · ' + L.s + ' ⭐')); w.append(q); }
+    const grid = K4('div', 'fsg');
+    const people = [{id: 'me', name: WHO.me, color: '#1747c9'}, {id: 'her', name: WHO.her, color: '#c2577a'}, ...members()];
+    people.forEach(p => {
+      const kid = !!kidOf(p.id), c = K4('div', 'fsc'); c.style.setProperty('--mc', p.color || '#1747c9');
+      const open = tasks.filter(t => !t.done && !t.kidIdea && (t.who === p.id || (!kid && t.who === 'both')) && t.due && t.due <= t0).sort((a, b) => key(a) < key(b) ? -1 : 1);
+      const hdr = K4('div', 'fsch'); hdr.append(K4('b', '', p.name)); if (kid) hdr.append(K4('span', '', earnedOf(p.id) + ' ⭐')); c.append(hdr);
+      if (!open.length) c.append(K4('div', 'fsok', '✓ הכול בוצע להיום'));
+      open.slice(0, 6).forEach(t => { const r = K4('div', 'fst' + (t.due < t0 ? ' late' : '') + (t.kidDone ? ' pend' : '')); r.append(K4('span', '', (t.kidDone ? '⏳ ' : '◯ ') + t.title), K4('em', '', t.time || (t.due < t0 ? 'באיחור' : ''))); c.append(r); });
+      if (open.length > 6) c.append(K4('small', '', '+ עוד ' + (open.length - 6)));
+      grid.append(c);
+    });
+    w.append(grid);
+    const up = famUpcoming(7).slice(0, 8);
+    if (up.length) { const u = K4('div', 'fsu'); u.append(K4('b', '', '📅 בקרוב')); up.forEach(x => u.append(K4('div', '', (x.d === t0 ? 'היום' : x.d === addDays(t0, 1) ? 'מחר' : fmt(x.d)) + ' · ' + x.t))); w.append(u); }
+    if (members().length) { const g = famGoal(), n = famProgress(); const fg = K4('div', 'fsgoal'); fg.append(K4('b', '', '🎯 ' + g.prize + ' · ' + Math.min(n, g.n) + '/' + g.n + ' ⭐')); const bar = K4('div', 'swbar big'); const fl = K4('i'); fl.style.width = Math.min(100, Math.round(n / g.n * 100)) + '%'; bar.append(fl); fg.append(bar); w.append(fg); }
+  };
+  draw(); clearInterval(famScrT); famScrT = setInterval(draw, 20000);
+}
+if (/[?&#]screen=1/.test(location.search + location.hash)) setTimeout(() => { try { famScreen(); } catch(e){} }, 2500);
+
+/* 2 · 👵 קישור לסבא וסבתא */
+const grandCode = () => /^[a-z0-9]{24,64}$/.test(settings.grandCode || '') ? settings.grandCode : '';
+const grandUrl = gc => location.origin + location.pathname + '#g=' + gc;
+let grandLast = '', grandAt = 0, grandUnsub = null, grandListening = '';
+function grandSummary(){
+  const L = kidLeader();
+  return {fam: 'משפחת אמסלם', kids: members().map(m => { const e = earnedOf(m.id), lv = levelOf(e); return {id: m.id, n: m.name, c: m.color, s: e, lv: lv.icon + ' ' + lv.name, w: weekStars(m.id), q: !!(L && L.m.id === m.id), st: stkData.filter(x => x.kid === m.id).length, rec: tasks.filter(t => t.done && t.kidOk && t.who === m.id).sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0)).slice(0, 4).map(t => String(t.title || '').slice(0, 60))}; })};
+}
+function grandTick(){
+  const gc = grandCode(); if (!gc || !starBoss() || kidsMode || !window.__grand || !nSetOk) return;
+  const j = JSON.stringify(grandSummary());
+  if (j !== grandLast && Date.now() - grandAt > 60000) { grandLast = j; grandAt = Date.now(); window.__grand.publish(gc, {...JSON.parse(j), at: Date.now()}).catch(() => { grandLast = ''; }); }
+  if (grandListening !== gc) { grandListening = gc; try { grandUnsub && grandUnsub(); } catch(e){} window.__grand.listen(gc, msgs => grandRelay(gc, msgs)).then(u => grandUnsub = u).catch(() => { grandListening = ''; }); }
+}
+function grandRelay(gc, msgs){
+  if (!nSetOk || !msgs.length) return; const notes = nNotes(); let add = [];
+  msgs.forEach(x => { const m = kidOf(x.kid), txt = String(x.txt || '').trim().slice(0, 140), from = String(x.from || 'סבא וסבתא').slice(0, 20);
+    if (m && txt && !notes.some(n => n.id === 'g' + x.id)) { add.push({id: 'g' + x.id, kid: m.id, txt, at: Date.now(), sig: from + ' 💛', from: 'grand'}); popAlert('gm|' + x.id, '👵', '💌 פתק מ' + from + ' ל' + m.name, txt + ' · הפתק יגיע אליה למצב הילדים'); }
+    window.__grand.del(gc, x.id).catch(() => {}); });
+  if (add.length) setNow({notes: [...notes, ...add].slice(-80)});
+}
+setInterval(() => { try { grandTick(); } catch(e){} }, 30000); setTimeout(() => { try { grandTick(); } catch(e){} }, 6000);
+function grandPop(){
+  let gc = grandCode();
+  const mk = () => { const a = crypto.getRandomValues(new Uint8Array(26)); return Array.from(a, b => (b % 36).toString(36)).join(''); };
+  if (!gc) { gc = mk(); setNow({grandCode: gc}); grandLast = ''; grandAt = 0; setTimeout(grandTick, 900); }
+  const P = k4Pop('👵👴 קישור לסבא וסבתא'), u = grandUrl(gc);
+  P.f.append(K4('p', '', 'בקישור הזה סבא וסבתא רואים רק את ההישגים של הבנות: כוכבים, רמות ומה עשו לאחרונה. אין להם גישה למשימות, לקופה או לשום דבר אחר. הם יכולים לשלוח לבנות לב או פתק.'));
+  const i = document.createElement('input'); i.value = u; i.readOnly = true; i.className = 'glink'; i.onclick = () => i.select();
+  const wa = K4b('📲 לשלוח בוואטסאפ', () => { location.href = 'https://wa.me/?text=' + encodeURIComponent('סבא וסבתא 💛 כאן אפשר לראות את הכוכבים של הנכדות ולשלוח להן פתק: ' + u); });
+  const cp = K4b('📋 להעתיק', async () => { try { await navigator.clipboard.writeText(u); toast('הקישור הועתק'); } catch(e){ i.select(); } }, 'ghost');
+  const nw = K4b('🔄 קישור חדש (הישן יפסיק לעבוד)', () => { if (!confirm('ליצור קישור חדש? הקישור הקודם יפסיק לעבוד.')) return; setNow({grandCode: mk()}); grandLast = ''; grandAt = 0; P.close(); setTimeout(grandTick, 900); setTimeout(grandPop, 300); }, 'ghost');
+  P.f.append(i, wa, cp, nw, K4b('סגירה', P.close));
+}
+
+/* 3 · 🗓 ישיבת משפחה */
+const VOTE_DEF = ['🍕 ערב פיצה', '🎬 ערב סרט', '🏞 טיול', '🍦 גלידה', '🎳 באולינג', '🏊 בריכה'];
+function meetPop(){
+  const ms = members(), t0 = today(), ws = parse(addDays(t0, -parse(t0).getDay())).getTime();
+  const F = k4Full(null, 'meetScr'); F.w.classList.add('meet'); let step = 0; const votes = {};
+  const voters = [{id: 'me', name: WHO.me}, {id: 'her', name: WHO.her}, ...ms];
+  const steps = [
+    b => { b.append(K4('div', 'wstar', '🌟'), K4('h2', '', 'השבוע שלנו')); const tot = ms.reduce((a, m) => a + weekStars(m.id), 0); b.append(K4('p', '', 'ביחד אספנו ' + tot + ' כוכבים השבוע!'));
+      ms.forEach(m => { const r = K4('div', 'mtr'); r.append(K4('span', '', m.name), K4('b', '', weekStars(m.id) + ' ⭐')); b.append(r); });
+      const dn = id => tasks.filter(t => t.done && t.who === id && (t.doneAt || 0) >= ws).length; b.append(K4('p', '', WHO.me + ' סגר ' + dn('me') + ' משימות · ' + WHO.her + ' סגרה ' + dn('her')));
+      const L = kidLeader(); if (L) { b.append(K4('div', 'wmsg', '👑 מלכת השבוע: ' + L.m.name)); b.append(K4b('🏅 תעודה למלכה', () => certPop([L.m], true))); } },
+    b => { b.append(K4('div', 'wstar', '🙏'), K4('h2', '', 'רגעים טובים מהשבוע')); const days = weekDays(); let any = false;
+      ms.forEach(m => days.forEach(d => { const g = dOf(m.id, d).grat; if (g) { any = true; b.append(K4('div', 'mtg', m.name + ': „' + g + '”')); } }));
+      if (!any) b.append(K4('p', '', 'כל אחד מספר דבר אחד טוב שקרה לו השבוע 💛')); },
+    b => { b.append(K4('div', 'wstar', '🗳'), K4('h2', '', 'מצביעים על הפרס המשפחתי')); const opts = Array.isArray(settings.voteOpts) && settings.voteOpts.length >= 2 ? settings.voteOpts : VOTE_DEF;
+      voters.forEach(v => { const r = K4('div', 'mtv'); r.append(K4('span', '', v.name)); const g = K4('div', 'mto'); opts.forEach(o => { const x = K4b(o.split(' ')[0], () => { votes[v.id] = o; draw(); }, votes[v.id] === o ? 'on' : ''); x.title = o; g.append(x); }); r.append(g); b.append(r); });
+      const tally = {}; Object.values(votes).forEach(o => tally[o] = (tally[o] || 0) + 1); const win = Object.entries(tally).sort((a, c) => c[1] - a[1])[0];
+      if (win) { b.append(K4('div', 'wmsg', '🏆 מוביל: ' + win[0] + ' (' + win[1] + ' קולות)')); b.append(K4b('🎯 לקבוע כמטרה המשפחתית', () => { saveSettings({famGoal: {...famGoal(), prize: win[0]}}); confetti(); toast('🎯 המטרה החדשה: ' + win[0]); })); } },
+    b => { b.append(K4('div', 'wstar', '📅'), K4('h2', '', 'מה מחכה לנו השבוע')); const up = famUpcoming(7); if (!up.length) b.append(K4('p', '', 'שבוע רגוע! אפשר לתכנן משהו כיף 😊'));
+      up.slice(0, 8).forEach(x => b.append(K4('div', 'mtg', (x.d === t0 ? 'היום' : fmt(x.d)) + ' · ' + x.t)));
+      b.append(K4b('🏁 לקבוע אתגר משפחתי לשבוע', () => { const c = famCh(); editPop('🏁 האתגר של השבוע', [{label: 'האתגר', value: c.t, max: 60}, {label: 'כמה ימים', type: 'number', value: c.days}, {label: 'הפרס', value: c.prize, max: 40}], ([t, n, pz]) => { saveSettings({famCh: {t: String(t).trim().slice(0, 60), days: Math.max(1, Math.min(7, Math.round(+n) || 5)), prize: String(pz).trim().slice(0, 40)}}); toast('נשמר ✓'); return true; }); })); }
+  ];
+  const draw = () => { F.b.textContent = ''; steps[step](F.b); const nav = K4('div', 'nrow'); if (step) nav.append(K4b('→ הקודם', () => { step--; draw(); }, 'ghost')); nav.append(step < steps.length - 1 ? K4b('הבא ←', () => { step++; draw(); }) : K4b('סיום 💛', () => { F.w.remove(); confetti(); toast('💛 ישיבה מעולה! שבוע טוב'); })); F.b.append(nav, K4('small', 'mts', (step + 1) + ' / ' + steps.length)); };
+  draw(); F.w.append(K4b('✕', () => F.w.remove(), 'fsx mtx'));
+}
+
+/* 4 · 🎊 סיכום שנה */
+function yearPrint(list){
+  if (!list.length) return; const y = new Date().getFullYear(), from = new Date(y, 0, 1).getTime();
+  const esc = x => String(x).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+  const MON = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
+  let html = '<html dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>סיכום שנה ' + y + '<\/title><style>@page{size:A4;margin:12mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;color:#1f2a44}.pg{page-break-after:always;padding:8mm;border:6px double #d4a72c;border-radius:18px;margin:4mm}h1{font-size:38px;margin:0;text-align:center}h2{text-align:center;color:#777;font-weight:normal;margin:4px 0 16px}.big{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px 0}.big div{border-radius:16px;padding:10px 12px;text-align:center;min-width:96px;background:#fff8e1}.big b{display:block;font-size:30px}h3{margin:16px 0 6px}.stk{display:flex;flex-wrap:wrap;gap:8px}.stk span{border:2px solid #eee;border-radius:12px;padding:6px 10px;font-size:15px}.bar{display:flex;gap:4px;align-items:flex-end;height:90px}.bar div{flex:1;text-align:center;font-size:10px}.bar i{display:block;border-radius:4px 4px 0 0}.ft{text-align:center;margin-top:18px;color:#999}<\/style><\/head><body>';
+  list.forEach(m => {
+    const mine = tasks.filter(t => t.done && t.kidOk && t.who === m.id && (t.doneAt || 0) >= from), stars = mine.reduce((a, t) => a + (+t.stars > 1 ? +t.stars : 1), 0), lv = levelOf(earnedOf(m.id));
+    const per = Array.from({length: 12}, (_, i) => mine.filter(t => new Date(t.doneAt).getMonth() === i).length), mx = Math.max(1, ...per), best = per.indexOf(Math.max(...per));
+    const cnt = {}; mine.forEach(t => { const k = String(t.title || '').replace(/^[^\p{L}\d]+/u, '').trim(); cnt[k] = (cnt[k] || 0) + 1; }); const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    const stk = stkData.filter(x => x.kid === m.id).map(x => STK.find(s2 => s2[0] === x.sid)).filter(Boolean);
+    const read = readData.filter(r => r.kid === m.id && String(r.d || '') >= y + '-01-01').reduce((a, r) => a + (+r.min || 0), 0), notes = nNotes().filter(n => n.kid === m.id && n.at >= from).length, wishes = kidCpUsed().filter(c => c.kid === m.id && c.st === 'ok' && c.at >= from).length;
+    html += '<div class="pg"><h1 style="color:' + esc(m.color || '#333') + '">🎊 השנה של ' + esc(m.name) + '<\/h1><h2>' + y + ' · ' + esc(lv.icon + ' ' + lv.name) + '<\/h2><div class="big"><div><b>' + stars + '<\/b>⭐ כוכבים<\/div><div><b>' + mine.length + '<\/b>✅ משימות<\/div><div><b>' + stk.length + '<\/b>🏷 מדבקות<\/div><div><b>' + read + '<\/b>📚 דקות קריאה<\/div><div><b>' + notes + '<\/b>💌 פתקים<\/div><div><b>' + wishes + '<\/b>🎁 שוברים וחלומות<\/div><\/div>';
+    if (mine.length) html += '<h3>📈 הכוכבים לאורך השנה · החודש הכי טוב: ' + MON[best] + '<\/h3><div class="bar">' + per.map((n, i) => '<div><i style="height:' + Math.round(n / mx * 80) + 'px;background:' + esc(m.color || '#999') + '"><\/i>' + MON[i].slice(0, 3) + '<\/div>').join('') + '<\/div>';
+    if (top.length) html += '<h3>💪 מה הכי עשיתי<\/h3><div class="stk">' + top.map(([k, n]) => '<span>' + esc(k) + ' × ' + n + '<\/span>').join('') + '<\/div>';
+    if (stk.length) html += '<h3>🏷 המדבקות שאספתי<\/h3><div class="stk">' + stk.map(x => '<span>' + x[1] + ' ' + esc(x[2]) + '<\/span>').join('') + '<\/div>';
+    html += '<div class="ft">אנחנו כל כך גאים בך! 💛 אבא ואמא · משפחת אמסלם<\/div><\/div>';
+  });
+  html += '<script>setTimeout(()=>print(),500)<\/script><\/body><\/html>';
+  const x = window.open(''); if (!x) { toast('צריך לאפשר חלונות קופצים'); return; } x.document.write(html); x.document.close();
+}
+
+/* 5 · 💑 פינה זוגית */
+const COUPLE_IDEAS = ['🍝 ארוחה במסעדה שעוד לא ניסינו', '🎬 סרט בקולנוע ופופקורן', '🌅 שקיעה בחוף הים', '☕ בוקר בבית קפה בלי ילדים', '🚶 טיול לילי בעיר', '🍷 ערב יין וגבינות בבית אחרי שהבנות נרדמות', '🎤 הופעה או סטנדאפ', '🧑‍🍳 לבשל ביחד מתכון חדש', '🏨 לילה בצימר', '🎲 ערב משחקי קופסה רק לשנינו', '💆 ספא זוגי', '📸 לעבור על תמונות מהחתונה'];
+const cpl = () => settings.couple || {};
+const cplEvery = () => Math.max(3, Math.min(60, +cpl().every || 14));
+const cplNext = () => cpl().last ? addDays(cpl().last, cplEvery()) : today();
+function renderCouple(t0){
+  const box = $('coupleCard'); if (!box) return; box.textContent = '';
+  if ((view !== 'list' && view !== 'month') || kidsMode || (alertRole !== 'me' && alertRole !== 'her')) { box.hidden = true; return; }
+  let open = false; try { open = localStorage.getItem('amsalem-couple') === '1'; } catch(e){}
+  const c = cpl(), nx = cplNext(), due = nx <= t0, bucket = Array.isArray(c.bucket) ? c.bucket : [];
+  const hb = K4b('', () => { try { localStorage.setItem('amsalem-couple', open ? '0' : '1'); } catch(e){} render(); }, 'cph2'); hb.append(K4('b', '', '💑 הפינה הזוגית'), K4('span', due ? 'due' : '', (due ? '⏰ הגיע הזמן לערב זוגי!' : 'הערב הבא: עד ' + fmt(nx)) + ' ' + (open ? '▴' : '▾'))); box.append(hb); box.hidden = false;
+  if (!open) return;
+  const r = K4('div', 'nrow');
+  r.append(K4b('✓ יצאנו!', () => { saveSettings({couple: {...cpl(), last: today()}}); confetti(); toast('💑 איזה כיף! הבא בעוד ' + cplEvery() + ' ימים'); render(); }));
+  r.append(K4b('📅 לקבוע ערב', () => editPop('💑 ערב זוגי', [{label: 'מה עושים?', value: (c.idea || COUPLE_IDEAS[0]).replace(/^\S+\s/, ''), max: 60}, {label: 'תאריך', type: 'date', value: addDays(today(), 3)}, {label: 'שעה', value: '20:30', max: 5}], async ([t, d, tm]) => { if (!okDate(d)) return false; const id = await addTask({title: '💑 ' + String(t || 'ערב זוגי').trim(), who: 'both', due: d, time: /^\d{1,2}:\d{2}$/.test(String(tm).trim()) ? String(tm).trim() : '', ev: true}); if (id) toast('💑 נקבע ביומן של שניכם'); return !!id; }), 'ghost'));
+  box.append(r);
+  const idea = c.idea || COUPLE_IDEAS[nHash(today()) % COUPLE_IDEAS.length];
+  const ir = K4('div', 'cpi'); ir.append(K4('span', '', '💡 רעיון: ' + idea), K4b('🔄', () => { const o = COUPLE_IDEAS.filter(x => x !== idea); saveSettings({couple: {...cpl(), idea: o[Math.floor(Math.random() * o.length)]}}); render(); }, 'k5l')); box.append(ir);
+  box.append(K4('b', 'cpb', '📝 דברים שרצינו לעשות ביחד'));
+  bucket.forEach((x, i) => { const row = K4('div', 'cpr' + (x.done ? ' done' : '')); const ck = K4b(x.done ? '✅' : '◯', () => { const b2 = [...bucket]; b2[i] = {...x, done: !x.done, at: Date.now()}; saveSettings({couple: {...cpl(), bucket: b2}}); if (!x.done) confetti(); render(); }, 'k5l'); row.append(ck, K4('span', '', x.t), K4b('✕', () => { saveSettings({couple: {...cpl(), bucket: bucket.filter((_, j) => j !== i)}}); render(); }, 'kevx')); box.append(row); });
+  box.append(K4b('+ להוסיף לרשימה', () => editPop('📝 משהו שרוצים לעשות ביחד', [{label: 'מה?', value: '', max: 60}], ([v]) => { if (!String(v).trim()) return false; saveSettings({couple: {...cpl(), bucket: [...bucket, {t: String(v).trim().slice(0, 60), done: false}].slice(-30)}}); render(); return true; }), 'ghost'));
+  box.append(K4b('⚙️ כל כמה ימים ערב זוגי: ' + cplEvery(), () => editPop('כל כמה ימים?', [{label: 'ימים', type: 'number', value: cplEvery()}], ([v]) => { const n = Math.round(+v); if (!(n >= 3 && n <= 60)) return false; saveSettings({couple: {...cpl(), every: n}}); render(); return true; }), 'ghost'));
+}
+setInterval(() => { try { if ((alertRole === 'me' || alertRole === 'her') && !kidsMode && nSetOk && cplNext() <= today() && new Date().getHours() >= 10) popAlert('cpl|' + cplNext(), '💑', 'הגיע הזמן לערב זוגי!', 'רעיון: ' + (cpl().idea || COUPLE_IDEAS[nHash(today()) % COUPLE_IDEAS.length])); } catch(e){} }, 120000);
+
+/* 8 · 💾 גיבוי שבועי */
+function backupData(){
+  const clean = t => { const x = {...t}; delete x.photo; return x; };
+  return {v: 1, at: new Date().toISOString(), settings: {...settings, signature: settings.signature ? '(חתימה)' : ''}, tasks: tasks.map(clean), dates: typeof dates !== 'undefined' ? dates : [], rewards, expenses: typeof expenses !== 'undefined' ? expenses : [], info: typeof infos !== 'undefined' ? infos : [], docs: (typeof docs !== 'undefined' ? docs : []).map(d => ({...d, data: undefined})), menu: typeof menu !== 'undefined' ? menu : {}, kidev: kevData, reading: readData, daily: dailyData, stickers: stkData, routine: rtnData};
+}
+function backupDownload(){
+  const j = JSON.stringify(backupData(), null, 1), b = new Blob([j], {type: 'application/json'}), a = document.createElement('a');
+  a.href = URL.createObjectURL(b); a.download = 'amsalem-backup-' + today() + '.json'; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast('💾 קובץ הגיבוי ירד לטלפון');
+}
+async function backupWeekly(force){
+  if (!db || !starBoss() || kidsMode || !nSetOk) return;
+  if (!force && Date.now() - (+settings.backupAt || 0) < 7 * 864e5) return;
+  const j = JSON.stringify(backupData()); if (j.length > 900000) { setNow({backupAt: Date.now()}); return; }
+  const id = today(); try { await db.collection('backups').doc(id).set({at: Date.now(), size: j.length, data: j}); } catch(e){ return; }
+  const old = (Array.isArray(settings.backups) ? settings.backups : []).filter(x => x !== id), keep = [...old, id].slice(-4);
+  old.filter(x => !keep.includes(x)).forEach(x => { try { db.collection('backups').doc(x).delete(); } catch(e){} });
+  setNow({backupAt: Date.now(), backups: keep}); if (force) toast('💾 גיבוי נשמר');
+}
+setTimeout(() => { try { backupWeekly(); } catch(e){} }, 20000); setInterval(() => { try { backupWeekly(); } catch(e){} }, 36e5);
+document.addEventListener('click', e => { if (e.target && e.target.id === 'bkBtn') { backupDownload(); backupWeekly(true); } });
 
 function renderBudget(){
   try { renderBills(); } catch(e){}
