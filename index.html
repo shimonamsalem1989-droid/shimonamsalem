@@ -1318,6 +1318,7 @@ border:3px solid color-mix(in srgb,var(--md) 75%,#000);box-shadow:0 6px 14px rgb
 .wkk{border-inline-start:5px solid var(--mc);padding-inline-start:8px;display:grid;gap:3px}.wkn{color:var(--mc);font-size:14.5px}
 .wki{display:grid;grid-template-columns:44px 1fr;gap:6px;font-size:14.5px;align-items:baseline}.wki em{font-style:normal;font-weight:800;color:#475569;font-size:13px}.wki.done span{color:#94a3b8;text-decoration:line-through}.wki.ride span{color:#7c2d12;font-weight:600}.wki.ev span,.wki.hl span{color:#9d174d;font-weight:600}.wki.pack span{color:#64748b;font-size:13.5px}
 .wkfree{color:#64748b}
+.inbc{background:linear-gradient(135deg,#ecfeff,#f0f9ff);border:2px solid #67e8f9;border-radius:18px;padding:12px;margin:10px 0;display:grid;gap:8px}.inbh{font:800 16px Heebo,sans-serif;color:#155e75}.inbr{background:#fff;border-radius:14px;padding:10px;display:grid;gap:8px;box-shadow:0 1px 3px #0001}.inbt{display:grid;gap:2px}.inbt b{font:700 15px Heebo,sans-serif;color:#0f172a}.inbt small{color:var(--mute)}.inbt em{font-style:normal;font-size:13px;color:#0e7490}.inbb{display:flex;gap:8px}.inbb button{flex:1;min-height:40px}.inbm{color:var(--mute);text-align:center}.inbclr{justify-self:center}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><button type="button" class="modebtn" id="modeBtn" aria-label="מעבר למצב לילה">🌙</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -1379,6 +1380,7 @@ border:3px solid color-mix(in srgb,var(--md) 75%,#000);box-shadow:0 6px 14px rgb
   <div class="instcard" id="instCard" hidden></div>
   <div class="herstars" id="herStars" hidden></div>
   <div class="couple" id="coupleCard" hidden></div>
+  <div class="inbc" id="inbCard" hidden></div>
   <div class="pollc" id="pollCard" hidden></div>
   <p class="swhint" id="swHint" hidden>👆 טיפ: מחליקים משימה ימינה ✓ בוצע, שמאלה ⏰ לדחות (הערב, מחר, סוף השבוע…). נגיעה פותחת לעריכה.</p>
   <div class="calbar" id="calbar" hidden><button type="button" id="calBtn" aria-pressed="false">סנכרון עם יומן Google</button><span id="calst"></span></div>
@@ -2023,7 +2025,7 @@ function render(){
   document.querySelectorAll('[data-p]').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === person));
   document.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === view));
   $('swHint').style.display = (view === 'list' || view === 'month') ? '' : 'none'; $('instBar').style.display = (view === 'list' || view === 'month') ? '' : 'none'; if (view !== 'settings' && view !== 'list' && view !== 'month') $('instCard').hidden = true;
-  $('lateBar').hidden = true; $('kidsCard').hidden = true; $('herStars').hidden = true; $('coupleCard').hidden = true; $('pollCard').hidden = true; $('starWorld').hidden = true; $('shabCard').hidden = true; $('stepCard').hidden = true; $('datesCard').hidden = true; $('nextCard').hidden = true; $('closeDay').hidden = true; $('top3').hidden = true; $('planBar').hidden = true; if (view !== 'list' && view !== 'month') $('planCard').hidden = true;
+  $('lateBar').hidden = true; $('kidsCard').hidden = true; $('herStars').hidden = true; $('coupleCard').hidden = true; $('pollCard').hidden = true; $('inbCard').hidden = true; $('starWorld').hidden = true; $('shabCard').hidden = true; $('stepCard').hidden = true; $('datesCard').hidden = true; $('nextCard').hidden = true; $('closeDay').hidden = true; $('top3').hidden = true; $('planBar').hidden = true; if (view !== 'list' && view !== 'month') $('planCard').hidden = true;
   document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === view));
   $('tplBar').hidden = view !== 'month'; renderCatBar();
   if (lockNeeded()) setTimeout(() => lockScreen(() => render()), 0);
@@ -2037,7 +2039,7 @@ function render(){
   $('shop').hidden = view !== 'shop'; $('calbar').style.display = view === 'shop' ? 'none' : '';
   if (view === 'shop') { renderMenu(); showReceiptUi(); $('month').hidden = true; $('list').hidden = true; $('empty').hidden = true; $('doneBox').hidden = true; renderShop(); updateWa(); return; }
   { const und = tasks.filter(t => !t.done && !t.due && !kidT(t)); $('planBar').hidden = !und.length || !(view === 'list' || view === 'month'); $('planInfo').textContent = und.length ? (und.length === 1 ? 'משימה אחת בלי תאריך' : und.length + ' משימות בלי תאריך') : ''; }
-  renderTop3(tasks.filter(t => !t.done && mine(t)), t0); renderNext(tasks.filter(t => !t.done && mine(t)), t0); renderClose(tasks.filter(t => !t.done && mine(t) && t.due === t0), t0); renderKids(t0); renderHerStars(t0); renderCouple(t0); try { renderPoll(); } catch(e){} renderShab(t0); renderSteps(t0); autoClose(t0);
+  renderTop3(tasks.filter(t => !t.done && mine(t)), t0); renderNext(tasks.filter(t => !t.done && mine(t)), t0); renderClose(tasks.filter(t => !t.done && mine(t) && t.due === t0), t0); renderKids(t0); renderHerStars(t0); renderCouple(t0); try { renderPoll(); } catch(e){} try { renderInb(); } catch(e){} renderShab(t0); renderSteps(t0); autoClose(t0);
   renderLate(tasks.filter(t => !t.done && mine(t) && t.due && t.due < t0), t0);
   const isM = view === 'month';
   $('month').hidden = !isM; $('list').hidden = false;
@@ -5391,6 +5393,49 @@ function weekPrint(list, days){
   const x = window.open(''); if (!x) { toast('צריך לאפשר חלונות קופצים'); return; } x.document.write(h); x.document.close();
 }
 
+
+/* ---- inbox-done: 📥 משימות שClaude מצא במייל ובשיחות ---- */
+let inbData = [];
+const IB = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const inbNew = () => inbData.filter(x => x.st === 'new').sort((a, b) => (b.at || 0) - (a.at || 0));
+function inbAdd(x){
+  const nm = {me: settings.meName || 'שמעון', her: settings.herName || 'שירן'};
+  editPop('להוסיף כמשימה', [
+    {label: 'משימה', value: x.title || '', max: 200},
+    {label: 'תאריך', type: 'date', value: x.due || ''},
+    {label: 'שעה', type: 'time', value: x.time || ''},
+    {label: 'של מי', type: 'select', value: x.who || 'me', options: [['me', nm.me], ['her', nm.her], ['both', 'שניכם']]},
+    {label: 'הערה', value: x.note || '', max: 300},
+    {label: '⭐ חשוב', type: 'check', value: !!x.star}
+  ], async ([t, d, tm, who, n, st]) => {
+    if (!t) return false;
+    const id = await addTask({title: t, due: d, time: tm, who, note: n, star: st});
+    if (!id) return false;
+    try { await db.collection('inbox').doc(x.id).update({st: 'ok', task: id, doneAt: Date.now()}); } catch(e){}
+    toast('✅ נוספה משימה'); return true;
+  });
+}
+async function inbNo(x){ try { await db.collection('inbox').doc(x.id).update({st: 'no', doneAt: Date.now()}); } catch(e){ return; } toast('✖ לא נוסף', () => db.collection('inbox').doc(x.id).update({st: 'new'})); }
+function renderInb(){
+  const box = $('inbCard'); if (!box) return; box.textContent = '';
+  const l = inbNew();
+  if (!l.length || (view !== 'list' && view !== 'month') || kidsMode || alertRole !== 'me') { box.hidden = true; return; }
+  box.hidden = false;
+  box.append(IB('b', 'inbh', '📥 מצאתי ' + (l.length === 1 ? 'משימה אפשרית אחת' : l.length + ' משימות אפשריות') + ' · להוסיף?'));
+  l.slice(0, 6).forEach(x => {
+    const r = IB('div', 'inbr');
+    const tx = IB('div', 'inbt');
+    tx.append(IB('b', '', (x.src === 'call' ? '📞 ' : '📧 ') + (x.title || '')));
+    const meta = [x.from, x.due ? (x.due === today() ? 'היום' : x.due === addDays(today(), 1) ? 'מחר' : fmt(x.due)) + (x.time ? ' · ' + x.time : '') : ''].filter(Boolean).join(' · ');
+    if (meta) tx.append(IB('small', '', meta));
+    if (x.why) tx.append(IB('em', '', x.why));
+    const bt = IB('div', 'inbb'); bt.append(K4b('➕ להוסיף', () => inbAdd(x), 'ok'), K4b('✖ לא צריך', () => inbNo(x), 'ghost'));
+    r.append(tx, bt); box.append(r);
+  });
+  if (l.length > 6) box.append(IB('small', 'inbm', 'ועוד ' + (l.length - 6) + '…'));
+  if (l.length > 1) box.append(K4b('✖ לנקות הכל', async () => { if (!confirm('לסמן את כל ההצעות כ"לא צריך"?')) return; for (const x of l) { try { await db.collection('inbox').doc(x.id).update({st: 'no', doneAt: Date.now()}); } catch(e){} } }, 'ghost inbclr'));
+}
+
 function renderBudget(){
   try { renderBills(); } catch(e){}
   if (!bCur) { const n = new Date(); bCur = {y: n.getFullYear(), m: n.getMonth()}; }
@@ -5460,6 +5505,7 @@ const timer = setTimeout(() => status('החיבור לוקח זמן… ודאו 
   db.collection('recipes').onSnapshot(sn => { recData = sn.docs.map(d => ({id: d.id, ...d.data()})); const r = $('recScr'); if (r && r.__draw) r.__draw(); }, () => {});
   db.collection('books').onSnapshot(sn => { bookData = sn.docs.map(d => ({id: d.id, ...d.data()})); if (view === 'kids' || kidsMode) render(); }, () => {});
   db.collection('pollv').onSnapshot(sn => { pollV = sn.docs.map(d => ({id: d.id, ...d.data()})); render(); }, () => {});
+  db.collection('inbox').onSnapshot(sn => { inbData = sn.docs.map(d => ({id: d.id, ...d.data()})); render(); }, () => {});
   db.collection('rewards').onSnapshot(sn => { rewards = sn.docs.map(d => ({id: d.id, ...d.data()})); render(); }, () => {});
   db.collection('docs').onSnapshot(sn => { docs = sn.docs.map(d => ({id: d.id, ...d.data()})); if (view === 'info') renderDocs(); }, () => {});
   db.collection('info').onSnapshot(sn => { infos = sn.docs.map(d => ({id: d.id, ...d.data()})); if (view === 'info') renderInfo(); }, () => {});
