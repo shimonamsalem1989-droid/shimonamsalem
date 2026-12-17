@@ -1308,6 +1308,16 @@ border:3px solid color-mix(in srgb,var(--md) 75%,#000);box-shadow:0 6px 14px rgb
 .morn{background:linear-gradient(170deg,#fde68a,#fdba74 45%,#f9a8d4)!important}.morn .wb{color:#1f2a44}.mwx{background:rgba(255,255,255,.85);border-radius:16px;padding:10px 14px;display:grid;gap:4px;font-size:16px;color:#1f2a44}.mwx b{font-size:20px}
 .mwl{display:grid;gap:6px;margin:8px 0}.mwl div{background:rgba(255,255,255,.75);border-radius:12px;padding:8px 12px;text-align:right;color:#1f2a44;font-size:15.5px}
 :root.night .pollc,:root.night .pollo{background:#141e36;color:#eef1f8;border-color:#334155}:root.night .trip{background:#0f2a33;border-color:#155e75}
+
+.kwkb{display:block;width:100%;min-height:48px;border-radius:999px;border:0;background:var(--mc,#7c3aed);color:#fff;font:800 16px Heebo,sans-serif;margin:8px 0;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.wkbox{background:#fdf4ff;border-color:#f5d0fe}.wkbox .nrow{flex-wrap:wrap}.wkbox .nrow button{min-height:42px;border-style:solid}
+.wkscr .wb{max-width:620px;width:100%}.wknav{align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:6px}.wknav span{font-weight:700;font-size:14px;white-space:nowrap}.wknav button{min-height:40px!important;padding:0 12px!important;font-size:13.5px!important;margin:0!important;width:auto!important}
+.wktabs{flex-wrap:wrap;justify-content:center;gap:6px}.wktabs button{min-height:38px!important;margin:0!important;font-size:14px!important;width:auto!important;padding:0 14px!important;border:2px solid var(--mc)!important}.wktabs button.on{background:var(--mc)!important;color:#fff!important}
+.wkday{background:rgba(255,255,255,.95);color:#1f2a44;border-radius:16px;padding:10px 12px;margin:8px 0;text-align:right;display:grid;gap:6px}.wkday.tod{box-shadow:0 0 0 3px #fbbf24}.wkday.shab{background:#f1f5f9}
+.wkdh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px dashed #e2e8f0;padding-bottom:4px}.wkdh b{font-size:16.5px}.wkdh span{font-size:12.5px;color:#64748b}
+.wkk{border-inline-start:5px solid var(--mc);padding-inline-start:8px;display:grid;gap:3px}.wkn{color:var(--mc);font-size:14.5px}
+.wki{display:grid;grid-template-columns:44px 1fr;gap:6px;font-size:14.5px;align-items:baseline}.wki em{font-style:normal;font-weight:800;color:#475569;font-size:13px}.wki.done span{color:#94a3b8;text-decoration:line-through}.wki.ride span{color:#7c2d12;font-weight:600}.wki.ev span,.wki.hl span{color:#9d174d;font-weight:600}.wki.pack span{color:#64748b;font-size:13.5px}
+.wkfree{color:#64748b}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><button type="button" class="modebtn" id="modeBtn" aria-label="מעבר למצב לילה">🌙</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -3358,7 +3368,7 @@ function renderKids(t0){
   hb.append(hb1, hb2); hb.onclick = () => { try { localStorage.setItem('amsalem-kids', open ? '0' : '1'); } catch(e){} render(); };
   box.append(hb); box.hidden = false;
   if (!open) return;
-  { const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'kmbtn'; mb.textContent = '🧒 מעבר למצב ילדים'; mb.onclick = () => setKidsMode(true); box.append(mb); const fsb = document.createElement('button'); fsb.type = 'button'; fsb.className = 'kmbtn'; fsb.textContent = '📺 מסך משפחתי'; fsb.onclick = famScreen; box.append(fsb); box.append(dutyBox(), schoolBox(), healthBox(), xFold('clean', '🧹 לוח ניקיון שבועי', cleanBox), xFold('rides', '🚗 הסעות וחוגים', ridesBox), xFold('pocket', '💰 דמי כיס', pocketBox), xFold('aim', '🎯 יעדים אישיים', aimBox), xFold('poll', '🗳 סקר משפחתי', pollBox), xFold('lock', '🔐 שעות מנוחה ובוקר טוב', lockBox)); }
+  { const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'kmbtn'; mb.textContent = '🧒 מעבר למצב ילדים'; mb.onclick = () => setKidsMode(true); box.append(mb); const fsb = document.createElement('button'); fsb.type = 'button'; fsb.className = 'kmbtn'; fsb.textContent = '📺 מסך משפחתי'; fsb.onclick = famScreen; box.append(fsb); box.append(weekBox(), dutyBox(), schoolBox(), healthBox(), xFold('clean', '🧹 לוח ניקיון שבועי', cleanBox), xFold('rides', '🚗 הסעות וחוגים', ridesBox), xFold('pocket', '💰 דמי כיס', pocketBox), xFold('aim', '🎯 יעדים אישיים', aimBox), xFold('poll', '🗳 סקר משפחתי', pollBox), xFold('lock', '🔐 שעות מנוחה ובוקר טוב', lockBox)); }
   drawRewardReqs(box, parent); kidIdeasBoss(box); kidLeaderBanner(box);
   if (pend.length && !parent) { const pn = document.createElement('p'); pn.className = 'pendnote'; pn.textContent = '⏳ ' + (pend.length === 1 ? 'מטלה אחת מחכה' : pend.length + ' מטלות מחכות') + ' לאישור של ' + WHO.me + '. הכוכב נכנס רק אחרי האישור.'; box.append(pn); }
   ms.forEach(m => {
@@ -4692,7 +4702,7 @@ function kidDeed(m){ editPop('💝 עשיתי מעשה טוב', [{label: 'מה �
 STK.push(['deed', '💝', 'לב זהב', m => tasks.filter(t => t.done && t.kidOk && t.who === m.id && t.deed).length >= 3], ['read', '📚', 'תולעת ספרים', m => readData.filter(r => r.kid === m.id).reduce((a, r) => a + (+r.min || 0), 0) >= 100], ['riddle', '🧩', 'אלופת החידות', m => tasks.filter(t => t.done && t.kidOk && t.who === m.id && t.riddle).length >= 5], ['grat', '🙏', 'לב מודה', m => dailyData.filter(x => x.kid === m.id && x.grat).length >= 5], ['wish', '🎯', 'החלום התגשם', m => kidCpUsed().some(x => x.kid === m.id && x.wish && x.st === 'ok')]);
 
 /* בעולם של הבת */
-function kidMore(card, m){ kidTripBan(card, m); kidRides(card, m); kidSchool(card, m); kidPoll(card, m); kidAim(card, m); kidBooks(card, m); kidPocket(card, m); kidScreen(card, m); kidNight(card, m); kidMood(card, m); kidChallenge(card, m); kidRiddle(card, m); kidWish(card, m); kidRead(card, m); kidCal(card, m); kidGrat(card, m); }
+function kidMore(card, m){ card.append(K4b('📅 הלו״ז שלי לשבוע', () => weekPop(m.id), 'kwkb')); kidTripBan(card, m); kidRides(card, m); kidSchool(card, m); kidPoll(card, m); kidAim(card, m); kidBooks(card, m); kidPocket(card, m); kidScreen(card, m); kidNight(card, m); kidMood(card, m); kidChallenge(card, m); kidRiddle(card, m); kidWish(card, m); kidRead(card, m); kidCal(card, m); kidGrat(card, m); }
 
 /* אצל שמעון */
 function dailyBoss(){
@@ -4712,7 +4722,7 @@ function kidsTools2(){
   const g = K4('div', 'nrow');
   g.append(K4b('🏁 אתגר שבועי ✏️', () => { const c = famCh(); editPop('🏁 האתגר המשפחתי של השבוע', [{label: 'האתגר (ריק = בלי אתגר)', value: c.t, max: 60}, {label: 'כמה ימים בשבוע צריך?', type: 'number', value: c.days}, {label: 'הפרס כשכולן עומדות בו', value: c.prize, max: 40}], ([t, n, pz]) => { saveSettings({famCh: {t: String(t).trim().slice(0, 60), days: Math.max(1, Math.min(7, Math.round(+n) || 5)), prize: String(pz).trim().slice(0, 40)}}); toast('נשמר ✓'); render(); return true; }); }));
   g.append(K4b('📅 להוסיף ליומן של בת', () => kevAdd('')));
-  g.append(K4b('🖨 טבלה למקרר', fridgePrint), K4b('👵 קישור לסבא וסבתא', grandPop), K4b('🗓 ישיבת משפחה', meetPop), K4b('🎊 סיכום שנה', () => yearPrint(members())), K4b('📸 אלבום רגעים', () => albumPop('')));
+  g.append(K4b('🖨 טבלה למקרר', fridgePrint), K4b('👵 קישור לסבא וסבתא', grandPop), K4b('🗓 ישיבת משפחה', meetPop), K4b('🎊 סיכום שנה', () => yearPrint(members())), K4b('📸 אלבום רגעים', () => albumPop('')), K4b('📅 לו״ז שבועי', () => weekPop('')));
   return g;
 }
 function dailyTick(){
@@ -5333,6 +5343,53 @@ async function mornTick(){
   b.append(X('div', 'wmsg', MORN[nHash(m.id + t0) % MORN.length]), K4b('יאללה, מתחילים! ☀️', () => F.w.remove()));
 }
 setInterval(() => { try { mornTick(); } catch(e){} }, 30000); setTimeout(() => { try { mornTick(); } catch(e){} }, 2500);
+
+
+/* ===== 📅 לו״ז שבועי לכל בת · kidweek-done ===== */
+function weekItems(m, d){
+  const wd = parse(d).getDay(), out = [], add = (time, ic, t, cls) => out.push({time: time || '', ic, t, cls: cls || ''});
+  if (wd <= 5) { const c = schOf(m.id); if ((c.s || [])[wd]) add('08:00', '🏫', c.s[wd], 'sch'); if ((c.p || [])[wd]) add('', '🎒', 'להביא: ' + c.p[wd], 'pack'); }
+  ridesOn(d).filter(r => r.kid === m.id).forEach(r => add(r.time, '🤸', r.t + (r.end ? ' (עד ' + r.end + ')' : '') + (r.to ? ' · ' + drvName(r.to) + ' מסיע' + (r.to === 'her' ? 'ה' : '') : '') + (r.back && r.back !== r.to ? ' · ' + drvName(r.back) + ' מחזיר' + (r.back === 'her' ? 'ה' : '') : ''), 'ride'));
+  kevData.filter(e => e.kid === m.id && e.d === d).forEach(e => add(e.time, e.k || '📅', e.t, 'ev'));
+  hlData.filter(x => x.kid === m.id && x.kind !== 'med' && x.d === d).forEach(x => add(x.time, x.kind === 'vacc' ? '💉' : '🩺', x.t, 'hl'));
+  hlData.filter(x => x.kid === m.id && x.kind === 'med' && (!x.until || x.until >= d) && d >= today()).forEach(x => add('', '💊', x.t + ' · כל ' + x.every + ' שעות', 'hl'));
+  rooms().forEach((r, i) => { if (+r.wd === wd && cleanWho(i, d) === m.id) add('', '🧹', 'תורנות: ' + r.t.replace(/^[^\p{L}\d]+/u, '').trim(), 'cl'); });
+  tasks.filter(t => t.who === m.id && t.due === d && !t.kidIdea && !/^🧹/.test(t.title || '')).forEach(t => add(t.time, t.done ? '✅' : t.kidDone ? '⏳' : '⭐', t.title, t.done ? 'done' : 'task'));
+  (typeof dates !== 'undefined' ? dates : []).filter(x => dateHits(x, d)).forEach(x => add('', (x.kind || 'יום הולדת') === 'יום הולדת' ? '🎂' : '🎉', x.name + (x.kind && x.kind !== 'יום הולדת' ? ' · ' + x.kind : ''), 'bd'));
+  const tr = trip(); if (tr.name && tr.from && d >= tr.from && d <= tr.to) add('', '🏖', 'חופשה: ' + tr.name + ((tr.plan || {})[d] ? ' · ' + tr.plan[d] : ''), 'trip');
+  return out.sort((a, b) => (a.time || '99') < (b.time || '99') ? -1 : (a.time || '99') > (b.time || '99') ? 1 : 0);
+}
+function weekBox(){
+  const ms = members(), d = K4('div', 'duty wkbox'); if (!ms.length) return d;
+  d.append(K4('b', '', '📅 הלו״ז השבועי של הבנות'), K4('small', '', 'בית ספר, חוגים, מבחנים, תורים, תורנויות ומשימות. כל יום בשבוע במסך אחד.'));
+  const r = K4('div', 'nrow'); ms.forEach(m => { const b = K4b(m.name, () => weekPop(m.id), 'ghost'); b.style.borderColor = m.color; b.style.color = m.color; r.append(b); }); r.append(K4b('👧 כולן', () => weekPop(''), 'ghost')); d.append(r); return d;
+}
+function weekPop(kid, off){
+  off = off || 0; const ms = members(), t0 = today(), ws = addDays(addDays(t0, -parse(t0).getDay()), off * 7), days = Array.from({length: 7}, (_, i) => addDays(ws, i));
+  const list = kid ? ms.filter(m => m.id === kid) : ms, one = list.length === 1 && kid ? list[0] : null;
+  const F = k4Full(one, 'weekScr'); F.w.classList.add('wkscr');
+  F.b.append(K4('div', 'wstar', '📅'), K4('h2', '', one ? 'הלו״ז של ' + one.name : 'הלו״ז של הבנות'));
+  const nav = K4('div', 'nrow wknav'); nav.append(K4b('→ קודם', () => weekPop(kid, off - 1), 'ghost'), K4('span', '', fmt(days[0]) + ' – ' + fmt(days[6]) + (off === 0 ? ' · השבוע' : off === 1 ? ' · שבוע הבא' : '')), K4b('הבא ←', () => weekPop(kid, off + 1), 'ghost')); F.b.append(nav);
+  if (!kidsMode && ms.length > 1) { const tb = K4('div', 'nrow wktabs'); [...ms, {id: '', name: '👧 כולן', color: '#64748b'}].forEach(m => { const b = K4b(m.name, () => weekPop(m.id, off), m.id === (kid || '') ? 'on' : 'ghost'); b.style.setProperty('--mc', m.color); tb.append(b); }); F.b.append(tb); }
+  days.forEach(d => {
+    const wd = parse(d).getDay(), c = K4('div', 'wkday' + (d === t0 ? ' tod' : '') + (wd === 6 ? ' shab' : ''));
+    const h = K4('div', 'wkdh'); h.append(K4('b', '', 'יום ' + DAYN[wd] + (d === t0 ? ' · היום' : '')), K4('span', '', fmt(d) + ' · ' + hebLabel(d))); c.append(h);
+    let any = false;
+    list.forEach(m => { const it = weekItems(m, d); if (!it.length) return; any = true; const g = K4('div', 'wkk'); g.style.setProperty('--mc', m.color); if (!one) g.append(K4('b', 'wkn', m.name));
+      it.forEach(x => { const r = K4('div', 'wki ' + x.cls); r.append(K4('em', '', x.time || ''), K4('span', '', x.ic + ' ' + x.t)); g.append(r); }); c.append(g); });
+    if (!any) c.append(K4('small', 'wkfree', wd === 6 ? '🕯 שבת שלום · יום חופשי' : '😊 יום חופשי'));
+    F.b.append(c);
+  });
+  const g = K4('div', 'nrow'); g.append(K4b('🖨 להדפסה', () => weekPrint(list, days)), K4b('סגירה', () => F.w.remove(), 'ghost')); F.b.append(g);
+  F.w.append(K4b('✕', () => F.w.remove(), 'fsx mtx'));
+}
+function weekPrint(list, days){
+  const esc = x => String(x).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+  let h = '<html dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>לו״ז שבועי<\/title><style>@page{size:A4 landscape;margin:8mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#1f2a44;margin:0}h1{text-align:center;margin:4px 0 10px;font-size:22px}table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{border:1px solid #cbd5e1;padding:5px;vertical-align:top;font-size:12px}th{background:#f1f5f9}td.k{font-weight:bold;font-size:15px;width:80px}div.i{margin:2px 0}div.i b{color:#475569}<\/style><\/head><body><h1>📅 הלו״ז השבועי · ' + fmt(days[0]) + '–' + fmt(days[6]) + '<\/h1><table><tr><th><\/th>' + days.map(d => '<th>' + DAYN[parse(d).getDay()] + '<br>' + fmt(d) + '<\/th>').join('') + '<\/tr>';
+  list.forEach(m => { h += '<tr><td class="k" style="color:' + esc(m.color || '#333') + '">' + esc(m.name) + '<\/td>' + days.map(d => '<td>' + weekItems(m, d).map(x => '<div class="i">' + (x.time ? '<b>' + esc(x.time) + '<\/b> ' : '') + x.ic + ' ' + esc(x.t) + '<\/div>').join('') + '<\/td>').join('') + '<\/tr>'; });
+  h += '<\/table><script>setTimeout(()=>print(),500)<\/script><\/body><\/html>';
+  const x = window.open(''); if (!x) { toast('צריך לאפשר חלונות קופצים'); return; } x.document.write(h); x.document.close();
+}
 
 function renderBudget(){
   try { renderBills(); } catch(e){}
