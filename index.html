@@ -1322,6 +1322,7 @@ border:3px solid color-mix(in srgb,var(--md) 75%,#000);box-shadow:0 6px 14px rgb
 .lt4{background:#fff3e0!important;color:#b45309!important;border:1.5px solid #fdba74!important}
 .dup4 .dp4n{margin:0 0 6px;color:var(--mute)}.dp4r{background:#f8fafc;border-radius:12px;padding:8px 10px;margin:6px 0;display:grid;gap:2px}.dp4r b{font:700 15px Heebo,sans-serif}.dp4r small{color:var(--mute)}.dp4r.dn{background:#ecfdf5}
 .lt4scr{position:fixed;inset:0;z-index:60;background:#fffaf0;overflow:auto;-webkit-overflow-scrolling:touch}.lt4b{max-width:560px;margin:0 auto;padding:16px 16px 40px;display:grid;gap:10px}.lt4h{display:flex;justify-content:space-between;align-items:center}.lt4h h2{margin:0;font:800 22px Heebo,sans-serif;color:#13213f}.lt4x{width:40px;height:40px;border-radius:50%;border:1px solid #e5d9bd;background:#fff;font-size:18px}.lt4s{margin:0;color:var(--mute)}.lt4c{background:#fff;border:1.5px solid #fecaca;border-radius:16px;padding:12px;display:grid;gap:6px;box-shadow:0 2px 6px #0000000d}.lt4c b{font:700 17px Heebo,sans-serif;color:#13213f}.lt4c small{color:#c43d2f}.lt4hint{font-style:normal;font-size:13px;background:#ecfdf5;color:#047857;border-radius:10px;padding:6px 8px}.lt4a{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.lt4a button{grid-column:span 2}.lt4a button:nth-child(n+4){grid-column:span 3}.lt4a .lt4del{grid-column:span 6}.lt4a button{min-height:42px;border-radius:12px;border:1px solid #e5d9bd;background:#fff;font:700 14px Heebo,sans-serif;color:#13213f}.lt4a button.ok{background:#16a34a;color:#fff;border-color:#16a34a}.lt4a .lt4del{color:#c43d2f}.lt4ok{text-align:center;font:800 26px Heebo,sans-serif;padding:40px 0;color:#13213f}.lt4u{justify-self:center}
+.b4ask .b4t{margin:0 0 8px;color:var(--mute);font-size:15px}.b4o{display:grid;gap:8px;margin-bottom:8px}.b4o button{min-height:48px;font-size:17px}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><button type="button" class="modebtn" id="modeBtn" aria-label="מעבר למצב לילה">🌙</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -2065,7 +2066,7 @@ function toast(msg, undo){
 }
 $('toastUndo').onclick = async () => { const f = undoFn; undoFn = null; $('toast').hidden = true; if (f) { try { await f(); } catch(e){ status('הביטול נכשל'); } } };
 function status(msg){ $('st').textContent = msg || ''; }
-async function write(id, patch){ if (!db) return status('אין חיבור לשמירה'); try { await db.collection('tasks').doc(id).update(patch); } catch(e){ status('השמירה נכשלה'); } }
+async function write(id, patch){ try { brainLearn(id, patch); } catch(e){} if (!db) return status('אין חיבור לשמירה'); try { await db.collection('tasks').doc(id).update(patch); } catch(e){ status('השמירה נכשלה'); } }
 async function addTask(s){
   if (!db) { status('אין חיבור לשמירה. נסו לרענן את הדף.'); return null; }
   const row = {...(typeof s.ev === 'boolean' ? {ev: s.ev} : {}), place: s.place || '', steps: cleanSteps(s.steps), star: !!s.star, remind: s.remind || '', rotate: !!(s.rotate && s.repeat), title: s.title.trim().slice(0,200), who: s.who || 'both', due: s.due || '', time: s.time || '', repeat: s.repeat || '', note: s.note || '', done: false, created: Date.now(), doneAt: null, by: (alertRole === 'her' || alertRole === 'me' ? alertRole : speaker), ...(s.bill ? {bill: true, amount: +s.amount || 0} : {}), ...(TCATS[s.cat] ? {cat: s.cat} : {}), ...(+s.mins > 0 ? {mins: Math.min(600, Math.round(+s.mins))} : {})};
@@ -2110,7 +2111,7 @@ $('sayForm').addEventListener('submit', async e => {
   try {
     const res = cleanBrain(await sampler.json(brainPrompt(text, spoken), {modelTier:'default', cache:false}), new Map(tasks.map(t => [t.id, t])));
     const understood = [], undos = []; let nAdd = 0, nChg = 0, nShop = 0, nExp = 0, nInfo = 0;
-    for (const s of res.add) { if (chip.due) s.due = chip.due; if (chip.who) s.who = chip.who; s.title = cleanCmd(s.title) || s.title; s.time = fixHour(s.time, text); if (!(await dupOk(s))) continue; const id = await addTask(s); if (id) understood.push([id, s]); if (id) { nAdd++; undos.push(() => del(id)); } }
+    for (const s of res.add) { if (chip.due) s.due = chip.due; if (chip.who) s.who = chip.who; s.title = cleanCmd(s.title) || s.title; s.time = fixHour(s.time, text); if (!(await dupOk(s))) continue; const id = await addTask(s); if (id) { understood.push([id, s]); brainMark(id, s, text); } if (id) { nAdd++; undos.push(() => del(id)); } }
     for (const op of res.ops) {
       const t = tasks.find(x => x.id === op.id); if (!t) continue; nChg++;
       if (op.kind === 'remove') { const u = await removeTask(t); if (u) undos.push(u); continue; }
@@ -2125,11 +2126,12 @@ $('sayForm').addEventListener('submit', async e => {
     if (res.menu.length && db) { const old = {...menu}; const nm = {...menu}; res.menu.forEach(x => nm[x.date] = x.dish); try { await db.doc('menu/current').set(nm); nShop++; undos.push(() => db.doc('menu/current').set(old)); } catch(e){} }
     for (const x of res.dates) { const id = await addDate(x); if (id) { nChg++; undos.push(() => db.collection('dates').doc(id).delete()); } }
     for (const x of res.expense) { const id = await addExpense(x); if (id) { nExp++; undos.push(() => db.collection('expenses').doc(id).delete()); } }
+    if (res.ask) { const s = await brainAsk(res.ask, spoken); if (s && await dupOk(s)) { const id = await addTask(s); if (id) { understood.push([id, s]); nAdd++; undos.push(() => del(id)); brainMark(id, s, text); } } }
     if (res.reply) { $('reply').textContent = res.reply; $('reply').hidden = false; }
     const parts = []; if (nAdd) parts.push(nAdd === 1 ? 'נוספה משימה' : 'נוספו ' + nAdd + ' משימות'); if (nChg) parts.push(nChg === 1 ? 'עודכנה משימה' : 'עודכנו ' + nChg); if (nShop) parts.push('רשימת הקניות עודכנה'); if (nInfo) parts.push('נשמר בלוח המידע'); if (nExp) parts.push(nExp === 1 ? 'נרשמה הוצאה' : 'נרשמו ' + nExp + ' הוצאות');
     showHeard(understood);
     if (parts.length) toast(parts.join(' · '), async () => { for (const u of undos.reverse()) await u(); });
-    else if (!res.reply) { const id = await addTask({title: text}); if (id) toast('נוסף ✓', () => del(id)); }
+    else if (!res.reply && !res.ask) { const id = await addTask({title: text}); if (id) toast('נוסף ✓', () => del(id)); }
     $('t').value = ''; note(''); micMode(''); resetChips();
     if (spoken) speakBack(res.reply || (parts.length ? parts.join(', ') + '.' : 'הוספתי את זה לרשימה.'));
   } catch(err){
@@ -2181,6 +2183,7 @@ function cleanBrain(o, byId){
     if (Object.keys(patch).length) out.ops.push({kind:'update', id: t.id, patch});
   }
   for (const id of Array.isArray(o.remove) ? o.remove : []) if (byId.has(id) && !out.ops.some(x => x.kind === 'remove' && x.id === id)) out.ops.push({kind:'remove', id});
+  out.ask = brainAskClean(o.ask);
   out.docs = (Array.isArray(o.docs) ? o.docs : []).filter(x => x && String(x.title || '').trim() && okDate(x.expiry)).slice(0, 5);
   out.info = (Array.isArray(o.info) ? o.info : []).filter(x => x && String(x.title || '').trim() && String(x.value || '').trim()).slice(0, 10);
   out.menu = (Array.isArray(o.menu) ? o.menu : []).filter(x => x && okDate(x.date) && String(x.dish || '').trim()).slice(0, 14).map(x => ({date: x.date, dish: String(x.dish).trim().slice(0, 80)}));
@@ -2207,8 +2210,9 @@ function brainPrompt(text, spoken){
     'לוח המידע המשפחתי (JSON): ' + JSON.stringify(infos.map(x => ({title: x.title, value: x.value}))) + '\n' +
     'לשאלה על פרט שמור (טלפון, סיסמה, מידה) ענה ב-reply לפי לוח המידע. בקשה לשמור פרט קבוע ("תשמור ש...", "מספר הנעליים של...") נכנסת ל-info, עם cat אחד מ: ' + ICATS.join(', ') + '.\n' +
     'מחירים שמורים מחשבוניות (JSON): ' + JSON.stringify(Object.values(prices).slice(0, 60).map(p => ({name: p.name, last: p.last, store: p.store}))) + '\n' +
+    brainExtra() +
     'רשימת הקניות הפתוחה (JSON): ' + JSON.stringify(shopItems.filter(x => !x.done).map(x => ({id: x.id, name: x.name}))) + '\n\n' +
-    'החזר רק אובייקט JSON:\n{"reply":"","add":[{"title","who","due","time","repeat"}],"update":[{"id", ושדות לשינוי מתוך "done":true,"title","who","due","time","repeat"}],"remove":["id"],"shop":["מוצר"],"shopDone":["id של פריט קנייה"],"expense":[{"amount":0,"cat":"","note":"","who":"","date":""}],"menu":[{"date":"YYYY-MM-DD","dish":""}],"dates":[{"name":"","kind":"יום הולדת|יום נישואין|אזכרה|אחר","date":"YYYY-MM-DD","hebrew":false}],"info":[{"title":"","value":"","cat":""}],"docs":[{"title":"","kind":"","expiry":"YYYY-MM-DD","who":""}]}\nבמשימה חדשה אפשר גם "note": פרטים נוספים שנאמרו (כתובת, טלפון, מספר הזמנה).\n' +
+    'החזר רק אובייקט JSON:\n{"reply":"","ask":null,"add":[{"title","who","due","time","repeat"}],"update":[{"id", ושדות לשינוי מתוך "done":true,"title","who","due","time","repeat"}],"remove":["id"],"shop":["מוצר"],"shopDone":["id של פריט קנייה"],"expense":[{"amount":0,"cat":"","note":"","who":"","date":""}],"menu":[{"date":"YYYY-MM-DD","dish":""}],"dates":[{"name":"","kind":"יום הולדת|יום נישואין|אזכרה|אחר","date":"YYYY-MM-DD","hebrew":false}],"info":[{"title":"","value":"","cat":""}],"docs":[{"title":"","kind":"","expiry":"YYYY-MM-DD","who":""}]}\nבמשימה חדשה אפשר גם "note": פרטים נוספים שנאמרו (כתובת, טלפון, מספר הזמנה).\n' +
     'מי שכותב או מדבר עכשיו: ' + WHO[speaker] + '. "אני", "לי", "שלי" = ' + speaker + '. שם בן או בת הזוג, "את" או "אתה" = השני. "אנחנו", "ביחד" = both.\n' +
     (members().length ? 'בני משפחה נוספים (who = ה-id): ' + members().map(x => x.name + ' = ' + x.id).join(', ') + '.\n' : '') +
     'remind (לא חובה): דקות לתזכורת לפני משימה עם שעה, אם התבקשה ("תזכיר לי שעה לפני" = 60, "שעה וחצי לפני" = 90, "חצי שעה לפני" = 30, "יום לפני" = 1440). כמה תזכורות = מופרדות בפסיק ("יום לפני וחצי שעה לפני" = "1440,30"). rotate=true למשימה קבועה בתורות ("כל שבוע בתורות").\n' +
@@ -2611,7 +2615,7 @@ function editPop(title, fields, onSave, onDelete){
   w.append(f); document.body.append(w); setTimeout(() => ins[0] && ins[0].focus(), 60);
 }
 function edBtn(label, fn){ const b = document.createElement('button'); b.type = 'button'; b.className = 'edx'; b.textContent = '✏️'; b.title = 'עריכה'; b.setAttribute('aria-label', 'עריכה: ' + label); b.onclick = e => { e.stopPropagation(); e.preventDefault(); fn(); }; return b; }
-async function upd(col, id, patch){ if (!db) return false; try { await db.collection(col).doc(id).update(patch); toast('נשמר ✓'); return true; } catch(e){ status('השמירה נכשלה'); return false; } }
+async function upd(col, id, patch){ if (col === 'tasks') { try { brainLearn(id, patch); } catch(e){} } if (!db) return false; try { await db.collection(col).doc(id).update(patch); toast('נשמר ✓'); return true; } catch(e){ status('השמירה נכשלה'); return false; } }
 
 /* ---- 🕯 הכנות לשבת ---- */
 const SHAB_DEF = ['🫖 להדליק את המיחם', '🔥 להדליק את הפלטה', '🕯 להכין נרות', '⏰ לכוון שעון שבת', '🚿 מקלחות לבנות', '📱 להטעין טלפונים', '🍷 יין לקידוש וחלות', '🧻 נייר טואלט חתוך'];
@@ -5554,6 +5558,76 @@ function latePop(){
     if (undos.length) b.append(T4b('↩ לבטל את הפעולה האחרונה', async () => { const u = undos.pop(); if (u) { await u(); gone.clear(); setTimeout(draw, 400); } }, 'ghost lt4u'));
   }
   draw();
+}
+
+
+/* ---- brain4-done: זיכרון, הכרת המשפחה, למידה מתיקונים, שאלה כשלא בטוח ---- */
+const B4 = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const B4K = 'amsalem-aiorig';
+const b4get = () => { try { return JSON.parse(localStorage.getItem(B4K) || '{}') || {}; } catch(e){ return {}; } };
+const b4set = o => { try { localStorage.setItem(B4K, JSON.stringify(o)); } catch(e){} };
+function brainMark(id, s, text){
+  const o = b4get(), lim = Date.now() - 4 * 864e5;
+  for (const k in o) if ((o[k].at || 0) < lim) delete o[k];
+  o[id] = {x: String(text || '').slice(0, 160), t: s.title || '', w: s.who || '', d: s.due || '', h: s.time || '', at: Date.now(), day: today()};
+  const ks = Object.keys(o); if (ks.length > 40) ks.sort((a, b) => o[a].at - o[b].at).slice(0, ks.length - 40).forEach(k => delete o[k]);
+  b4set(o);
+}
+function brainLearn(id, patch){
+  if (!patch || patch.done) return;
+  const o = b4get(), r = o[id]; if (!r) return;
+  const F = {title: 't', who: 'w', due: 'd', time: 'h'}, fixed = {};
+  for (const k in F) if (k in patch && String(patch[k] ?? '') !== String(r[F[k]] ?? '')) fixed[k] = String(patch[k] ?? '');
+  if (!Object.keys(fixed).length) return;
+  const list = (Array.isArray(settings.brainFix) ? settings.brainFix : []).filter(x => x && x.id !== id);
+  const prev = (Array.isArray(settings.brainFix) ? settings.brainFix : []).find(x => x && x.id === id);
+  const got = prev ? prev.got : {title: r.t, who: r.w, due: r.d, time: r.h};
+  const fx = {...(prev ? prev.fixed : {}), ...fixed};
+  list.push({id, said: r.x, day: r.day, got, fixed: fx, at: Date.now()});
+  try { setNow({brainFix: list.slice(-15)}); } catch(e){}
+}
+function brainExtra(){
+  const t0 = today(), lim = Date.now() - 60 * 864e5, nm = w => WHO[w] || nameOf(w) || w || '';
+  const hist = tasks.filter(t => t.done && (t.doneAt || 0) > lim).sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0)).slice(0, 120)
+    .map(t => ({title: String(t.title || '').slice(0, 70), who: nm(t.who), done: new Date(t.doneAt).toLocaleDateString('en-CA')}));
+  let out = 'משימות שבוצעו ב-60 הימים האחרונים (JSON, חדש לישן): ' + JSON.stringify(hist) + '\n' +
+    'לשאלה על העבר ("מתי עשינו טסט?", "כבר שילמנו ארנונה?", "מתי דיברתי עם...") ענה ב-reply לפי הרשימה הזו, עם התאריך. אם לא מצאת, אמור שלא מצאת ברשימה.\n';
+  try {
+    const ms = members();
+    if (ms.length && typeof weekItems === 'function') {
+      const lines = ms.map(m => { const days = []; for (let i = 0; i < 7; i++) { const d = addDays(t0, i), it = weekItems(m, d).filter(x => x.cls !== 'done').map(x => (x.time ? x.time + ' ' : '') + x.ic + ' ' + x.t); if (it.length) days.push(d + ' (' + DAYS[parse(d).getDay()] + '): ' + it.join('; ')); } return m.name + ' – ' + (days.length ? days.join(' | ') : 'אין כלום ב-7 הימים הקרובים'); });
+      out += 'הלו״ז של הבנות ל-7 הימים הקרובים (בית ספר, חוגים והסעות, אירועים, תורים, תרופות, תורנויות ומשימות): ' + lines.join('\n') + '\n' +
+        'לשאלה על הבנות ("מה יש לטליה מחר?", "מי לוקח לחוג ביום שני?", "מתי התור של הילה?") ענה ב-reply לפי הלו״ז הזה, בקצרה ובחום.\n';
+    }
+  } catch(e){}
+  const fx = (Array.isArray(settings.brainFix) ? settings.brainFix : []).slice(-12);
+  if (fx.length) out += 'תיקונים שהמשתמשים עשו להבנה שלך בעבר. למד מהם והחל את אותו כלל במקרים דומים (למשל שעה, של מי, או איך לנסח כותרת): ' +
+    JSON.stringify(fx.map(x => ({said: x.said, day: x.day, you: x.got, fixed: x.fixed}))) + '\n';
+  out += 'ask: אם פרט חשוב באמת לא ברור מההקשר – שעה שיכולה להיות גם בוקר וגם ערב (כמו "בשבע", "ב-8") בלי מילה שמבהירה, או של מי המשימה כשאי אפשר לדעת – אל תכניס את המשימה ל-add. במקום זה החזר ask: {"q":"שאלה קצרה","field":"time|who|due","options":[{"label":"","value":""}],"task":{"title","who","due","time"}} עם 2–3 אפשרויות (value בפורמט השדה: HH:MM, או me/her/both/id של בת, או YYYY-MM-DD) ו-task עם שאר הפרטים. שאלה אחת בלבד. כשההקשר מבהיר ("תור לרופא" בבוקר, "להוציא פחים" בערב, או נאמר "בבוקר"/"בערב") – אל תשאל ותחליט לבד. ask=null כשאין שאלה.\n';
+  return out;
+}
+function brainAskClean(a){
+  if (!a || typeof a !== 'object') return null;
+  const field = ['time', 'who', 'due'].includes(a.field) ? a.field : '';
+  const q = String(a.q || '').trim().slice(0, 140);
+  const task = clean([a.task || {}])[0];
+  if (!field || !q || !task) return null;
+  const ok = v => field === 'time' ? okTime(v) : field === 'due' ? okDate(v) : (validWho(v) ? v : '');
+  const options = (Array.isArray(a.options) ? a.options : []).map(o => ({label: String(o && o.label || '').trim().slice(0, 40), value: ok(String(o && o.value || '').trim())})).filter(o => o.label && o.value).slice(0, 4);
+  if (options.length < 2) return null;
+  return {q, field, options, task};
+}
+function brainAsk(a, spoken){
+  return new Promise(res => {
+    note(''); const w = B4('div', 'alrt b4ask'); w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
+    const f = B4('div', 'ab'); f.append(B4('h3', '', '🤔 ' + a.q), B4('p', 'b4t', '📝 ' + a.task.title + (a.field !== 'due' && a.task.due ? ' · ' + whenTxt(a.task.due, a.field === 'time' ? '' : a.task.time, today()) : '')));
+    const end = v => { w.remove(); res(v); };
+    const row = B4('div', 'b4o'); a.options.forEach(o => { const b = B4('button', 'ok', o.label); b.type = 'button'; b.onclick = () => end({...a.task, [a.field]: o.value}); row.append(b); });
+    const cn = B4('button', 'ghost', 'ביטול'); cn.type = 'button'; cn.onclick = () => { end(null); toast('לא נוסף'); };
+    f.append(row, cn); w.append(f); w.onclick = e => { if (e.target === w) end(null); };
+    document.body.append(w);
+    if (spoken) { try { speakBack(a.q); } catch(e){} }
+  });
 }
 
 function renderBudget(){
