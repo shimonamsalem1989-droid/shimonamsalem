@@ -1359,6 +1359,62 @@ body:not(.moreOn) #moreHd, body:not(.moreOn) #planBar, body:not(.moreOn) #tplBar
 .ddgo{width:100%;min-height:50px;margin-top:8px;background:#16a34a!important;color:#fff!important;font-weight:800!important;border-radius:14px!important}
 .jkp{color:var(--mute);font-size:14.5px}.jkq{background:#f5f1e6;border-radius:12px;padding:8px 10px;font-size:14px;margin:6px 0;color:#445}.jki{width:100%;min-height:48px;border:1.5px solid #d9cfb8;border-radius:14px;padding:0 12px;font:600 16px Heebo,sans-serif;box-sizing:border-box;margin:6px 0}.jkok{background:#16a34a!important;color:#fff!important;font-weight:800!important}
 #menuCard{display:none!important}
+/* ===== LUXE · כהה ויוקרתי ===== */
+:root.luxe{--bg:#06080e;--card:#0e1320;--card2:#121a2b;--ink:#f4efe4;--mute:#a7adbb;--line:rgba(212,175,95,.16);--chip:#141b2c;--bluechip:#141b2c;--gold:#d8b36a;--gold2:#f1d894;--goldsoft:rgba(216,179,106,.10);--navy:#f1d894;--soft:#111827;--warn:#ff8a7a;--lx-glow:0 0 0 1px rgba(216,179,106,.14),0 10px 30px -12px rgba(0,0,0,.7)}
+:root.luxe body{background:radial-gradient(1200px 600px at 50% -200px,#16213a 0%,#0a0f1b 45%,#06080e 100%) fixed!important;color:var(--ink)}
+:root.luxe header,:root.luxe .hero,:root.luxe .top{background:transparent!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important}
+:root.luxe h1{background:linear-gradient(180deg,#fff3cf 0%,#e9c77b 45%,#b8893c 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;letter-spacing:.3px;filter:drop-shadow(0 2px 10px rgba(216,179,106,.25))}
+:root.luxe h2,:root.luxe h3,:root.luxe .grp{font-family:"Frank Ruhl Libre",Heebo,serif!important;color:#f3e2b5!important;letter-spacing:.2px}
+:root.luxe .grp{border-bottom:1px solid var(--line)!important}
+/* כרטיסים */
+:root.luxe li.task,:root.luxe .card,:root.luxe .kids,:root.luxe .stepc,:root.luxe .shab,:root.luxe .nextcard,:root.luxe .rcard,:root.luxe .heard,:root.luxe .datescard,:root.luxe #sayForm,:root.luxe .inbc,:root.luxe .pollc,:root.luxe .kid,:root.luxe .menucard,:root.luxe #month,:root.luxe .mgrid,:root.luxe .ddbar,:root.luxe .plbox,:root.luxe .datesCard,:root.luxe #datesCard,:root.luxe #doneBox,:root.luxe .settings,:root.luxe #settings>div,:root.luxe .bcard{background:linear-gradient(180deg,#111827 0%,#0c1120 100%)!important;border:1px solid var(--line)!important;box-shadow:var(--lx-glow)!important;color:var(--ink)!important}
+:root.luxe li.task{border-radius:18px!important}
+:root.luxe li.task.star{border-color:rgba(241,216,148,.55)!important;box-shadow:0 0 0 1px rgba(241,216,148,.35),0 0 24px -6px rgba(216,179,106,.35)!important}
+:root.luxe li.task .tt{color:var(--ink)!important}
+:root.luxe .chk{border-color:var(--gold)!important;background:transparent!important}
+:root.luxe li.task.done .chk,:root.luxe .chk[aria-pressed=true]{background:linear-gradient(135deg,#f1d894,#b8893c)!important}
+:root.luxe .chip,:root.luxe .tag,:root.luxe .who button,:root.luxe .chips button{background:#151c2e!important;color:#e9dcc0!important;border:1px solid var(--line)!important}
+/* כפתורים */
+:root.luxe button.go,:root.luxe #go,:root.luxe .ddgo,:root.luxe .k6go,:root.luxe .jkok,:root.luxe .who button[aria-pressed=true],:root.luxe .bar [aria-pressed=true],:root.luxe .k6o.on,:root.luxe .k6main{background:linear-gradient(135deg,#f3dc9b 0%,#d8b36a 45%,#a87b32 100%)!important;color:#0a0d16!important;border:0!important;box-shadow:0 6px 18px -6px rgba(216,179,106,.55)!important;font-weight:800!important}
+:root.luxe .bar,:root.luxe .who{background:#0e1422!important;border:1px solid var(--line)!important}
+:root.luxe .bar button,:root.luxe .who button{color:#cfc6b2!important;background:transparent!important;border:0!important}
+:root.luxe #mic{background:radial-gradient(circle at 35% 30%,#2a3b66,#0f1730)!important;border:2px solid var(--gold)!important;box-shadow:0 0 0 6px rgba(216,179,106,.08),0 8px 24px -8px rgba(216,179,106,.5)!important}
+:root.luxe button.ghost,:root.luxe .ghost{background:transparent!important;color:var(--gold2)!important;border:1px solid var(--line)!important}
+/* שדות */
+:root.luxe input,:root.luxe select,:root.luxe textarea{background:#0a0f1b!important;color:var(--ink)!important;border:1px solid rgba(216,179,106,.22)!important}
+:root.luxe input::placeholder,:root.luxe textarea::placeholder{color:#7d8496!important}
+:root.luxe input:focus,:root.luxe select:focus,:root.luxe textarea:focus{outline:none!important;border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(216,179,106,.18)!important}
+/* סרגל תחתון */
+:root.luxe .tabbar{background:rgba(7,10,17,.92)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)!important;box-shadow:0 -10px 30px -10px rgba(0,0,0,.8)!important}
+:root.luxe .tabbar button,:root.luxe .tabbar a{color:#8f96a6!important}
+:root.luxe .tabbar [aria-pressed=true],:root.luxe .tabbar [aria-current],:root.luxe .tabbar .on{color:var(--gold2)!important}
+/* חלונות קופצים */
+:root.luxe .alrt{background:rgba(2,4,9,.72)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+:root.luxe .alrt .ab,:root.luxe .lpop,:root.luxe .k4p,:root.luxe .dup4 .ab{background:linear-gradient(180deg,#141b2d,#0c1120)!important;color:var(--ink)!important;border:1px solid rgba(216,179,106,.3)!important;box-shadow:0 30px 80px -20px rgba(0,0,0,.9)!important}
+:root.luxe .alrt button:not(.ddgo):not(.k6go):not(.jkok):not(.k6o):not(.k6k){background:#1a2235!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+/* תוספות מהגרסאות האחרונות */
+:root.luxe .k6k,:root.luxe .k6o{background:#141b2c!important;color:#e9dcc0!important;border-color:var(--line)!important}
+:root.luxe .ddr{background:rgba(255,120,110,.07)!important}:root.luxe .ddr.keep{background:rgba(110,231,160,.09)!important}:root.luxe .ddg{border-color:var(--line)!important}
+:root.luxe .jkq{background:#0a0f1b!important;color:#cfc6b2!important}
+:root.luxe .ddbar,:root.luxe .plbox{background:linear-gradient(180deg,#191a12,#12130d)!important}
+:root.luxe .latebar{background:linear-gradient(180deg,#2a1416,#1d0f11)!important;color:#ffb3a8!important;border:1px solid rgba(255,120,110,.25)!important}
+:root.luxe .k6br{background:#070a12!important}:root.luxe .k6b.ai{background:#121a2b!important;color:var(--ink)!important}:root.luxe .k6in-row{background:#0b101c!important;border-top:1px solid var(--line)!important}:root.luxe .k6in-row button{background:#151c2e!important}
+:root.luxe .k6lg{border-color:var(--line)!important}:root.luxe .k6lg span{color:#cfc6b2!important}
+/* לוח חודשי */
+:root.luxe .mday,:root.luxe .mcell,:root.luxe #month td,:root.luxe #month .d{background:transparent!important;border-color:rgba(216,179,106,.08)!important;color:var(--ink)!important}
+:root.luxe .today,:root.luxe .mday.today,:root.luxe .mcell.today{box-shadow:inset 0 0 0 1.5px var(--gold)!important;background:rgba(216,179,106,.08)!important}
+/* פרטים קטנים */
+:root.luxe a{color:var(--gold2)}
+:root.luxe ::selection{background:rgba(216,179,106,.35)}
+:root.luxe hr{border-color:var(--line)!important}
+/* תיקונים אחרי בדיקה */
+:root.luxe .logo{background:radial-gradient(circle at 35% 30%,#1c2742,#0b1120)!important;border:1.5px solid var(--gold)!important;color:var(--gold2)!important;box-shadow:0 0 18px -6px rgba(216,179,106,.6)!important}
+:root.luxe .logo img{background:transparent!important}
+:root.luxe .kmbtn,:root.luxe .klink,:root.luxe #ddMore,:root.luxe .ddbtn,:root.luxe .lt4,:root.luxe .ddbar button,:root.luxe .k6row button{background:linear-gradient(180deg,#172036,#0f1628)!important;color:var(--gold2)!important;border:1px solid rgba(216,179,106,.35)!important;box-shadow:none!important}
+:root.luxe .top3,:root.luxe #top3{border-color:rgba(216,179,106,.45)!important;background:linear-gradient(180deg,#121a2b,#0c1120)!important}
+:root.luxe #top3 h2,:root.luxe #top3 h3,:root.luxe #top3 .t3h,:root.luxe #top3>b{color:var(--gold2)!important}
+:root.luxe .tagline{color:#bfa979!important;letter-spacing:.5px}
+:root.luxe[data-pal]{--p1:#a87b32;--p2:#d8b36a;--p3:#f1d894;--p4:#8a6a2c}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><button type="button" class="modebtn" id="modeBtn" aria-label="מעבר למצב לילה">🌙</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -2885,7 +2941,7 @@ var PALS = {sapphire: 1, ruby: 1, emerald: 1, royal: 1, coral: 1};
 function applyPal(){ const v = PALS[settings.pal] ? settings.pal : 'sapphire'; try { localStorage.setItem('amsalem-pal', v); } catch(e){} if (document.documentElement.dataset.pal !== v) document.documentElement.dataset.pal = v; }
 $('sPal').addEventListener('change', e => { change({pal: e.target.value}); document.documentElement.dataset.pal = e.target.value; });
 $('sNight').addEventListener('change', e => { try { localStorage.removeItem('amsalem-mode'); } catch(e2){} change({night: e.target.checked}); setTimeout(nightTick, 300); });
-function nightTick(){ const h = new Date().getHours(); const md = modeGet(); const on = md === 'night' || (md !== 'day' && settings.night === true && (h >= 19 || h < 6)); document.documentElement.classList.toggle('night', on); const mb = $('modeBtn'); if (mb) { mb.textContent = on ? '☀️' : '🌙'; mb.setAttribute('aria-label', on ? 'מעבר למצב יום' : 'מעבר למצב לילה'); mb.title = on ? 'מצב יום' : 'מצב לילה'; } applyPal(); }
+function nightTick(){ const h = new Date().getHours(); const md = modeGet(); const on = md !== 'day'; document.documentElement.classList.toggle('night', on); document.documentElement.classList.toggle('luxe', on); const mb = $('modeBtn'); if (mb) { mb.textContent = on ? '☀️' : '🌙'; mb.setAttribute('aria-label', on ? 'מעבר למצב יום' : 'מעבר למצב לילה'); mb.title = on ? 'מצב יום' : 'מצב לילה'; } applyPal(); }
 function modeGet(){ try { const v = localStorage.getItem('amsalem-mode'); return v === 'day' || v === 'night' ? v : ''; } catch(e){ return ''; } }
 $('modeBtn').onclick = () => { const night = !document.documentElement.classList.contains('night'); try { localStorage.setItem('amsalem-mode', night ? 'night' : 'day'); } catch(e){} nightTick(); toast(night ? '🌙 מצב לילה' : '☀️ מצב יום'); };
 setInterval(nightTick, 60000); setTimeout(nightTick, 800);
