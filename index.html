@@ -1415,9 +1415,19 @@ body:not(.moreOn) #moreHd, body:not(.moreOn) #planBar, body:not(.moreOn) #tplBar
 :root.luxe #top3 h2,:root.luxe #top3 h3,:root.luxe #top3 .t3h,:root.luxe #top3>b{color:var(--gold2)!important}
 :root.luxe .tagline{color:#bfa979!important;letter-spacing:.5px}
 :root.luxe[data-pal]{--p1:#a87b32;--p2:#d8b36a;--p3:#f1d894;--p4:#8a6a2c}
+.srchb{min-width:40px;min-height:40px;border-radius:50%;font-size:17px}
+.dpmain{width:100%;min-height:46px;margin:6px 0;border-radius:14px;font:800 15px Heebo,sans-serif}#dayBtn[hidden]{display:none!important}body.moreOn #dayBtn{display:none!important}
+.dp .lpop{max-height:86vh;overflow:auto}.dptip{color:var(--mute);font-size:14.5px}.dpl{display:grid;gap:6px;margin:8px 0}.dpr{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;background:rgba(127,127,127,.08)}.dpr b{font:800 16px Heebo,sans-serif;color:var(--gold)}.dpr span{display:grid;font-weight:600}.dpr small{color:var(--mute);font-weight:500;font-size:12.5px}.dpr.star{box-shadow:inset 0 0 0 1px var(--gold2)}.dplh{display:block;margin-top:8px}.dpll{color:var(--mute);font-size:14px}
+.srscr{position:fixed;inset:0;z-index:9000;background:var(--bg);display:flex;flex-direction:column;direction:rtl}.srhd{display:flex;gap:8px;padding:12px;border-bottom:1px solid var(--line)}.srhd input{flex:1;min-height:48px;border-radius:14px;padding:0 12px;font:500 16px Heebo,sans-serif}.srhd button{width:48px;min-height:48px;border-radius:50%}
+.srres{flex:1;overflow:auto;padding:8px 12px 30px;display:grid;gap:6px;align-content:start}.srhint{color:var(--mute);text-align:center;margin-top:30px}.srsec{margin-top:8px;color:var(--gold)}
+.srr{display:grid;gap:2px;text-align:right;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15.5px Heebo,sans-serif}.srr small{color:var(--mute);font-weight:500;font-size:12.5px}.srr em{font-style:normal;color:var(--mute);font-size:13px;font-weight:400}.srr.dn .srt{opacity:.8}.srr mark{background:rgba(216,179,106,.35);color:inherit;border-radius:4px;padding:0 2px}.srnote{color:var(--mute);white-space:pre-wrap}
+.qa .lnk{background:#e0ecff;color:#1e3a8a}:root.luxe .qa .lnk{background:#141d33!important;color:#a9c5ff!important;border:1px solid rgba(120,160,255,.3)}
+:root.luxe .srscr{background:#06080e}:root.luxe .srr{background:linear-gradient(180deg,#111827,#0c1120)!important;border-color:var(--line)!important}:root.luxe .dpr{background:#121a2b}:root.luxe .srchb{background:#111827!important;border:1px solid var(--line)!important}
+:root.luxe .srhd button{background:#111827!important;color:var(--gold2)!important;border:1px solid var(--line)!important}
+:root.luxe .dpmain{background:linear-gradient(180deg,#172036,#0f1628)!important;color:var(--gold2)!important;border:1px solid rgba(216,179,106,.35)!important}
 </style>
 
-<header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><button type="button" class="modebtn" id="modeBtn" aria-label="מעבר למצב לילה">🌙</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
+<header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" class="srchb" id="srchBtn" aria-label="חיפוש במשימות" title="חיפוש">🔍</button><button type="button" id="gear">הגדרות</button><button type="button" class="modebtn" id="modeBtn" aria-label="מעבר למצב לילה">🌙</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
 
 <main class="pad"><div class="col">
   <form class="say" id="sayForm" autocomplete="off">
@@ -1464,6 +1474,7 @@ body:not(.moreOn) #moreHd, body:not(.moreOn) #planBar, body:not(.moreOn) #tplBar
   <h2 class="morehd" id="moreHd">✨ עוד: כלים, זוגיות והגדרות מהירות</h2>
   <button type="button" class="ddbtn" id="ddMore">🧹 ניקוי כפילויות במשימות</button>
   <div class="ddbar" id="ddBar" hidden></div>
+  <button type="button" class="dpmain" id="dayBtn" hidden>🗓 תסדר לי את היום</button>
   <div class="shab" id="shabCard" hidden></div>
   <div class="kids" id="kidsCard" hidden></div>
   <div class="starworld" id="starWorld" hidden></div>
@@ -1472,7 +1483,7 @@ body:not(.moreOn) #moreHd, body:not(.moreOn) #planBar, body:not(.moreOn) #tplBar
   <div class="kmode" id="kidsMode" hidden></div>
   <div id="list"></div>
   <div class="latebar" id="lateBar" hidden></div>
-  <div class="planbar" id="planBar" hidden><button type="button" id="planBtn">🗓 תכנן לי את השבוע</button><span id="planInfo"></span></div>
+  <div class="planbar" id="planBar" hidden><button type="button" id="dayBtn2" class="dpb">🗓 תסדר לי את היום</button><button type="button" id="planBtn">🗓 תכנן לי את השבוע</button><span id="planInfo"></span></div>
   <div class="tplbar" id="tplBar" hidden><button type="button" id="tplBtn">📋 רשימה מוכנה</button><button type="button" id="sayDay">🔊 מה יש לי היום?</button><button type="button" id="quickBtn">⏱ יש לי 10 דקות</button></div>
   <div class="rcard" id="planCard" hidden></div>
   <div class="closeday" id="closeDay" hidden></div>
@@ -2198,6 +2209,7 @@ let sampler, brainOk = true;
 $('sayForm').addEventListener('submit', async e => {
   e.preventDefault();
   const text = $('t').value.trim(); if (!text) { $('t').focus(); return; }
+  if (/^(?:תסדר|סדר|תארגן|תתכנן|תכנן|תבנה)(?:י)?\s+(?:לי\s+)?(?:את\s+)?(?:ה)?יום(?:\s+שלי)?\s*[.!?]?$|^סדר\s+יום\s*$/.test(text)) { $('t').value = ''; voiceTurn = false; dayPlan(); return; }
   const spoken = voiceTurn; voiceTurn = false;
   if (dict && dict.active()) { try { await dict.stop(); } catch(err){} }
   $('reply').hidden = true; $('heard').hidden = true;
@@ -3204,6 +3216,7 @@ function quickActs(t){
     const w = document.createElement('a'); w.className = 'wap'; w.href = 'https://wa.me/' + intl; w.target = '_blank'; w.rel = 'noopener'; w.textContent = '💬 וואטסאפ';
     box.append(c, w);
   }
+  try { qaExtra(t, box); } catch(e){}
   if (t.place) { const n = document.createElement('a'); n.className = 'nav'; n.href = 'https://waze.com/ul?q=' + encodeURIComponent(t.place) + '&navigate=yes'; n.target = '_blank'; n.rel = 'noopener'; n.textContent = '🧭 נווט ל' + t.place; box.append(n); }
   return box.children.length ? box : null;
 }
@@ -5981,6 +5994,110 @@ function jkGuard(raw, sug){
   });
 }
 
+
+/* ---- up3-done: תסדר לי את היום · חיפוש · קישורים ---- */
+const URL_RE = /https?:\/\/[^\s"'<>]+/i;
+const ADDR_RE = /(?:^|\s)(?:כתובת[:\s]+|ב?(?:רח(?:וב|')|שד(?:רות|')|קיבוץ|מושב)\s+)(?!(?:עם|של|את|על|אל|או|גם|מחר|היום|הערב)(?:\s|$))(?:[א-ת"'״׳-]+|\d{1,4})(?:\s+(?!(?:עם|של|את|על|אל|או|גם|מחר|היום|הערב|ב|ל)(?:\s|$))(?:[א-ת"'״׳-]{2,}|\d{1,4})){0,3}/;
+function qaExtra(t, box){
+  const txt = (t.title || '') + ' ' + (t.note || '');
+  const u = txt.match(URL_RE);
+  if (u) { const href = u[0].replace(/[).,]+$/, ''); const a = document.createElement('a'); a.className = 'lnk'; a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = /zoom\.us|meet\.google|teams\.microsoft|webex/i.test(href) ? '🎥 להצטרף לפגישה' : '🔗 לפתוח קישור'; box.append(a); }
+  if (!t.place) { const m = String(t.title || '').match(ADDR_RE) || String(t.note || '').match(ADDR_RE); if (m) { const full = m[0].trim().replace(/^ב(?=רח|שד|קיב|מוש)/, '').replace(/^כתובת[:\s]+/, '').trim(); const n = document.createElement('a'); n.className = 'nav'; n.href = 'https://waze.com/ul?q=' + encodeURIComponent(full) + '&navigate=yes'; n.target = '_blank'; n.rel = 'noopener'; n.textContent = '🧭 נווט ל' + full; box.append(n); } }
+}
+/* תסדר לי את היום */
+const hm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+const mOf = x => { const a = String(x || '').split(':'); return +a[0] * 60 + (+a[1] || 0); };
+function dpPool(){
+  const t0 = today(), me = myRole(), isKid = id => members().some(m => m.id === id);
+  return tasks.filter(t => !t.done && !t.kidIdea && !isKid(t.who) && (t.who === me || t.who === 'both' || !t.who) && ((t.due && t.due <= t0) || (!t.due && t.star)));
+}
+function dpLocal(pool){
+  const t0 = today(), n = new Date(); let start = Math.max(8 * 60, Math.ceil((n.getHours() * 60 + n.getMinutes() + 10) / 30) * 30); const END = 22 * 60;
+  const fixed = pool.filter(t => t.due === t0 && t.time && mOf(t.time) >= start).map(t => ({t, s: mOf(t.time), e: mOf(t.time) + (+t.mins || 60)}));
+  const flex = pool.filter(t => !fixed.some(f => f.t === t)).sort((a, b) => (b.star ? 1 : 0) - (a.star ? 1 : 0) || (a.due || '9') .localeCompare(b.due || '9') || (+a.mins || 30) - (+b.mins || 30));
+  const plan = fixed.map(f => ({t: f.t, time: f.t.time, fixed: true})), later = [];
+  let cur = start;
+  for (const t of flex) { const d = Math.max(10, Math.min(240, +t.mins || 30)); let ok = false;
+    while (cur + d <= END) { const hit = fixed.find(f => cur < f.e && cur + d > f.s); if (hit) { cur = hit.e; continue; } plan.push({t, time: hm(cur)}); cur += d + 10; cur = Math.ceil(cur / 15) * 15; ok = true; break; }
+    if (!ok) later.push(t); }
+  plan.sort((a, b) => mOf(a.time) - mOf(b.time)); return {plan, later, tip: ''};
+}
+async function dpAi(pool){
+  try { if (!sampler) sampler = window.claude ? await claude.use('sample') : null; if (!sampler) return null; } catch(e){ return null; }
+  const t0 = today(), n = new Date(), now = hm(n.getHours() * 60 + n.getMinutes());
+  const list = pool.map((t, i) => (i + 1) + '. ' + t.title + ' | ' + (t.due && t.due < t0 ? 'באיחור מ-' + fmt(t.due) : t.due ? 'היום' : 'בלי תאריך') + (t.time ? ' | שעה ' + t.time : '') + (+t.mins ? ' | ' + t.mins + ' דק׳' : '') + (t.star ? ' | ⭐ חשוב' : '') + (t.note ? ' | ' + String(t.note).slice(0, 60) : '')).join('\n');
+  const pr = 'את עוזרת אישית שמסדרת יום למשפחה ישראלית. עכשיו ' + now + ', יום ' + DAYS[n.getDay()] + '. המשימות של היום והמשימות שבאיחור:\n' + list + '\n' +
+    'בני לו״ז מציאותי מהשעה הקרובה ועד 22:00: משימה עם שעה היום נשארת בשעה שלה (אם היא עוד לא עברה). שבצי קודם את החשובות והדחופות, שימי שיחות טלפון וסידורים בשעות פעילות (עד 18:00), השאירי הפסקות קטנות, ואל תעמיסי. מה שלא נכנס בהיגיון היום – ל-tomorrow.\n' +
+    'החזירי רק JSON: {"plan":[{"n":1,"time":"HH:MM"}],"tomorrow":[2],"tip":"משפט קצר וחם בעברית"}';
+  try { const o = await sampler.json(pr); if (!o || !Array.isArray(o.plan)) return null;
+    const used = new Set(), plan = [], later = [];
+    o.plan.forEach(x => { const t = pool[(+x.n) - 1]; if (t && !used.has(t.id) && /^([01]\d|2[0-3]):[0-5]\d$/.test(x.time || '')) { used.add(t.id); plan.push({t, time: x.time, fixed: t.due === t0 && t.time === x.time}); } });
+    (o.tomorrow || []).forEach(n => { const t = pool[(+n) - 1]; if (t && !used.has(t.id)) { used.add(t.id); later.push(t); } });
+    pool.forEach(t => { if (!used.has(t.id)) later.push(t); });
+    if (!plan.length) return null; plan.sort((a, b) => mOf(a.time) - mOf(b.time));
+    return {plan, later, tip: typeof o.tip === 'string' ? o.tip.slice(0, 160) : ''};
+  } catch(e){ return null; }
+}
+async function dayPlan(){
+  const pool = dpPool();
+  if (!pool.length) { toast('✨ אין משימות להיום או באיחור. יום חופשי!'); speakBack('אין לך משימות להיום. יום חופשי!'); return; }
+  note('🗓 מסדר לך את היום…');
+  const r = (await dpAi(pool)) || dpLocal(pool); note('');
+  const t0 = today(), tm = addDays(t0, 1);
+  const w = document.createElement('div'); w.className = 'alrt dp'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
+  const f = document.createElement('div'); f.className = 'ab lpop'; w.append(f); w.onclick = e => { if (e.target === w) w.remove(); };
+  const h = document.createElement('h3'); h.textContent = '🗓 היום שלך'; f.append(h);
+  if (r.tip) { const p = document.createElement('p'); p.className = 'dptip'; p.textContent = r.tip; f.append(p); }
+  const ul = document.createElement('div'); ul.className = 'dpl';
+  r.plan.forEach(x => { const row = document.createElement('div'); row.className = 'dpr' + (x.t.star ? ' star' : ''); const tt = document.createElement('b'); tt.textContent = x.time; const sp = document.createElement('span'); sp.textContent = (x.t.star ? '⭐ ' : '') + x.t.title; const sm = document.createElement('small'); sm.textContent = x.t.due && x.t.due < t0 ? 'היה באיחור מ-' + fmt(x.t.due) : (x.fixed ? 'בשעה שקבעת' : (+x.t.mins ? '⏱ ' + x.t.mins + ' דק׳' : '')); sp.append(sm); row.append(tt, sp); ul.append(row); });
+  f.append(ul);
+  if (r.later.length) { const lh = document.createElement('b'); lh.className = 'dplh'; lh.textContent = '➡ עובר למחר (' + r.later.length + ')'; const ll = document.createElement('div'); ll.className = 'dpll'; ll.textContent = r.later.map(t => t.title).join(' · '); f.append(lh, ll); }
+  const go = document.createElement('button'); go.type = 'button'; go.className = 'ddgo'; go.textContent = '✓ לסדר ככה';
+  go.onclick = async () => { go.disabled = true; const undo = [];
+    for (const x of r.plan) { if (x.t.due === t0 && x.t.time === x.time) continue; undo.push([x.t.id, {due: x.t.due || '', time: x.t.time || ''}]); await write(x.t.id, {due: t0, time: x.time}); }
+    for (const t of r.later) { undo.push([t.id, {due: t.due || '', time: t.time || ''}]); await write(t.id, {due: tm}); }
+    w.remove(); confetti(); toast('🗓 היום מסודר: ' + r.plan.length + ' משימות' + (r.later.length ? ' · ' + r.later.length + ' למחר' : ''), async () => { for (const [id, o] of undo) await write(id, o); });
+  };
+  const c = document.createElement('button'); c.type = 'button'; c.textContent = 'ביטול'; c.onclick = () => w.remove();
+  f.append(go, c); document.body.append(w);
+  speakBack('סידרתי לך ' + r.plan.length + ' משימות להיום' + (r.later.length ? ', ו-' + r.later.length + ' עוברות למחר' : '') + '. ' + (r.tip || ''));
+}
+function dpTick(){ const b = document.getElementById('dayBtn'); if (!b) return; b.hidden = !((alertRole === 'me' || alertRole === 'her') && !kidsMode && dpPool().length >= 3); }
+/* חיפוש בכל המשימות */
+function srHi(el, text, words){ const s = String(text || ''); if (!words.length) { el.textContent = s; return; } const re = new RegExp('(' + words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi'); s.split(re).forEach((part, i) => { if (i % 2) { const m = document.createElement('mark'); m.textContent = part; el.append(m); } else if (part) el.append(document.createTextNode(part)); }); }
+function srOpen(){
+  const old = document.getElementById('srScr'); if (old) old.remove();
+  const w = document.createElement('div'); w.className = 'srscr'; w.id = 'srScr'; w.setAttribute('role', 'dialog');
+  const hd = document.createElement('div'); hd.className = 'srhd';
+  const i = document.createElement('input'); i.type = 'search'; i.placeholder = '🔍 מחפשים בכל המשימות, גם במה שבוצע…'; i.setAttribute('aria-label', 'חיפוש');
+  const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', 'סגירה'); x.onclick = () => w.remove();
+  hd.append(i, x); const res = document.createElement('div'); res.className = 'srres'; w.append(hd, res);
+  const draw = () => {
+    res.textContent = ''; const q = i.value.trim(); const words = q.split(/\s+/).filter(z => z.length > 1);
+    if (!words.length) { const p = document.createElement('p'); p.className = 'srhint'; p.textContent = 'למשל: טסט, סאלח, רופא, ריאיון. מחפש בשם, בהערה ובמקום.'; res.append(p); return; }
+    const hit = tasks.filter(t => { const hay = ((t.title || '') + ' ' + (t.note || '') + ' ' + (t.place || '')).toLowerCase(); return words.every(z => hay.includes(z.toLowerCase())); });
+    const open = hit.filter(t => !t.done).sort((a, b) => (a.due || '9').localeCompare(b.due || '9')), done = hit.filter(t => t.done).sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0));
+    if (!hit.length) { const p = document.createElement('p'); p.className = 'srhint'; p.textContent = 'לא נמצאו משימות עם "' + q + '"'; res.append(p); return; }
+    const sec = (title, arr, isDone) => { if (!arr.length) return; const h = document.createElement('b'); h.className = 'srsec'; h.textContent = title + ' (' + arr.length + ')'; res.append(h);
+      arr.slice(0, 40).forEach(t => { const r = document.createElement('button'); r.type = 'button'; r.className = 'srr' + (isDone ? ' dn' : '');
+        const a = document.createElement('span'); a.className = 'srt'; srHi(a, (isDone ? '✓ ' : '') + t.title, words);
+        const who = WHO[t.who] || (kidOf(t.who) || {}).name || 'שניכם';
+        const m = document.createElement('small'); m.textContent = isDone ? 'בוצע ' + (t.doneAt ? new Date(t.doneAt).toLocaleDateString('he-IL', {day: 'numeric', month: 'numeric', year: '2-digit'}) : '') + ' · ' + who : [t.due ? fmt(t.due) : 'בלי תאריך', t.time, who].filter(Boolean).join(' · ');
+        r.append(a, m); if (t.note) { const n = document.createElement('em'); srHi(n, String(t.note).slice(0, 120), words); r.append(n); }
+        r.onclick = () => isDone ? srDone(t) : (w.remove(), person = 'all', view = 'month', editId = t.id, render(), setTimeout(() => { const e = document.querySelector('li.edit'); if (e) e.scrollIntoView({block: 'center'}); }, 80));
+        res.append(r); }); };
+    sec('פתוחות', open, false); sec('בוצעו', done, true);
+  };
+  i.oninput = draw; draw(); document.body.append(w); setTimeout(() => i.focus(), 60);
+}
+function srDone(t){
+  const P = k4Pop('✓ ' + t.title);
+  const info = document.createElement('p'); info.textContent = 'בוצע ' + (t.doneAt ? new Date(t.doneAt).toLocaleString('he-IL', {day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit'}) : '') + (t.due ? ' · היה מתוכנן ל-' + fmt(t.due) : ''); P.f.append(info);
+  if (t.note) { const n = document.createElement('p'); n.className = 'srnote'; n.textContent = t.note; P.f.append(n); }
+  P.f.append(K4b('↩ להחזיר לרשימה', async () => { await write(t.id, {done: false, doneAt: null}); P.close(); const s = document.getElementById('srScr'); if (s) s.remove(); toast('↩ המשימה חזרה לרשימה'); }), K4b('סגירה', () => P.close()));
+}
+(function(){ const b = document.getElementById('srchBtn'); if (b) b.onclick = srOpen; ['dayBtn', 'dayBtn2'].forEach(id => { const x = document.getElementById(id); if (x) x.onclick = dayPlan; }); const d = document.getElementById('dayBtn'), dd = document.getElementById('ddBar'); if (d && dd) dd.after(d); })();
+
 function renderBudget(){
   try { renderBills(); } catch(e){}
   if (!bCur) { const n = new Date(); bCur = {y: n.getFullYear(), m: n.getMonth()}; }
@@ -6032,7 +6149,7 @@ const timer = setTimeout(() => status('החיבור לוקח זמן… ודאו 
   db.collection('tasks').onSnapshot(snap => {
     clearTimeout(timer); status('');
     const prevT = new Map(tasks.map(t => [t.id, t])), first = !tasks.length && !newsTick.done;
-    tasks = snap.docs.map(d => ({id: d.id, ...d.data()})).filter(privOk); setTimeout(() => { try { ddTick(); } catch(e){} }, 0);
+    tasks = snap.docs.map(d => ({id: d.id, ...d.data()})).filter(privOk); setTimeout(() => { try { ddTick(); } catch(e){} try { dpTick(); } catch(e){} }, 0);
     newsTick.done = true; if (!first) newsTick(prevT);
     calSoon();
     if (editId && !tasks.some(t => t.id === editId)) editId = null;
