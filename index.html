@@ -1357,6 +1357,8 @@ body:not(.moreOn) #moreHd, body:not(.moreOn) #planBar, body:not(.moreOn) #tplBar
 .dd .lpop{max-height:86vh;overflow:auto}.ddhint{color:var(--mute);font-size:14px}.ddg{border:1.5px solid #e5d9bd;border-radius:14px;padding:6px;margin:8px 0;display:grid;gap:4px}
 .ddr{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:8px;border-radius:10px;background:#fff5f5}.ddr.keep{background:#ecfdf3}.ddr span{display:grid}.ddr small{color:var(--mute);font-size:12.5px}.ddr i{font-style:normal;font-size:12.5px;font-weight:700;white-space:nowrap}
 .ddgo{width:100%;min-height:50px;margin-top:8px;background:#16a34a!important;color:#fff!important;font-weight:800!important;border-radius:14px!important}
+.jkp{color:var(--mute);font-size:14.5px}.jkq{background:#f5f1e6;border-radius:12px;padding:8px 10px;font-size:14px;margin:6px 0;color:#445}.jki{width:100%;min-height:48px;border:1.5px solid #d9cfb8;border-radius:14px;padding:0 12px;font:600 16px Heebo,sans-serif;box-sizing:border-box;margin:6px 0}.jkok{background:#16a34a!important;color:#fff!important;font-weight:800!important}
+#menuCard{display:none!important}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><button type="button" class="modebtn" id="modeBtn" aria-label="מעבר למצב לילה">🌙</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -2048,7 +2050,7 @@ function render(){
     }
     for (let i = 0; i < 7; i++) {
       const d = addDays(t0, i), items = open.filter(t => t.due === d);
-      const extra = [shabbat(d), urnAt(d) ? '🫖 🔔 מיחם ב-' + urnAt(d) : '', ...datesOn(d).map(e => dateLabel(e, d)), menu[d] ? '🍽 ' + menu[d] : ''].filter(Boolean);
+      const extra = [shabbat(d), urnAt(d) ? '🫖 🔔 מיחם ב-' + urnAt(d) : '', ...datesOn(d).map(e => dateLabel(e, d)), ''].filter(Boolean); /* nomenu-done */
       if (!items.length && !extra.length && i > 0) continue;
       const wrap = document.createElement('div'); if (i === 0) wrap.className = 'todayblock';
       const h = document.createElement('h3'); h.className = 'grp';
@@ -2145,7 +2147,7 @@ $('sayForm').addEventListener('submit', async e => {
   $('reply').hidden = true; $('heard').hidden = true;
   if (detOpen() || !brainOk) {
     const s0 = {title: text, who: chip.who || $('who').value, due: chip.due || $('due').value, time: $('tm').value, repeat: $('rep').value};
-    if (!detOpen()) smartFill(s0, text); if (!(await dupOk(s0))) { note('לא נוסף – יש כבר משימה כזו'); return; }
+    if (!detOpen()) smartFill(s0, text); if (!detOpen()) { const g = await jkGuard(text, jkTrim(s0.title)); if (g === null) { $('t').value = ''; note(''); resetChips(); return; } s0.title = g; } if (!(await dupOk(s0))) { note('לא נוסף – יש כבר משימה כזו'); return; }
     const id = await addTask(s0); if (id) { showHeard([[id, s0]]); resetChips(); }
     if (id) { $('t').value = ''; $('due').value = ''; $('tm').value = ''; $('rep').value = ''; toast('נוסף ✓', () => del(id)); }
     return;
@@ -2156,7 +2158,7 @@ $('sayForm').addEventListener('submit', async e => {
   try {
     const res = cleanBrain(await sampler.json(brainPrompt(text, spoken), {modelTier:'default', cache:false}), new Map(tasks.map(t => [t.id, t])));
     const understood = [], undos = []; let nAdd = 0, nChg = 0, nShop = 0, nExp = 0, nInfo = 0;
-    for (const s of res.add) { if (chip.due) s.due = chip.due; if (chip.who) s.who = chip.who; s.title = cleanCmd(s.title) || s.title; s.time = fixHour(s.time, text); if (!(await dupOk(s))) continue; const id = await addTask(s); if (id) { understood.push([id, s]); brainMark(id, s, text); } if (id) { nAdd++; undos.push(() => del(id)); } }
+    for (const s of res.add) { if (chip.due) s.due = chip.due; if (chip.who) s.who = chip.who; s.title = cleanCmd(s.title) || s.title; s.time = fixHour(s.time, text); if (jkChatty(s.title)) { const g = await jkGuard(s.title, jkTrim(s.title)); if (g === null) continue; s.title = g; } if (!(await dupOk(s))) continue; const id = await addTask(s); if (id) { understood.push([id, s]); brainMark(id, s, text); } if (id) { nAdd++; undos.push(() => del(id)); } }
     for (const op of res.ops) {
       const t = tasks.find(x => x.id === op.id); if (!t) continue; nChg++;
       if (op.kind === 'remove') { const u = await removeTask(t); if (u) undos.push(u); continue; }
@@ -2168,7 +2170,7 @@ $('sayForm').addEventListener('submit', async e => {
     for (const id of res.shopDone) { try { await db.collection('shop').doc(id).update({done: true}); nShop++; undos.push(() => db.collection('shop').doc(id).update({done: false})); } catch(e){} }
     for (const x of res.docs) { const r = await addDocument(x); if (r) { nInfo++; undos.push(async () => { await db.collection('docs').doc(r.id).delete(); if (r.taskId) await del(r.taskId); }); } }
     for (const x of res.info) { const id = await addInfo(x); if (id) nInfo++; }
-    if (res.menu.length && db) { const old = {...menu}; const nm = {...menu}; res.menu.forEach(x => nm[x.date] = x.dish); try { await db.doc('menu/current').set(nm); nShop++; undos.push(() => db.doc('menu/current').set(old)); } catch(e){} }
+    if (false && res.menu.length && db) { const old = {...menu}; const nm = {...menu}; res.menu.forEach(x => nm[x.date] = x.dish); try { await db.doc('menu/current').set(nm); nShop++; undos.push(() => db.doc('menu/current').set(old)); } catch(e){} }
     for (const x of res.dates) { const id = await addDate(x); if (id) { nChg++; undos.push(() => db.collection('dates').doc(id).delete()); } }
     for (const x of res.expense) { const id = await addExpense(x); if (id) { nExp++; undos.push(() => db.collection('expenses').doc(id).delete()); } }
     if (res.ask) { const s = await brainAsk(res.ask, spoken); if (s && await dupOk(s)) { const id = await addTask(s); if (id) { understood.push([id, s]); nAdd++; undos.push(() => del(id)); brainMark(id, s, text); } } }
@@ -2176,7 +2178,7 @@ $('sayForm').addEventListener('submit', async e => {
     const parts = []; if (nAdd) parts.push(nAdd === 1 ? 'נוספה משימה' : 'נוספו ' + nAdd + ' משימות'); if (nChg) parts.push(nChg === 1 ? 'עודכנה משימה' : 'עודכנו ' + nChg); if (nShop) parts.push('רשימת הקניות עודכנה'); if (nInfo) parts.push('נשמר בלוח המידע'); if (nExp) parts.push(nExp === 1 ? 'נרשמה הוצאה' : 'נרשמו ' + nExp + ' הוצאות');
     showHeard(understood);
     if (parts.length) toast(parts.join(' · '), async () => { for (const u of undos.reverse()) await u(); });
-    else if (!res.reply && !res.ask) { const id = await addTask({title: text}); if (id) toast('נוסף ✓', () => del(id)); }
+    else if (!res.reply && !res.ask) { const g = await jkGuard(text, jkTrim(cleanCmd(text) || text)); if (g !== null) { const id = await addTask({title: g}); if (id) toast('נוסף ✓', () => del(id)); } }
     $('t').value = ''; note(''); micMode(''); resetChips();
     if (spoken) speakBack(res.reply || (parts.length ? parts.join(', ') + '.' : 'הוספתי את זה לרשימה.'));
   } catch(err){
@@ -2286,6 +2288,7 @@ async function quickAdd(text){
   const t0 = today(); const sp = smartParse(text); let due = chip.due || $('due').value || sp.due, time = $('tm').value || sp.time, title = sp.title || text;
   if (!due) { if (/מחרתיים/.test(text)) due = addDays(t0, 2); else if (/מחר/.test(text)) due = addDays(t0, 1); else if (/היום|הערב/.test(text)) due = t0; }
   const m = text.match(/(?:^|\s)(?:ב-?|בשעה\s*)?([01]?\d|2[0-3]):([0-5]\d)(?=\s|$)/); if (m && !time) time = m[1].padStart(2, '0') + ':' + m[2];
+  { const g = await jkGuard(text, jkTrim(title)); if (g === null) { $('t').value = ''; resetChips(); return true; } title = g; }
   const s0 = {title, who: chip.who || sp.who || $('who').value || 'both', due, time, repeat: ''};
   if (!(await dupOk(s0))) return true;
   const id = await addTask(s0); if (!id) return false;
@@ -5897,6 +5900,30 @@ function ddTick(){
   const k = document.createElement('button'); k.type = 'button'; k.textContent = 'לנקות'; k.onclick = ddOpen; b.append(s, k);
 }
 (function(){ const b = document.getElementById('ddMore'); if (b) b.onclick = ddOpen; const bar = document.getElementById('ddBar'), l = document.getElementById('list'); if (bar && l) l.before(bar); })();
+
+
+/* ---- junk-done: הגנה מפני משימות שהן בעצם שיחה עם המוח ---- */
+const JK_RE = /(?:^|\s)(?:לא רואה|לא ראיתי|שהוספת|הוספתי|הוספת|מה עוד|למה|תודה|בשמחה|אתה|את זה|זה לא|ראית|שאלתי|אמרתי|עשית|נכון|בטח|מעולה|יופי|סבבה)(?=[\s,.!?]|$)|^(?:אה+|כן|טוב|אוקי+|אוקיי|רגע|שנייה|היי|שלום)[\s,.!]|[?!]/;
+function jkChatty(x){ const t = String(x || '').trim(); return JK_RE.test(t) || t.length > 80; }
+function jkTrim(x){ let t = String(x || '').replace(/[!?]+/g, '').replace(/\s+/g, ' ').trim(); if (t.length > 60) { const c = t.slice(0, 60); t = c.slice(0, c.lastIndexOf(' ') > 30 ? c.lastIndexOf(' ') : 60); } return t; }
+function jkGuard(raw, sug){
+  if (!jkChatty(raw)) return Promise.resolve(sug || raw);
+  return new Promise(res => {
+    const w = document.createElement('div'); w.className = 'alrt jk'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
+    const f = document.createElement('div'); f.className = 'ab lpop'; w.append(f);
+    const h = document.createElement('h3'); h.textContent = '🤔 זו משימה?';
+    const p = document.createElement('p'); p.className = 'jkp'; p.textContent = 'זה נשמע כמו משפט בשיחה ולא כמו משימה. אם זו משימה, אפשר לקצר את השם:';
+    const q = document.createElement('div'); q.className = 'jkq'; q.textContent = '«' + String(raw).slice(0, 160) + '»';
+    const i = document.createElement('input'); i.className = 'jki'; i.maxLength = 120; i.value = sug || ''; i.setAttribute('aria-label', 'שם המשימה');
+    const ok = document.createElement('button'); ok.type = 'button'; ok.className = 'jkok'; ok.textContent = '✓ לשמור כמשימה';
+    const no = document.createElement('button'); no.type = 'button'; no.textContent = '✗ לא לשמור';
+    const done = v => { w.remove(); if (v === null) toast('לא נשמר ✓'); res(v); };
+    ok.onclick = () => { const v = i.value.trim(); if (!v) { i.focus(); return; } done(v); };
+    no.onclick = () => done(null); w.onclick = e => { if (e.target === w) done(null); };
+    i.onkeydown = e => { if (e.key === 'Enter') ok.click(); };
+    f.append(h, p, q, i, ok, no); document.body.append(w); setTimeout(() => i.focus(), 50);
+  });
+}
 
 function renderBudget(){
   try { renderBills(); } catch(e){}
