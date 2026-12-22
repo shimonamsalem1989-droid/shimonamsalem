@@ -1351,6 +1351,12 @@ body:not(.moreOn) #moreHd, body:not(.moreOn) #planBar, body:not(.moreOn) #tplBar
 .k6in-row .k6in{flex:1}.k6in-row button{min-width:48px;min-height:48px;border-radius:50%;border:0;font-size:20px;background:#eef2ff}
 .k6mic{background:var(--mc,#2f7bf5)!important;color:#fff}.k6mic.on{animation:k6p 1s infinite}.k6cam.on{background:#fde68a!important}.k6send{background:#16a34a!important;color:#fff}
 @keyframes k6p{50%{transform:scale(1.12);box-shadow:0 0 0 8px rgba(47,123,245,.2)}}
+.ddbtn{width:100%;min-height:48px;margin:6px 0 10px;border-radius:14px;font:800 15px Heebo,sans-serif}
+.ddbar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff7e6;border:1.5px solid #f0c36d;border-radius:14px;padding:8px 12px;margin:8px 0;font-weight:700}.ddbar button{min-height:38px;padding:0 16px;border-radius:12px;background:#13213f;color:#fff;font:800 14px Heebo,sans-serif}
+#lateBar[hidden],#lateBar:empty{display:none!important}#ddBar[hidden]{display:none!important}body.moreOn #ddBar{display:none!important}body:not(.moreOn) #ddMore{display:none!important}
+.dd .lpop{max-height:86vh;overflow:auto}.ddhint{color:var(--mute);font-size:14px}.ddg{border:1.5px solid #e5d9bd;border-radius:14px;padding:6px;margin:8px 0;display:grid;gap:4px}
+.ddr{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:8px;border-radius:10px;background:#fff5f5}.ddr.keep{background:#ecfdf3}.ddr span{display:grid}.ddr small{color:var(--mute);font-size:12.5px}.ddr i{font-style:normal;font-size:12.5px;font-weight:700;white-space:nowrap}
+.ddgo{width:100%;min-height:50px;margin-top:8px;background:#16a34a!important;color:#fff!important;font-weight:800!important;border-radius:14px!important}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><button type="button" class="modebtn" id="modeBtn" aria-label="מעבר למצב לילה">🌙</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -1398,6 +1404,8 @@ body:not(.moreOn) #moreHd, body:not(.moreOn) #planBar, body:not(.moreOn) #tplBar
   </div>
   <div class="catbar" id="catBar" hidden></div>
   <h2 class="morehd" id="moreHd">✨ עוד: כלים, זוגיות והגדרות מהירות</h2>
+  <button type="button" class="ddbtn" id="ddMore">🧹 ניקוי כפילויות במשימות</button>
+  <div class="ddbar" id="ddBar" hidden></div>
   <div class="shab" id="shabCard" hidden></div>
   <div class="kids" id="kidsCard" hidden></div>
   <div class="starworld" id="starWorld" hidden></div>
@@ -5830,6 +5838,66 @@ function k6Brain(m){
   setTimeout(() => inp.focus(), 80);
 }
 
+
+/* ---- dedup-done: מנקה כפילויות ---- */
+const ddNums = x => (String(x || '').match(/\d+/g) || []).join(',');
+const ddNorm = x => String(x || '').toLowerCase().replace(/[^\p{L}\d]+/gu, ' ').trim();
+function ddSame(a, b){
+  if (a.id === b.id || a.done || b.done) return false;
+  const wa = a.who || 'both', wb = b.who || 'both';
+  if (wa !== wb && wa !== 'both' && wb !== 'both') return false;
+  if (!!a.priv !== !!b.priv) return false;
+  if (ddNums(a.title) !== ddNums(b.title)) return false;   // מפגש 1 ≠ מפגש 2
+  if (a.due && b.due && Math.abs(parse(a.due) - parse(b.due)) > 3 * 864e5) return false;
+  if (ddNorm(a.title) === ddNorm(b.title)) return true;
+  const A = dTok(a.title), B = dTok(b.title); if (!A.size || !B.size) return false;
+  let n = 0; A.forEach(w => { if (B.has(w)) n++; });
+  const small = Math.min(A.size, B.size);
+  if (n === small && (small >= 2 || ddNums(a.title))) return true;            // אחת מוכלת בשנייה
+  return n / (A.size + B.size - n) >= 0.6 && n >= 2;
+}
+function ddScore(t){ return (t.time ? 3 : 0) + (t.due ? 2 : 0) + (t.star ? 2 : 0) + Math.min(3, String(t.note || '').length / 40) + Math.min(2, String(t.title || '').length / 30) + ((t.steps || []).length ? 1 : 0) + (t.repeat ? 1 : 0); }
+function ddGroups(){
+  const open = tasks.filter(t => !t.done && !t.kidIdea), seen = new Set(), out = [];
+  open.forEach(t => { if (seen.has(t.id)) return; const g = [t]; open.forEach(u => { if (!seen.has(u.id) && u.id !== t.id && g.some(x => ddSame(x, u))) g.push(u); }); if (g.length > 1) { g.forEach(x => seen.add(x.id)); g.sort((x, y) => ddScore(y) - ddScore(x) || (x.created || 0) - (y.created || 0)); out.push(g); } });
+  return out;
+}
+function ddLine(t){ return [t.due ? fmt(t.due) : 'בלי תאריך', t.time || '', WHO[t.who] || (kidOf(t.who) || {}).name || ''].filter(Boolean).join(' · '); }
+function ddOpen(){
+  const gs = ddGroups();
+  const w = document.createElement('div'); w.className = 'alrt dd'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
+  const f = document.createElement('div'); f.className = 'ab lpop'; w.append(f); w.onclick = e => { if (e.target === w) w.remove(); };
+  const h = document.createElement('h3'); h.textContent = '🧹 ניקוי כפילויות'; f.append(h);
+  if (!gs.length) { const p = document.createElement('p'); p.textContent = '✨ אין כפילויות. הרשימה נקייה!'; f.append(p); const c = document.createElement('button'); c.type = 'button'; c.textContent = 'סגירה'; c.onclick = () => w.remove(); f.append(c); document.body.append(w); return; }
+  const p = document.createElement('p'); p.className = 'ddhint'; p.textContent = 'מצאתי ' + gs.length + (gs.length === 1 ? ' משימה שמופיעה' : ' משימות שמופיעות') + ' יותר מפעם אחת. הירוקה נשארת (הכי מפורטת), והמסומנות נמחקות. אפשר לשנות.'; f.append(p);
+  const picks = [];
+  gs.forEach(g => {
+    const box = document.createElement('div'); box.className = 'ddg'; let keep = g[0].id;
+    const rows = g.map(t => { const r = document.createElement('label'); r.className = 'ddr'; const c = document.createElement('input'); c.type = 'radio'; c.name = 'dd' + g[0].id; c.checked = t.id === keep; c.onchange = () => { keep = t.id; draw(); };
+      const tx = document.createElement('span'); const b = document.createElement('b'); b.textContent = t.title; const sm = document.createElement('small'); sm.textContent = ddLine(t) + (t.note ? ' · ' + String(t.note).slice(0, 60) : ''); tx.append(b, sm); const tag = document.createElement('i'); r.append(c, tx, tag); box.append(r); return {t, r, tag}; });
+    const draw = () => rows.forEach(x => { const k = x.t.id === keep; x.r.classList.toggle('keep', k); x.tag.textContent = k ? '✓ נשארת' : '🗑 תימחק'; });
+    draw(); picks.push(() => ({keep: g.find(t => t.id === keep), drop: g.filter(t => t.id !== keep)})); f.append(box);
+  });
+  const go = document.createElement('button'); go.type = 'button'; go.className = 'ddgo'; const nDrop = gs.reduce((a, g) => a + g.length - 1, 0); go.textContent = '🧹 למחוק ' + nDrop + ' כפילויות';
+  go.onclick = async () => {
+    go.disabled = true; const undos = []; let n = 0;
+    for (const pk of picks) { const {keep, drop} = pk(); const notes = drop.map(t => String(t.note || '').trim()).filter(x => x && !String(keep.note || '').includes(x));
+      if (!keep.note && notes.length) await write(keep.id, {note: notes[0].slice(0, 2000)});
+      for (const t of drop) { const u = await removeTask(t); if (u) { undos.push(u); n++; } } }
+    w.remove(); confetti(); toast('🧹 נמחקו ' + n + ' כפילויות', undos.length ? async () => { for (const u of undos) await u(); } : undefined);
+  };
+  const c = document.createElement('button'); c.type = 'button'; c.textContent = 'ביטול'; c.onclick = () => w.remove();
+  f.append(go, c); document.body.append(w);
+}
+function ddTick(){
+  const b = document.getElementById('ddBar'); if (!b) return;
+  const n = (alertRole === 'me' || alertRole === 'her') && !kidsMode ? ddGroups().length : 0;
+  b.hidden = !n; if (!n) return; b.textContent = '';
+  const s = document.createElement('span'); s.textContent = '🧹 ' + (n === 1 ? 'משימה אחת מופיעה פעמיים' : n + ' משימות מופיעות פעמיים');
+  const k = document.createElement('button'); k.type = 'button'; k.textContent = 'לנקות'; k.onclick = ddOpen; b.append(s, k);
+}
+(function(){ const b = document.getElementById('ddMore'); if (b) b.onclick = ddOpen; const bar = document.getElementById('ddBar'), l = document.getElementById('list'); if (bar && l) l.before(bar); })();
+
 function renderBudget(){
   try { renderBills(); } catch(e){}
   if (!bCur) { const n = new Date(); bCur = {y: n.getFullYear(), m: n.getMonth()}; }
@@ -5881,7 +5949,7 @@ const timer = setTimeout(() => status('החיבור לוקח זמן… ודאו 
   db.collection('tasks').onSnapshot(snap => {
     clearTimeout(timer); status('');
     const prevT = new Map(tasks.map(t => [t.id, t])), first = !tasks.length && !newsTick.done;
-    tasks = snap.docs.map(d => ({id: d.id, ...d.data()})).filter(privOk);
+    tasks = snap.docs.map(d => ({id: d.id, ...d.data()})).filter(privOk); setTimeout(() => { try { ddTick(); } catch(e){} }, 0);
     newsTick.done = true; if (!first) newsTick(prevT);
     calSoon();
     if (editId && !tasks.some(t => t.id === editId)) editId = null;
