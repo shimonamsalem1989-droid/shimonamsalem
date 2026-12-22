@@ -55,6 +55,7 @@
     LS.set('amsalem-family', code); location.hash = 'f=' + code; location.reload();
   }, true]]); }
   else if (/[&#]k=m[0-9a-z]{3,12}/.test(location.hash)) LS.set('amsalem-role', 'kids');
+  else if (/[&#]u=(me|her)(?![a-z])/.test(location.hash)) { const um = location.hash.match(/[&#]u=(me|her)(?![a-z])/)[1]; if (LS.get('amsalem-role') !== um) { LS.set('amsalem-role', um); LS.set('amsalem-kidsmode', '0'); } }
   else if (!LS.get('amsalem-role')) gate('<h1>שלום! 👋</h1><p>מי משתמש בטלפון הזה?<br><small>כך המוח יודע מי זה "אני".</small></p>', [
     ['שמעון', g => { LS.set('amsalem-role', 'me'); g.remove(); }],
     ['שירן', g => { LS.set('amsalem-role', 'her'); location.reload(); }],
@@ -1328,6 +1329,7 @@ body:not(.moreOn) #moreHd, body:not(.moreOn) #planBar, body:not(.moreOn) #tplBar
 .morehd{font:800 20px Heebo,sans-serif;color:#13213f;margin:6px 2px 10px}
 .tabbar{grid-template-columns:repeat(7,minmax(0,1fr))!important}.tabbar button{font-size:10.5px!important}
 #starWorld[hidden],#inbCard[hidden],#pollCard[hidden],#stepCard[hidden],#kidsCard[hidden]{display:none!important}
+#privChip[aria-pressed=true]{background:#13213f!important;color:#fff!important;border-color:#13213f!important}.pv4{margin:6px 0}.plbox{display:grid;gap:6px;background:#fffaf0;border:1.5px solid #e5d9bd;border-radius:14px;padding:10px;margin:8px 0}.plbox small{color:var(--mute)}.pl4{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pl4 b{min-width:70px}.pl4 button,.pl4w{min-height:38px;padding:0 12px;border-radius:12px;font:700 14px Heebo,sans-serif}.pl4w{display:inline-flex;align-items:center;background:#e7f9ee;color:#047857;text-decoration:none}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><button type="button" class="modebtn" id="modeBtn" aria-label="מעבר למצב לילה">🌙</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -1340,7 +1342,7 @@ body:not(.moreOn) #moreHd, body:not(.moreOn) #planBar, body:not(.moreOn) #tplBar
       <button class="go" id="go" type="submit">הוספה</button>
     </div>
     <div class="chips" id="chips" role="group" aria-label="בחירה מהירה">
-      <button type="button" data-cd="today" aria-pressed="false">היום</button><button type="button" data-cd="tomorrow" aria-pressed="false">מחר</button><i></i><button type="button" data-cw="me" aria-pressed="false">שמעון</button><button type="button" data-cw="her" aria-pressed="false">שירן</button><button type="button" data-cw="both" aria-pressed="false">שנינו</button>
+      <button type="button" data-cd="today" aria-pressed="false">היום</button><button type="button" data-cd="tomorrow" aria-pressed="false">מחר</button><i></i><button type="button" data-cw="me" aria-pressed="false">שמעון</button><button type="button" data-cw="her" aria-pressed="false">שירן</button><button type="button" data-cw="both" aria-pressed="false">שנינו</button><button type="button" id="privChip" aria-pressed="false" title="רק אני רואה">🔒 פרטית</button>
     </div>
     <button type="button" class="more-l" id="detBtn" aria-expanded="false">+ תאריך, שעה, של מי</button><label class="snapl" id="snapL" hidden>📷 צילום מכתב או הודעה<input type="file" id="snapIn" accept="image/*" hidden></label>
     <div class="det" id="det" hidden>
@@ -1358,7 +1360,9 @@ body:not(.moreOn) #moreHd, body:not(.moreOn) #planBar, body:not(.moreOn) #tplBar
 
   <div class="bar">
     <div class="who" role="group" aria-label="של מי">
-      <button type="button" data-p="all" aria-pressed="true">כולם</button>
+      <button type="button" data-p="mine" aria-pressed="false">👤 שלי</button>
+      <button type="button" data-p="shared" aria-pressed="false">👫 משותפות</button>
+      <button type="button" data-p="all" aria-pressed="true">הכל</button>
       <button type="button" data-p="me" aria-pressed="false">שמעון</button>
       <button type="button" data-p="her" aria-pressed="false">שירן</button>
     </div>
@@ -1428,6 +1432,7 @@ body:not(.moreOn) #moreHd, body:not(.moreOn) #planBar, body:not(.moreOn) #tplBar
       <label class="tg"><input type="checkbox" id="sWeekly"><span>סיכום שבועי חכם לשניכם בכל יום שישי בבוקר</span></label>
       <label class="tg"><input type="checkbox" id="sVoice"><span>המוח עונה בקול אחרי דיבור</span></label>
       <label class="tg"><input type="checkbox" id="sInvite"><span>להזמין אותה לאירועים ביומן Google</span></label>
+      <div class="plbox"><b>🔗 קישור אישי לכל אחד</b><small>הקישור נפתח ישר על המשימות שלו, בלי לבחור שם. הוא נותן גישה מלאה לרשימה, אז שולחים אותו רק לבני הבית.</small><div id="plinks"></div></div>
       <h3 class="sh">זמני שבת</h3>
       <label class="fl">העיר שלכם<select id="sCity"></select></label>
       <p class="small">כניסת השבת וצאתה יופיעו בלוח, בימי שישי ושבת. הזמנים מחושבים בקירוב, בטווח של דקה או שתיים.</p>
@@ -1880,7 +1885,7 @@ function taskRow(t, t0){
   li.className = 'task' + (t.done ? ' done' : '') + (!t.done && t.due === t0 ? ' isToday' : '');
   li.innerHTML = '<button class="chk" type="button"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><div class="tt" tabindex="0" role="button"></div><div class="meta"></div></div><button class="edbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg><span>עריכה</span></button>';
   const tt = li.querySelector('.tt');
-  tt.textContent = t.title; if (t.star && !t.done) li.classList.add('star');
+  tt.textContent = (t.priv ? '🔒 ' : '') + t.title; if (t.star && !t.done) li.classList.add('star');
   tt.setAttribute('aria-label', 'פתיחה: ' + t.title);
   tt.onclick = () => { editId = t.id; render(); };
   tt.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tt.click(); } };
@@ -1976,6 +1981,7 @@ function editRow(li, t){
   close.onclick = () => { editId = null; render(); };
   del.onclick = async () => { editId = null; const u = await removeTask(t); toast('המשימה נמחקה', u); };
   li.onkeydown = e => { if (e.key === 'Escape') close.click(); if (e.key === 'Enter' && e.target.tagName === 'INPUT') save.click(); };
+  try { privEdit(li, t, save); } catch(e){}
   setTimeout(() => ti.focus(), 0);
   return li;
 }
@@ -1983,11 +1989,11 @@ function editRow(li, t){
 let editDrawn = false;
 function render(){
   editDrawn = false; renderKidsMode();
-  if (!['all','me','her'].includes(person)) person = 'all';
+  if (!['all','me','her','mine','shared'].includes(person)) person = 'all';
   { const wg = document.querySelector('.who[aria-label="של מי"]'); if (wg) { wg.querySelectorAll('[data-m]').forEach(b => b.remove()); wg.style.display = view === 'kids' ? 'none' : ''; } }
   const t0 = today();
   const kidT = t => members().some(m => m.id === t.who); // מטלות הבנות – בלשונית ילדים
-  const mine = t => !kidT(t) && (person === 'all' || t.who === person || t.who === 'both') && (!catF || view !== 'month' || catOf(t) === catF);
+  const mine = t => !kidT(t) && (person === 'all' || (person === 'mine' ? t.who === myRole() : person === 'shared' ? t.who === 'both' : (t.who === person || t.who === 'both'))) && (!catF || view !== 'month' || catOf(t) === catF);
   const gi = t => GROUPS.findIndex(g => g[0] === groupOf(t, t0)); const open = tasks.filter(t => !t.done && mine(t)).sort((a,b) => gi(a) - gi(b) || (b.star ? 1 : 0) - (a.star ? 1 : 0) || (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : (b.created||0) - (a.created||0)));
   const done = tasks.filter(t => t.done && mine(t)).sort((a,b) => (b.doneAt||0) - (a.doneAt||0));
   const allOpen = tasks.filter(t => !t.done && !kidT(t)).length;
@@ -2078,7 +2084,8 @@ function status(msg){ $('st').textContent = msg || ''; }
 async function write(id, patch){ try { brainLearn(id, patch); } catch(e){} if (!db) return status('אין חיבור לשמירה'); try { await db.collection('tasks').doc(id).update(patch); } catch(e){ status('השמירה נכשלה'); } }
 async function addTask(s){
   if (!db) { status('אין חיבור לשמירה. נסו לרענן את הדף.'); return null; }
-  const row = {...(typeof s.ev === 'boolean' ? {ev: s.ev} : {}), place: s.place || '', steps: cleanSteps(s.steps), star: !!s.star, remind: s.remind || '', rotate: !!(s.rotate && s.repeat), title: s.title.trim().slice(0,200), who: s.who || 'both', due: s.due || '', time: s.time || '', repeat: s.repeat || '', note: s.note || '', done: false, created: Date.now(), doneAt: null, by: (alertRole === 'her' || alertRole === 'me' ? alertRole : speaker), ...(s.bill ? {bill: true, amount: +s.amount || 0} : {}), ...(TCATS[s.cat] ? {cat: s.cat} : {}), ...(+s.mins > 0 ? {mins: Math.min(600, Math.round(+s.mins))} : {})};
+  const pv = !!(s.priv || chip.priv) && myRole() !== 'kids'; if (pv) s = {...s, who: myRole()};
+  const row = {...(pv ? {priv: true} : {}), ...(typeof s.ev === 'boolean' ? {ev: s.ev} : {}), place: s.place || '', steps: cleanSteps(s.steps), star: !!s.star, remind: s.remind || '', rotate: !!(s.rotate && s.repeat), title: s.title.trim().slice(0,200), who: s.who || 'both', due: s.due || '', time: s.time || '', repeat: s.repeat || '', note: s.note || '', done: false, created: Date.now(), doneAt: null, by: (alertRole === 'her' || alertRole === 'me' ? alertRole : speaker), ...(s.bill ? {bill: true, amount: +s.amount || 0} : {}), ...(TCATS[s.cat] ? {cat: s.cat} : {}), ...(+s.mins > 0 ? {mins: Math.min(600, Math.round(+s.mins))} : {})};
   if (row.repeat && !row.due) row.due = today();
   try { const ref = await db.collection('tasks').add(row); return ref.id; } catch(e){ status('ההוספה נכשלה'); return null; }
 }
@@ -2160,7 +2167,7 @@ function clean(arr){
     who: validWho(x && x.who) ? x.who : 'both',
     due: okDate(x && x.due), time: okTime(x && x.time),
     repeat: REP[x && x.repeat] ? x.repeat : '',
-    star: !!(x && x.star),
+    star: !!(x && x.star), priv: !!(x && x.priv),
     place: String(x && x.place || '').trim().slice(0, 80),
     steps: cleanSteps(x && x.steps),
     remind: [...new Set(String((x && x.remind) || '').split(/[,\s]+/).map(Number).filter(n => [10, 30, 60, 90, 120, 1440].includes(n)))].sort((a, b) => b - a).join(','),
@@ -2226,7 +2233,7 @@ function brainPrompt(text, spoken){
     (members().length ? 'בני משפחה נוספים (who = ה-id): ' + members().map(x => x.name + ' = ' + x.id).join(', ') + '.\n' : '') +
     'remind (לא חובה): דקות לתזכורת לפני משימה עם שעה, אם התבקשה ("תזכיר לי שעה לפני" = 60, "שעה וחצי לפני" = 90, "חצי שעה לפני" = 30, "יום לפני" = 1440). כמה תזכורות = מופרדות בפסיק ("יום לפני וחצי שעה לפני" = "1440,30"). rotate=true למשימה קבועה בתורות ("כל שבוע בתורות").\n' +
     'place: מקום או כתובת אם נאמרו ("בקריה", "ברחוב הרצל 5 אשדוד"), לניווט. steps: רשימת שלבים קצרים אם המשימה מורכבת או שהתבקש לפרק אותה לשלבים ("תפרק את המסיבה לשלבים" = update עם steps). מספר טלפון שנאמר נשמר ב-note.\n' +
-    'star=true אם נאמר שהמשימה חשובה או דחופה.\n' +
+    'star=true אם נאמר שהמשימה חשובה או דחופה. priv=true אם נאמר שהמשימה פרטית, סודית, הפתעה, "רק לי" או "שלא יראו" (משימה פרטית תמיד של מי שמדבר).\n' +
     'who: me (' + WHO.me + '), her (' + WHO.her + ') או both (שניהם או לא צוין). due: YYYY-MM-DD או "". time: HH:MM או "". repeat: daily, weekly, biweekly (כל שבועיים), monthly, yearly (כל שנה), wd:0,3 (ימים מסוימים: 0=ראשון ... 6=שבת, למשל "כל ראשון ורביעי" = wd:0,3) או "".\n' +
     '"מחר", "ביום שישי" (הקרוב הבא) הופכים לתאריך לפי רשימת הימים. "בחמש" בלי בוקר = 17:00; "בבוקר" 09:00, "בצהריים" 13:00, "בערב" 19:00 אם לא נאמרה שעה. שעה בלי תאריך = היום. "כל יום שלישי" = weekly עם due של יום שלישי הקרוב.\n' +
     '"בעוד X ימים/שבועות/חודש" = חשב מהיום. "בשבוע הבא" בלי יום = יום ראשון הבא. "בסוף השבוע" = יום שישי הקרוב. "בתחילת החודש" = ה-1 בחודש הבא. "הערב" = היום 19:00 אם לא נאמרה שעה. "תזכיר לי ..." = משימה חדשה (ועם remind רק אם נאמר כמה זמן לפני).\n' +
@@ -2495,7 +2502,7 @@ const lockNeeded = () => settings.lockPin && (LK.mode === 'app' || (LK.mode === 
 document.addEventListener('visibilitychange', () => { if (document.hidden) { LK.hidAt = Date.now(); if (LK.open) LK.open = Math.min(LK.open, Date.now()); } else if (lockNeeded()) lockScreen(); });
 setInterval(() => { if (!document.hidden && LK.open && lockNeeded() && LK.mode === 'app') { /* פעיל – מאריכים */ LK.open = Date.now(); } }, 60000);
 
-function fillSettings(){
+function fillSettings(){ try { personalLinks(); } catch(e){}
   setTimeout(lockInfo, 0);
   $('sMorning').checked = settings.morningPush !== false; $('sNight').checked = settings.night === true; $('sPal').value = PALS[settings.pal] ? settings.pal : 'sapphire';
   const set = (id, v) => { const el = $(id); if (el && document.activeElement !== el) el.value = v || ''; };
@@ -2563,14 +2570,14 @@ function renderLate(late, t0){
   b.append(sp, b1, b2, b3);
 }
 /* ---- צ'יפים מהירים ---- */
-const chip = {due: '', who: ''};
+const chip = {due: '', who: '', priv: false};
 function chipUi(){
   document.querySelectorAll('[data-cd]').forEach(b => b.setAttribute('aria-pressed', !!chip.due && chip.due === (b.dataset.cd === 'today' ? today() : addDays(today(), 1))));
   document.querySelectorAll('[data-cw]').forEach(b => b.setAttribute('aria-pressed', chip.who === b.dataset.cw));
 }
 document.querySelectorAll('[data-cd]').forEach(b => b.onclick = () => { const d = b.dataset.cd === 'today' ? today() : addDays(today(), 1); chip.due = chip.due === d ? '' : d; chipUi(); });
 document.querySelectorAll('[data-cw]').forEach(b => b.onclick = () => { chip.who = chip.who === b.dataset.cw ? '' : b.dataset.cw; chipUi(); });
-function resetChips(){ chip.due = ''; chip.who = ''; chipUi(); }
+function resetChips(){ chip.due = ''; chip.who = ''; chip.priv = false; chipUi(); { const pc = document.getElementById('privChip'); if (pc) pc.setAttribute('aria-pressed', 'false'); } }
 /* ---- "הבנתי ככה" ---- */
 function showHeard(items){
   const h = $('heard'); h.textContent = '';
@@ -5644,6 +5651,35 @@ function brainAsk(a, spoken){
 let moreOn = false;
 (function(){ const ib = document.getElementById('inbCard'), l = document.getElementById('list'); if (ib && l) l.before(ib); const lb = document.getElementById('lateBar'); if (lb && l) l.before(lb); try { if (localStorage.getItem('amsalem-view') === 'more') moreOn = true; } catch(e){} })();
 
+
+/* ---- people4-done: כל אחד נפתח על שלו, משימות פרטיות, שלי/משותפות, קישור אישי ---- */
+function myRole(){ let r = ''; try { r = localStorage.getItem('amsalem-role') || ''; } catch(e){} return r === 'her' ? 'her' : r === 'kids' ? 'kids' : 'me'; }
+function privOk(t){ return !t.priv || (myRole() !== 'kids' && (t.by || 'me') === myRole()); }
+(function(){
+  try { if (!sessionStorage.getItem('amsalem-psess') && myRole() !== 'kids') { sessionStorage.setItem('amsalem-psess', '1'); person = 'mine'; } } catch(e){}
+  const pc = document.getElementById('privChip');
+  if (pc) { if (myRole() === 'kids') pc.hidden = true; pc.onclick = () => { chip.priv = !chip.priv; pc.setAttribute('aria-pressed', chip.priv); if (chip.priv) { chip.who = ''; chipUi(); } }; }
+  const fix = () => { const other = myRole() === 'her' ? 'me' : 'her'; document.querySelectorAll('.bar [data-p="' + myRole() + '"]').forEach(b => b.hidden = true); document.querySelectorAll('.bar [data-p="' + other + '"]').forEach(b => b.hidden = false); };
+  fix();
+})();
+function privEdit(li, t, save){
+  if (myRole() === 'kids' || !['me','her','both'].includes(t.who || 'both')) return;
+  const l = document.createElement('label'); l.className = 'tg pv4';
+  const c = document.createElement('input'); c.type = 'checkbox'; c.checked = !!t.priv;
+  const sp = document.createElement('span'); sp.textContent = '🔒 משימה פרטית (רק אני רואה אותה)';
+  l.append(c, sp);
+  const eb = li.querySelector('.eb'); if (eb) eb.before(l); else li.append(l);
+  const orig = save.onclick;
+  save.onclick = () => { const ti = li.querySelector('input'); const ok = ti && ti.value.trim(); orig(); if (ok && c.checked !== !!t.priv) write(t.id, c.checked ? {priv: true, by: myRole(), who: myRole()} : {priv: false}); };
+}
+function personalLinks(){
+  let fam = ''; try { fam = localStorage.getItem('amsalem-family') || ''; } catch(e){}
+  const box = document.getElementById('plinks'); if (!box || !fam) return; box.textContent = '';
+  const base = location.origin + location.pathname + '#f=' + fam;
+  const mk = (who, name, emo) => { const r = document.createElement('div'); r.className = 'pl4'; const b = document.createElement('b'); b.textContent = emo + ' ' + name; const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ghost'; btn.textContent = '📋 להעתיק קישור'; btn.onclick = async () => { const u = base + '&u=' + who; try { await navigator.clipboard.writeText(u); toast('הקישור של ' + name + ' הועתק ✓'); } catch(e){ prompt('הקישור של ' + name + ':', u); } }; const wa = document.createElement('a'); wa.className = 'pl4w'; wa.textContent = '💬 וואטסאפ'; wa.target = '_blank'; wa.rel = 'noopener'; wa.href = 'https://wa.me/?text=' + encodeURIComponent('הקישור האישי שלך לאמסלם משימות: ' + base + '&u=' + who); r.append(b, btn, wa); box.append(r); };
+  mk('me', WHO.me, '👨'); mk('her', WHO.her, '👩');
+}
+
 function renderBudget(){
   try { renderBills(); } catch(e){}
   if (!bCur) { const n = new Date(); bCur = {y: n.getFullYear(), m: n.getMonth()}; }
@@ -5695,7 +5731,7 @@ const timer = setTimeout(() => status('החיבור לוקח זמן… ודאו 
   db.collection('tasks').onSnapshot(snap => {
     clearTimeout(timer); status('');
     const prevT = new Map(tasks.map(t => [t.id, t])), first = !tasks.length && !newsTick.done;
-    tasks = snap.docs.map(d => ({id: d.id, ...d.data()}));
+    tasks = snap.docs.map(d => ({id: d.id, ...d.data()})).filter(privOk);
     newsTick.done = true; if (!first) newsTick(prevT);
     calSoon();
     if (editId && !tasks.some(t => t.id === editId)) editId = null;
