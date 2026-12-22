@@ -1330,6 +1330,27 @@ body:not(.moreOn) #moreHd, body:not(.moreOn) #planBar, body:not(.moreOn) #tplBar
 .tabbar{grid-template-columns:repeat(7,minmax(0,1fr))!important}.tabbar button{font-size:10.5px!important}
 #starWorld[hidden],#inbCard[hidden],#pollCard[hidden],#stepCard[hidden],#kidsCard[hidden]{display:none!important}
 #privChip[aria-pressed=true]{background:#13213f!important;color:#fff!important;border-color:#13213f!important}.pv4{margin:6px 0}.plbox{display:grid;gap:6px;background:#fffaf0;border:1.5px solid #e5d9bd;border-radius:14px;padding:10px;margin:8px 0}.plbox small{color:var(--mute)}.pl4{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pl4 b{min-width:70px}.pl4 button,.pl4w{min-height:38px;padding:0 12px;border-radius:12px;font:700 14px Heebo,sans-serif}.pl4w{display:inline-flex;align-items:center;background:#e7f9ee;color:#047857;text-decoration:none}
+.k6main{width:100%;min-height:48px;margin:6px 0;background:linear-gradient(135deg,#1d4ed8,#3b82f6)!important;color:#fff!important;font-weight:800!important;border-radius:14px!important}
+.k6row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}.k6row button{min-height:36px;padding:0 12px;border-radius:12px;font:700 13.5px Heebo,sans-serif;background:#fff;border:1.5px solid var(--mc,#ccc);color:#13213f}
+.k6in{width:100%;min-height:48px;border:1.5px solid #d9cfb8;border-radius:14px;padding:0 12px;font:500 16px Heebo,sans-serif;box-sizing:border-box;background:#fff}
+.k6l{display:block;margin:10px 0 4px;font-size:14px;color:#13213f}.k6kids,.k6seg{display:flex;gap:6px;flex-wrap:wrap}
+.k6k,.k6o{min-height:40px!important;padding:0 13px!important;border-radius:20px!important;border:1.5px solid #d9cfb8!important;background:#fff!important;font:700 14px Heebo,sans-serif!important;color:#13213f!important;box-shadow:none!important;width:auto!important}
+.k6k.on{background:var(--mc,#13213f)!important;border-color:var(--mc,#13213f)!important;color:#fff!important}.k6o.on{background:#13213f!important;border-color:#13213f!important;color:#fff!important}
+.k6go{width:100%;min-height:50px;margin-top:12px;background:#16a34a!important;color:#fff!important;font-weight:800!important;border-radius:14px!important}
+.k6lg{display:grid;gap:2px;padding:8px 0;border-bottom:1px solid #eee}.k6lg small{color:var(--mute)}.k6lg span{color:#334}
+.k6br{position:fixed;inset:0;z-index:9000;background:#f6f8ff;display:flex;flex-direction:column;direction:rtl;font-family:Heebo,sans-serif}
+.k6hd{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--mc,#2f7bf5);color:#fff;font-size:19px}.k6hd button{background:rgba(255,255,255,.25);color:#fff;border:0;border-radius:50%;width:40px;height:40px;font-size:18px}
+.k6br>.k6seg{padding:10px 12px 4px;justify-content:center}
+.k6log{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.k6b{max-width:86%;padding:10px 13px;border-radius:18px;font-size:17px;line-height:1.45;display:grid;gap:6px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.k6b.ai{align-self:flex-start;background:#fff;border-bottom-right-radius:6px}.k6b.kid{align-self:flex-end;background:var(--mc,#2f7bf5);color:#fff;border-bottom-left-radius:6px}
+.k6en{direction:ltr;justify-self:start;min-height:38px;padding:0 12px;border-radius:12px;border:0;background:#e0ecff;color:#1e3a8a;font:700 16px Heebo,sans-serif}
+.k6rep{justify-self:end;border:0;background:none;font-size:18px;min-height:30px}
+.k6tools{display:flex;justify-content:center;padding:2px}.k6lang{min-height:34px;padding:0 12px;border-radius:16px;border:1.5px solid #c7d2fe;background:#fff;font:700 13.5px Heebo,sans-serif}
+.k6in-row{display:flex;gap:6px;padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e5e7eb}
+.k6in-row .k6in{flex:1}.k6in-row button{min-width:48px;min-height:48px;border-radius:50%;border:0;font-size:20px;background:#eef2ff}
+.k6mic{background:var(--mc,#2f7bf5)!important;color:#fff}.k6mic.on{animation:k6p 1s infinite}.k6cam.on{background:#fde68a!important}.k6send{background:#16a34a!important;color:#fff}
+@keyframes k6p{50%{transform:scale(1.12);box-shadow:0 0 0 8px rgba(47,123,245,.2)}}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" id="gear">הגדרות</button><button type="button" class="modebtn" id="modeBtn" aria-label="מעבר למצב לילה">🌙</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -3398,7 +3419,7 @@ function renderKids(t0){
   box.append(hb); box.hidden = false;
   if (!open) return;
   { const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'kmbtn'; mb.textContent = '🧒 מעבר למצב ילדים'; mb.onclick = () => setKidsMode(true); box.append(mb); const fsb = document.createElement('button'); fsb.type = 'button'; fsb.className = 'kmbtn'; fsb.textContent = '📺 מסך משפחתי'; fsb.onclick = famScreen; box.append(fsb); box.append(weekBox(), dutyBox(), schoolBox(), healthBox(), xFold('clean', '🧹 לוח ניקיון שבועי', cleanBox), xFold('rides', '🚗 הסעות וחוגים', ridesBox), xFold('pocket', '💰 דמי כיס', pocketBox), xFold('aim', '🎯 יעדים אישיים', aimBox), xFold('poll', '🗳 סקר משפחתי', pollBox), xFold('lock', '🔐 שעות מנוחה ובוקר טוב', lockBox)); }
-  drawRewardReqs(box, parent); kidIdeasBoss(box); kidLeaderBanner(box);
+  drawRewardReqs(box, parent); try { k6Bar(box); } catch(e){} kidIdeasBoss(box); kidLeaderBanner(box);
   if (pend.length && !parent) { const pn = document.createElement('p'); pn.className = 'pendnote'; pn.textContent = '⏳ ' + (pend.length === 1 ? 'מטלה אחת מחכה' : pend.length + ' מטלות מחכות') + ' לאישור של ' + WHO.me + '. הכוכב נכנס רק אחרי האישור.'; box.append(pn); }
   ms.forEach(m => {
     const k = document.createElement('div'); k.className = 'kid'; k.style.setProperty('--mc', m.color);
@@ -3406,7 +3427,7 @@ function renderKids(t0){
     if (window.__famUrl) { const lk = document.createElement('button'); lk.type = 'button'; lk.className = 'klink'; lk.textContent = '📲 קישור לטלפון שלה'; lk.onclick = async () => { const u = window.__famUrl() + '&k=' + m.id; const txt = 'היי ' + m.name + ' ⭐ זו האפליקציה של המטלות שלך. פתחי ושמרי במסך הבית:\n' + u; try { if (navigator.share) await navigator.share({text: txt}); else { await navigator.clipboard.writeText(u); toast('הקישור הועתק ✓'); } } catch(e){} }; k.append(lk); }
     const kn = document.createElement('div'); kn.className = 'kn'; const dot = document.createElement('i'); const nm = document.createElement('span'); nm.textContent = m.name; const ks = document.createElement('span'); ks.className = 'ks'; ks.textContent = '⭐ ' + st + ' / ' + goal + ' · 💰 ' + balanceOf(m.id); kn.append(dot, nm, ks); kidBadges(nm, m.id);
     const bar = document.createElement('div'); bar.className = 'kbar'; const fill = document.createElement('div'); fill.style.width = Math.min(100, Math.round(st / goal * 100)) + '%'; bar.append(fill);
-    k.append(kn, bar);
+    k.append(kn, bar); try { k6KidRow(k, m); } catch(e){}
     if (st >= goal) { const p = document.createElement('p'); p.className = 'prize'; p.textContent = '🎉 הגיעה ליעד השבועי!' + (prize ? ' 🎁 ' + prize : ''); k.append(p); }
     const kc = document.createElement('div'); kc.className = 'kc';
     const todo = tasks.filter(t => !t.done && !t.kidIdea && t.who === m.id && (!t.due || t.due <= t0 || t.kidDone)).sort((a, b) => key(a) < key(b) ? -1 : 1);
@@ -4532,7 +4553,7 @@ setInterval(() => { try { if (starBoss() && !kidsMode) tasks.filter(t => t.kidId
 /* תוספות בעולם של הבת */
 function kidExtras(card, m){
   const r = K4('div', 'kxtra');
-  r.append(K4b('💡 אני רוצה לעזור ב…', () => kidIdea(m)), K4b('💝 עשיתי מעשה טוב', () => kidDeed(m)), K4b('🎨 העיצוב שלי', () => kidThemePick(m)));
+  r.append(K4b('🤖 לדבר עם המוח', () => k6Brain(m)), K4b('➕ משימה חדשה שלי', () => k6Self(m)), K4b('💡 אני רוצה לעזור ב…', () => kidIdea(m)), K4b('💝 עשיתי מעשה טוב', () => kidDeed(m)), K4b('🎨 העיצוב שלי', () => kidThemePick(m)));
   const mine = tasks.filter(t => t.kidIdea && !t.done && t.who === m.id); mine.forEach(t => r.append(K4('div', 'hsr cpw', '💡 ' + t.title + ' · מחכה לאבא')));
   const vs = voiceData.filter(v => v.kid === m.id && v.seen).sort((a, b) => b.at - a.at);
   if (vs.length) r.append(K4b('🎙 ההודעות של אבא (' + vs.length + ')', () => { const P = k4Pop('🎙 ההודעות של אבא'); vs.slice(0, 20).forEach(v => { const row = K4('div', 'vli'); const d = new Date(v.at); row.append(K4('span', '', d.getDate() + '/' + (d.getMonth() + 1) + (v.thx ? ' · 💛' : ''))); const a = document.createElement('audio'); a.controls = true; a.src = v.data; row.append(a); P.f.append(row); }); P.f.append(K4b('סגירה', P.close)); }, 'nbox'));
@@ -5680,6 +5701,135 @@ function personalLinks(){
   mk('me', WHO.me, '👨'); mk('her', WHO.her, '👩');
 }
 
+
+/* ---- kids6-done: הוספת משימות לבנות + המוח של הבנות (שיעורים ואנגלית) ---- */
+let k6Log = [];
+const k6Parent = () => (alertRole === 'me' || alertRole === 'her') && !kidsMode;
+const k6First = m => String(m.name || '').split(' ')[0];
+const K6REP = [['', 'פעם אחת'], ['daily', 'כל יום'], ['weekly', 'כל שבוע']];
+function k6Seg(opts, val, on){ const w = K4('div', 'k6seg'); const draw = v => { w.textContent = ''; opts.forEach(([k, l]) => { const b = K4('button', 'k6o' + (k === v ? ' on' : ''), l); b.type = 'button'; b.setAttribute('aria-pressed', k === v); b.onclick = () => { draw(k); on(k); }; w.append(b); }); }; draw(val); return w; }
+function k6Bar(box){
+  if (!k6Parent() || !members().length) return;
+  const b = K4b('➕ מטלה חדשה לבנות', () => k6Add([])); b.classList.add('k6main'); box.append(b);
+}
+function k6KidRow(k, m){
+  if (!k6Parent()) return;
+  const r = K4('div', 'k6row'); r.append(K4b('➕ מטלה ל' + k6First(m), () => k6Add([m.id])));
+  const lg = k6Log.filter(x => x.kid === m.id).sort((a, b) => b.at - a.at);
+  if (lg.length) r.append(K4b('🤖 שאלות למוח (' + lg.length + ')', () => k6LogPop(m, lg)));
+  k.append(r);
+}
+function k6LogPop(m, lg){
+  const P = k4Pop('🤖 מה ' + k6First(m) + ' שאלה את המוח');
+  lg.slice(0, 25).forEach(x => { const d = new Date(x.at); const row = K4('div', 'k6lg'); row.append(K4('small', '', d.getDate() + '/' + (d.getMonth() + 1) + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0')), K4('b', '', x.q || ''), K4('span', '', x.a || '')); P.f.append(row); });
+  P.f.append(K4b('סגירה', () => P.close()));
+}
+/* הורה: מטלה לבת אחת או לכמה בנות, עם תאריך, כוכבים וחזרה */
+function k6Add(pre){
+  const ms = members(); const sel = new Set(pre.length ? pre : []);
+  const st = {when: 'today', rep: '', stars: 1};
+  const P = k4Pop('➕ מטלה לבנות');
+  const ti = document.createElement('input'); ti.className = 'k6in'; ti.maxLength = 120; ti.placeholder = 'מה צריך לעשות? למשל: לסדר את החדר'; ti.setAttribute('aria-label', 'שם המטלה');
+  const kw = K4('div', 'k6kids');
+  const drawK = () => { kw.textContent = ''; const all = K4('button', 'k6k' + (sel.size === ms.length ? ' on' : ''), '👭 כולן'); all.type = 'button'; all.onclick = () => { if (sel.size === ms.length) sel.clear(); else ms.forEach(m => sel.add(m.id)); drawK(); }; kw.append(all);
+    ms.forEach(m => { const b = K4('button', 'k6k' + (sel.has(m.id) ? ' on' : ''), k6First(m)); b.type = 'button'; b.style.setProperty('--mc', m.color); b.setAttribute('aria-pressed', sel.has(m.id)); b.onclick = () => { sel.has(m.id) ? sel.delete(m.id) : sel.add(m.id); drawK(); }; kw.append(b); }); };
+  drawK();
+  const dt = document.createElement('input'); dt.type = 'date'; dt.className = 'k6in'; dt.hidden = true; dt.setAttribute('aria-label', 'תאריך');
+  P.f.append(ti, K4('b', 'k6l', 'למי?'), kw, K4('b', 'k6l', 'מתי?'), k6Seg([['today', 'היום'], ['tomorrow', 'מחר'], ['date', '📅 תאריך'], ['none', 'בלי תאריך']], st.when, v => { st.when = v; dt.hidden = v !== 'date'; if (v === 'date') dt.focus(); }), dt,
+    K4('b', 'k6l', 'חוזר?'), k6Seg(K6REP, st.rep, v => st.rep = v), K4('b', 'k6l', 'כמה כוכבים?'), k6Seg([['1', '⭐'], ['2', '⭐⭐'], ['3', '⭐⭐⭐']], '1', v => st.stars = +v));
+  const go = K4b('✓ להוסיף', async () => {
+    const t = ti.value.trim(); if (!t) { ti.focus(); return; } if (!sel.size) { toast('בוחרים לפחות בת אחת'); return; }
+    let due = st.when === 'today' ? today() : st.when === 'tomorrow' ? addDays(today(), 1) : st.when === 'date' ? (dt.value || '') : '';
+    if (st.rep && !due) due = today();
+    const team = sel.size > 1 ? 'tm' + Date.now().toString(36) : '';
+    let n = 0; for (const id of sel) { if (await k4Add(t, id, {due, repeat: st.rep, ...(st.stars > 1 ? {stars: st.stars} : {}), ...(team ? {group6: team} : {})})) n++; }
+    P.close(); confetti(); toast('⭐ ' + (n === 1 ? 'המטלה נוספה ל' + k6First(kidOf([...sel][0]) || {name: ''}) : 'המטלה נוספה ל-' + n + ' בנות') + (st.rep ? ' · ' + (st.rep === 'daily' ? 'כל יום' : 'כל שבוע') : ''));
+  }); go.classList.add('k6go');
+  P.f.append(go, K4b('ביטול', () => P.close()));
+  setTimeout(() => ti.focus(), 50);
+}
+/* הבת מוסיפה משימה לעצמה */
+function k6Self(m){
+  const st = {when: 'today', rep: ''};
+  const P = k4Pop('➕ משימה חדשה שלי');
+  const ti = document.createElement('input'); ti.className = 'k6in'; ti.maxLength = 80; ti.placeholder = 'למשל: להכין שיעורי בית בחשבון'; ti.setAttribute('aria-label', 'המשימה שלי');
+  const ideas = K4('div', 'k6kids'); ['📚 שיעורי בית', '🎒 לארגן תיק', '🛏 לסדר את המיטה', '📖 לקרוא ספר', '🦷 לצחצח שיניים'].forEach(x => { const b = K4('button', 'k6k', x); b.type = 'button'; b.onclick = () => { ti.value = x.replace(/^\S+\s/, ''); ti.focus(); }; ideas.append(b); });
+  P.f.append(ti, ideas, K4('b', 'k6l', 'מתי?'), k6Seg([['today', 'היום'], ['tomorrow', 'מחר']], 'today', v => st.when = v), K4('b', 'k6l', 'חוזר?'), k6Seg(K6REP, '', v => st.rep = v));
+  const go = K4b('✓ להוסיף לרשימה שלי', async () => {
+    const t = ti.value.trim(); if (!t) { ti.focus(); return; }
+    const open = tasks.filter(x => !x.done && x.who === m.id && x.kidSelf).length; if (open >= 8) { toast('יש לך כבר הרבה משימות פתוחות. קודם מסיימים כמה 💪'); return; }
+    await k4Add(t, m.id, {due: st.when === 'tomorrow' ? addDays(today(), 1) : today(), repeat: st.rep, kidSelf: true});
+    P.close(); confetti(); toast('✓ נוסף לרשימה שלך! כשמסיימים, אבא מאשר ומקבלים ⭐');
+  }); go.classList.add('k6go');
+  P.f.append(go, K4b('ביטול', () => P.close()));
+  setTimeout(() => ti.focus(), 50);
+}
+/* ---- המוח של הבנות ---- */
+function k6Speak(text, lang){ return new Promise(res => { try { if (!window.speechSynthesis || !text) return res(); const u = new SpeechSynthesisUtterance(String(text).slice(0, 500)); u.lang = lang || 'he-IL'; const re = lang && lang.startsWith('en') ? /^en/i : /^he|^iw/i; const v = speechSynthesis.getVoices().find(x => re.test(x.lang)); if (v) u.voice = v; if (lang && lang.startsWith('en')) u.rate = 0.85; u.onend = u.onerror = () => res(); speechSynthesis.speak(u); setTimeout(res, 20000); } catch(e){ res(); } }); }
+function k6Listen(lang, onText, onEnd){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) { toast('המיקרופון לא נתמך בדפדפן הזה'); onEnd(); return null; }
+  const r = new SR(); r.lang = lang; r.interimResults = true; r.continuous = false; let fin = '';
+  r.onresult = e => { let t = ''; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; fin = t; onText(t, false); };
+  r.onend = () => { onEnd(fin); }; r.onerror = () => {};
+  try { if (window.speechSynthesis) speechSynthesis.cancel(); r.start(); } catch(e){ onEnd(''); return null; } return r;
+}
+function k6Prompt(m, q, hist, mode, hasImg){
+  const t0 = today(), mine = tasks.filter(t => t.who === m.id && !t.kidIdea && (!t.done ? (!t.due || t.due <= t0) : (t.doneAt || 0) >= parse(t0).getTime()));
+  const open = mine.filter(t => !t.done), did = mine.filter(t => t.done);
+  const modes = {hw: 'היא ביקשה עזרה בשיעורי בית.', en: 'היא לומדת אנגלית ורוצה לתרגל.', day: 'היא שואלת על היום והמשימות שלה.'};
+  return 'את "המוח", עוזרת חמה, סבלנית ומצחיקה לילדה בשם ' + k6First(m) + ' ממשפחת אמסלם (משפחה ישראלית). ' + (modes[mode] || '') + '\n' +
+    'כללים:\n- עברית פשוטה וקצרה מאוד (עד 4 משפטים קצרים), בגובה העיניים של ילדה, עם אימוג׳י אחד או שניים.\n' +
+    '- שיעורי בית: אל תתני מיד את התשובה הסופית. תסבירי צעד אחד, תני דוגמה דומה או רמז, ותשאלי שאלה אחת שתעזור לה לחשוב. רק אם היא ניסתה פעמיים ועדיין לא מצליחה, תראי את הפתרון ותסבירי למה. כשהיא צודקת, תפרגני בהתלהבות.\n' +
+    '- אנגלית: תרגמי, תסבירי איך אומרים, ותני משפט קצר לדוגמה. את המילה או המשפט באנגלית שכדאי לשמוע שימי בשדה en (רק אנגלית, עד 12 מילים), כדי שהאפליקציה תקריא אותו. אפשר להציע לה לחזור על המילה בקול. אם היא אומרת משהו באנגלית, תקני בעדינות.\n' +
+    '- בטיחות: לא מבקשים ממנה פרטים אישיים (כתובת, טלפון, בית ספר), לא שולחים לאתרים, ולא מדברים על נושאים לא מתאימים לילדים. אם היא עצובה, מפחדת, מישהו פוגע בה, או שהשאלה לא מתאימה, תגידי לה בחום לדבר עם אבא או אמא.\n' +
+    '- אם היא אומרת שסיימה משימה מהרשימה, שימי את המספר שלה ב-done (אבא יאשר את הכוכב). אם היא מבקשת להוסיף לעצמה משימה, שימי אותה ב-add (קצר, בגוף ציווי).\n' +
+    'המשימות שלה היום: ' + (open.length ? open.map((t, i) => (i + 1) + '. ' + t.title + (t.kidDone ? ' (מחכה לאישור)' : '')).join(' | ') : 'אין משימות פתוחות') + '. כבר סיימה היום: ' + (did.map(t => t.title).join(', ') || 'עדיין כלום') + '.\n' +
+    (hist.length ? 'השיחה עד עכשיו:\n' + hist.slice(-8).map(h => (h.r === 'k' ? k6First(m) : 'המוח') + ': ' + h.t).join('\n') + '\n' : '') +
+    (hasImg ? 'היא צירפה תמונה (כנראה דף עבודה או תרגיל). תסתכלי עליה ותעזרי לפי הכללים.\n' : '') +
+    k6First(m) + ' אומרת עכשיו: ' + q + '\n' +
+    'החזירי רק JSON: {"say":"מה לענות לה","en":"","done":[],"add":""}';
+}
+function k6Brain(m){
+  const old = $('k6br'); if (old) old.remove();
+  const w = K4('div', 'k6br'); w.id = 'k6br'; w.setAttribute('role', 'dialog'); w.style.setProperty('--mc', m.color);
+  const hd = K4('div', 'k6hd'); hd.append(K4('b', '', '🤖 המוח של ' + k6First(m)), K4b('✕', () => { try { speechSynthesis.cancel(); } catch(e){} w.remove(); }));
+  const log = K4('div', 'k6log'); const hist = []; let mode = 'hw', lang = 'he-IL', img = null, busy = false;
+  const bubble = (r, t, en) => { const b = K4('div', 'k6b ' + (r === 'k' ? 'kid' : 'ai')); b.append(K4('span', '', t)); if (en) { const e = K4b('🔊 ' + en, () => k6Speak(en, 'en-US')); e.classList.add('k6en'); b.append(e); } if (r === 'a') { const s = K4b('🔈', async () => { await k6Speak(t); if (en) k6Speak(en, 'en-US'); }); s.classList.add('k6rep'); s.setAttribute('aria-label', 'להקריא שוב'); b.append(s); } log.append(b); log.scrollTop = log.scrollHeight; return b; };
+  const modeRow = k6Seg([['hw', '📚 שיעורים'], ['en', '🇬🇧 אנגלית'], ['day', '📋 היום שלי']], mode, v => { mode = v; if (v === 'en') bubble('a', 'Hello! 😊 מה רוצים ללמוד היום באנגלית? אפשר לשאול "איך אומרים..." או לנסות להגיד משהו באנגלית.'); if (v === 'day') send('מה יש לי היום?'); });
+  const inp = document.createElement('input'); inp.className = 'k6in'; inp.placeholder = 'כותבים או לוחצים על המיקרופון…'; inp.maxLength = 300; inp.setAttribute('aria-label', 'שאלה למוח');
+  const mic = K4b('🎤', () => { if (busy) return; mic.classList.add('on'); k6Listen(lang, t => inp.value = t, fin => { mic.classList.remove('on'); if (fin && fin.trim()) send(fin.trim()); }); }); mic.classList.add('k6mic'); mic.setAttribute('aria-label', 'לדבר');
+  const lb = K4b('🗣 עברית', () => { lang = lang === 'he-IL' ? 'en-US' : 'he-IL'; lb.textContent = lang === 'he-IL' ? '🗣 עברית' : '🗣 English'; }); lb.classList.add('k6lang'); lb.setAttribute('aria-label', 'שפת המיקרופון');
+  const ph = document.createElement('input'); ph.type = 'file'; ph.accept = 'image/*'; ph.capture = 'environment'; ph.hidden = true;
+  const cam = K4b('📷', () => ph.click()); cam.classList.add('k6cam'); cam.setAttribute('aria-label', 'צילום תרגיל');
+  ph.onchange = () => { img = ph.files && ph.files[0] || null; if (img) { cam.classList.add('on'); toast('📷 התמונה מוכנה. עכשיו שואלים מה לא ברור'); if (!inp.value) inp.placeholder = 'מה לא ברור בתרגיל?'; } };
+  const sb = K4b('➤', () => send(inp.value.trim())); sb.classList.add('k6send'); sb.setAttribute('aria-label', 'שליחה');
+  inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); sb.click(); } };
+  const bar = K4('div', 'k6in-row'); bar.append(mic, inp, cam, sb);
+  async function send(q){
+    if (busy) return; if (!q && img) q = 'תעזרי לי עם התרגיל בתמונה'; if (!q) { inp.focus(); return; }
+    busy = true; inp.value = ''; bubble('k', (img ? '📷 ' : '') + q); hist.push({r: 'k', t: q});
+    const think = bubble('a', 'חושב… 🤔');
+    let out = null; try { if (!sampler) sampler = window.claude ? await claude.use('sample') : null; if (sampler) out = await sampler.json(k6Prompt(m, q, hist.slice(0, -1), mode, !!img), img ? {images: [img]} : undefined); } catch(e){ out = null; }
+    think.remove(); img = null; cam.classList.remove('on'); ph.value = '';
+    const say = out && typeof out.say === 'string' && out.say.trim() ? out.say.trim().slice(0, 700) : 'אופס, המוח לא זמין כרגע 🙈 אפשר לנסות שוב עוד רגע, או לשאול את אבא או אמא.';
+    const en = out && typeof out.en === 'string' ? out.en.replace(/[^A-Za-z0-9 ,.'?!-]/g, '').trim().slice(0, 90) : '';
+    bubble('a', say, en); hist.push({r: 'a', t: say});
+    if (out) {
+      const t0 = today(); const open = tasks.filter(t => t.who === m.id && !t.kidIdea && !t.done && (!t.due || t.due <= t0));
+      for (const n of (Array.isArray(out.done) ? out.done : []).slice(0, 5)) { const t = open[(+n) - 1]; if (t && !t.kidDone) { await write(t.id, {kidDone: true, kidDoneAt: Date.now()}); toast('⏳ "' + t.title + '" נשלח לאישור של אבא'); } }
+      const ad = typeof out.add === 'string' ? out.add.trim().slice(0, 80) : '';
+      if (ad && tasks.filter(x => !x.done && x.who === m.id && x.kidSelf).length < 8) { await k4Add(ad, m.id, {due: t0, kidSelf: true}); toast('✓ נוסף לרשימה שלך: ' + ad); }
+      try { await db.collection('kidai').add({kid: m.id, q: q.slice(0, 300), a: say.slice(0, 500), at: Date.now()}); } catch(e){}
+    }
+    busy = false;
+    await k6Speak(say); if (en) k6Speak(en, 'en-US');
+  }
+  w.append(hd, modeRow, log, K4('div', 'k6tools', ''), bar); w.querySelector('.k6tools').append(lb);
+  document.body.append(w);
+  bubble('a', 'היי ' + k6First(m) + '! 😊 אני המוח. אפשר לשאול אותי על שיעורי בית, ללמוד אנגלית, או לשאול מה יש לך היום. אפשר גם לצלם תרגיל 📷');
+  setTimeout(() => inp.focus(), 80);
+}
+
 function renderBudget(){
   try { renderBills(); } catch(e){}
   if (!bCur) { const n = new Date(); bCur = {y: n.getFullYear(), m: n.getMonth()}; }
@@ -5747,6 +5897,7 @@ const timer = setTimeout(() => status('החיבור לוקח זמן… ודאו 
   db.collection('health').onSnapshot(sn => { hlData = sn.docs.map(d => ({id: d.id, ...d.data()})); if (view === 'kids' || view === 'month' || view === 'list') render(); }, () => {});
   db.collection('album').onSnapshot(sn => { albData = sn.docs.map(d => ({id: d.id, ...d.data()})); }, () => {});
   db.collection('recipes').onSnapshot(sn => { recData = sn.docs.map(d => ({id: d.id, ...d.data()})); const r = $('recScr'); if (r && r.__draw) r.__draw(); }, () => {});
+  db.collection('kidai').onSnapshot(sn => { k6Log = sn.docs.map(d => ({id: d.id, ...d.data()})); if (view === 'kids' && !kidsMode) render(); }, () => {});
   db.collection('books').onSnapshot(sn => { bookData = sn.docs.map(d => ({id: d.id, ...d.data()})); if (view === 'kids' || kidsMode) render(); }, () => {});
   db.collection('pollv').onSnapshot(sn => { pollV = sn.docs.map(d => ({id: d.id, ...d.data()})); render(); }, () => {});
   db.collection('inbox').onSnapshot(sn => { inbData = sn.docs.map(d => ({id: d.id, ...d.data()})); render(); }, () => {});
