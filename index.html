@@ -1425,6 +1425,16 @@ body:not(.moreOn) #moreHd, body:not(.moreOn) #planBar, body:not(.moreOn) #tplBar
 :root.luxe .srscr{background:#06080e}:root.luxe .srr{background:linear-gradient(180deg,#111827,#0c1120)!important;border-color:var(--line)!important}:root.luxe .dpr{background:#121a2b}:root.luxe .srchb{background:#111827!important;border:1px solid var(--line)!important}
 :root.luxe .srhd button{background:#111827!important;color:var(--gold2)!important;border:1px solid var(--line)!important}
 :root.luxe .dpmain{background:linear-gradient(180deg,#172036,#0f1628)!important;color:var(--gold2)!important;border:1px solid rgba(216,179,106,.35)!important}
+body.shopOn #sayForm,body.shopOn #reply,body.shopOn #heard,body.shopOn .bar,body.shopOn #catBar,body.shopOn #ddBar,body.shopOn #dayBtn,body.shopOn #lateBar,body.shopOn #inbCard,body.shopOn #snapCard{display:none!important}
+#rcptBox,#rcptHint,#rcard,#supBtn,#shopSum,#menuCard,#shop .price,#superScr{display:none!important}
+#shopList li,.shnl li{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:nowrap!important;min-height:58px;padding:8px 12px!important}#shopList li>span,.shnl li>span{flex:1;min-width:0}#shopList li .edx,#shopList li .del,#shopList li .shmv,.shnl li .edx,.shnl li .del,.shnl li .shmv{flex:none;min-width:38px;min-height:38px;margin:0!important}
+.shwk{display:grid;gap:4px;margin:10px 0 6px}.shwk h3{margin:0}.shwk small{color:var(--mute);font-size:13.5px}
+.shnew{min-height:44px;border-radius:14px;font:800 14.5px Heebo,sans-serif;margin-top:6px}.shnew.hot{box-shadow:0 0 0 2px var(--gold2)}
+.shmv{min-width:38px;min-height:36px;border-radius:12px;font:700 13px Heebo,sans-serif;padding:0 8px;background:transparent;border:1px solid var(--line);color:var(--mute)}
+.shnext{margin:14px 0 6px;padding:10px 12px;border:1px dashed var(--line);border-radius:16px;opacity:.95}.shnext b{display:block;margin-bottom:6px;color:var(--mute)}.shnl{list-style:none;padding:0;margin:0}
+:root.luxe .shnew{background:linear-gradient(180deg,#172036,#0f1628)!important;color:var(--gold2)!important;border:1px solid rgba(216,179,106,.35)!important}
+:root.luxe .shmv{color:var(--gold2)!important;border-color:rgba(216,179,106,.3)!important;background:transparent!important}
+:root.luxe .shnext{border-color:rgba(216,179,106,.25)!important}.shnl li .del{background:transparent!important;color:var(--mute)!important;border:0!important;box-shadow:none!important}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" class="srchb" id="srchBtn" aria-label="חיפוש במשימות" title="חיפוש">🔍</button><button type="button" id="gear">הגדרות</button><button type="button" class="modebtn" id="modeBtn" aria-label="מעבר למצב לילה">🌙</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -1617,9 +1627,11 @@ body:not(.moreOn) #moreHd, body:not(.moreOn) #planBar, body:not(.moreOn) #tplBar
     <p class="vhint" id="rcptHint" hidden>מצלמים חשבונית מהסופר, והמוח קורא אותה: שומר מחירים, מציע רשימת קניות לפעם הבאה, ויכול לרשום את הסכום בקופה.</p>
     <div class="rcard" id="rcard" hidden></div>
     <button class="supbtn" type="button" id="supBtn">🛒 אני בסופר: רשימה לפי מחלקות</button>
+    <div class="shwk" id="shopWk"></div>
     <ul id="shopList"></ul>
     <p class="shopsum" id="shopSum" hidden></p>
     <p class="none" id="shopEmpty" style="color:var(--mute)">רשימת הקניות ריקה. אפשר גם לומר למוח "צריך חלב וביצים".</p>
+    <div class="shnext" id="shopNext" hidden></div>
     <div class="shopact"><a class="wa" id="shopWa" href="#" target="_blank" rel="noopener">שליחת הרשימה בוואטסאפ</a><button class="ghost" type="button" id="shopClear" hidden></button></div>
   </div>
   <div class="empty" id="empty"><b>אין משימות</b>כתבו או אמרו מה צריך לעשות.</div>
@@ -2085,7 +2097,7 @@ function editRow(li, t){
 }
 
 let editDrawn = false;
-function render(){
+function render(){ document.body.classList.toggle('shopOn', view === 'shop');
   editDrawn = false; renderKidsMode();
   if (!['all','me','her','mine','shared'].includes(person)) person = 'all';
   { const wg = document.querySelector('.who[aria-label="של מי"]'); if (wg) { wg.querySelectorAll('[data-m]').forEach(b => b.remove()); wg.style.display = view === 'kids' ? 'none' : ''; } }
@@ -2501,7 +2513,7 @@ function drawReceipt(){
   const a3 = document.createElement('button'); a3.type = 'button'; a3.className = 'ghost'; a3.textContent = 'סגירה'; a3.onclick = () => { rcptRes = null; drawReceipt(); };
   act.append(a1, a2, a3); card.append(act); card.hidden = false;
 }
-function renderShop(){
+function renderShopOld(){
   const ul = $('shopList'); ul.textContent = '';
   const items = [...shopItems].sort((a, b) => (a.done - b.done) || (a.created || 0) - (b.created || 0));
   items.forEach(it => {
@@ -6097,6 +6109,58 @@ function srDone(t){
   P.f.append(K4b('↩ להחזיר לרשימה', async () => { await write(t.id, {done: false, doneAt: null}); P.close(); const s = document.getElementById('srScr'); if (s) s.remove(); toast('↩ המשימה חזרה לרשימה'); }), K4b('סגירה', () => P.close()));
 }
 (function(){ const b = document.getElementById('srchBtn'); if (b) b.onclick = srOpen; ['dayBtn', 'dayBtn2'].forEach(id => { const x = document.getElementById(id); if (x) x.onclick = dayPlan; }); const d = document.getElementById('dayBtn'), dd = document.getElementById('ddBar'); if (d && dd) dd.after(d); })();
+
+
+/* ---- shop2-done: רשימת קניות פשוטה עם מעבר משבוע לשבוע ---- */
+function shWeek(){ const t0 = today(); return addDays(t0, -parse(t0).getDay()); }
+async function shUpd(id, o){ try { await db.collection('shop').doc(id).update(o); } catch(e){ status('השמירה נכשלה'); } }
+async function shDel(it){ const {id, ...old} = it; try { await db.collection('shop').doc(id).delete(); toast('נמחק מהרשימה', () => db.collection('shop').doc(id).set(old)); } catch(e){ status('המחיקה נכשלה'); } }
+function shRow(it, nextSec){
+  const li = document.createElement('li'); if (it.done) li.className = 'got';
+  const chk = document.createElement('button'); chk.type = 'button'; chk.className = 'chk'; chk.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><\/svg>';
+  if (it.done) { chk.style.background = 'var(--ok)'; chk.style.borderColor = 'var(--ok)'; chk.querySelector('svg').style.opacity = 1; }
+  chk.setAttribute('aria-label', (it.done ? 'החזרה לרשימה: ' : 'נקנה: ') + it.name);
+  chk.onclick = () => shUpd(it.id, {done: !it.done, ...(nextSec ? {next: false} : {})});
+  const sp = document.createElement('span'); sp.textContent = it.name;
+  const mv = document.createElement('button'); mv.type = 'button'; mv.className = 'shmv';
+  if (nextSec) { mv.textContent = '⬅ לשבוע הזה'; mv.setAttribute('aria-label', 'להחזיר לשבוע הזה: ' + it.name); mv.onclick = () => shUpd(it.id, {next: false}); }
+  else { mv.textContent = '⏭'; mv.title = 'לשבוע הבא'; mv.setAttribute('aria-label', 'להעביר לשבוע הבא: ' + it.name); mv.onclick = async () => { await shUpd(it.id, {next: true, done: false}); toast('⏭ ' + it.name + ' עבר לשבוע הבא', () => shUpd(it.id, {next: false})); }; }
+  const x = document.createElement('button'); x.type = 'button'; x.className = 'del'; x.textContent = '×'; x.setAttribute('aria-label', 'מחיקה: ' + it.name); x.onclick = () => shDel(it);
+  li.append(chk, sp); if (!it.done) li.append(mv); li.append(edBtn(it.name, () => editPop('פריט ברשימת הקניות', [{label: 'מה לקנות', value: it.name, max: 80}], ([n]) => n ? upd('shop', it.id, {name: n.slice(0, 80)}) : false)), x);
+  return li;
+}
+function renderShop(){
+  const ws = shWeek(), we = addDays(ws, 6);
+  const cur = shopItems.filter(i => !i.next).sort((a, b) => (a.done - b.done) || (a.created || 0) - (b.created || 0));
+  const nxt = shopItems.filter(i => i.next && !i.done).sort((a, b) => (a.created || 0) - (b.created || 0));
+  const open = cur.filter(i => !i.done), got = cur.filter(i => i.done);
+  const hd = $('shopWk'); hd.textContent = '';
+  const h = document.createElement('h3'); h.textContent = '🛒 רשימת הקניות'; const sm = document.createElement('small'); sm.textContent = 'השבוע ' + fmt(ws) + '–' + fmt(we) + ' · ' + (open.length ? open.length + ' לקנות' : 'הכל נקנה ✓') + (got.length ? ' · ' + got.length + ' נקנו' : '');
+  hd.append(h, sm);
+  const stale = settings.shopWk && settings.shopWk < ws && (got.length || nxt.length);
+  if (stale || got.length || nxt.length) {
+    const nb = document.createElement('button'); nb.type = 'button'; nb.className = 'shnew' + (stale ? ' hot' : ''); nb.textContent = stale ? '🔄 התחיל שבוע חדש · לפתוח רשימה חדשה' : '🔄 לפתוח שבוע חדש';
+    nb.onclick = shNewWeek; hd.append(nb);
+  }
+  const ul = $('shopList'); ul.textContent = ''; cur.forEach(it => ul.append(shRow(it, false)));
+  $('shopEmpty').hidden = cur.length > 0;
+  const nx = $('shopNext'); nx.textContent = ''; nx.hidden = !nxt.length;
+  if (nxt.length) { const b = document.createElement('b'); b.textContent = '⏭ לשבוע הבא (' + nxt.length + ')'; const l = document.createElement('ul'); l.className = 'shnl'; nxt.forEach(it => l.append(shRow(it, true))); nx.append(b, l); }
+  const ph = phoneIntl(settings.phone);
+  $('shopWa').href = 'https://wa.me/' + ph + '?text=' + encodeURIComponent('🛒 רשימת קניות:\n' + (open.length ? open.map(i => '• ' + i.name).join('\n') : 'הרשימה ריקה'));
+  $('shopClear').hidden = !got.length; $('shopClear').textContent = 'ניקוי מה שנקנה (' + got.length + ')';
+  if (!settings.shopWk && db) setNow({shopWk: ws});
+}
+async function shNewWeek(){
+  const got = shopItems.filter(i => i.done && !i.next), nxt = shopItems.filter(i => i.next && !i.done), stay = shopItems.filter(i => !i.done && !i.next).length;
+  const ok = confirm('לפתוח שבוע חדש?\n\n' + (got.length ? '✓ ' + got.length + ' פריטים שנקנו יימחקו\n' : '') + (stay ? '↩ ' + stay + ' שלא נקנו נשארים ברשימה\n' : '') + (nxt.length ? '⏭ ' + nxt.length + ' שסומנו לשבוע הבא נכנסים לרשימה' : ''));
+  if (!ok) return;
+  for (const it of got) await db.collection('shop').doc(it.id).delete().catch(() => {});
+  for (const it of nxt) await shUpd(it.id, {next: false});
+  const prevWk = settings.shopWk || ''; setNow({shopWk: shWeek()});
+  toast('🔄 שבוע חדש נפתח', async () => { for (const {id, ...old} of got) await db.collection('shop').doc(id).set(old); for (const it of nxt) await shUpd(it.id, {next: true}); setNow({shopWk: prevWk}); });
+  render();
+}
 
 function renderBudget(){
   try { renderBills(); } catch(e){}
