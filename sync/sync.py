@@ -73,6 +73,9 @@ def plan(dump, work):
         a, f, s = A.get(k), F.get(k), S.get(k)
         ha, hf = h(a), h(f)
         col, doc = k.rsplit('/', 1)
+        if col == 'tasks' and isinstance(f, dict) and f.get('priv'):   # משימה פרטית: לא מגיעה לדף, והאפליקציה לא נוגעת בה
+            if a is not None: aw.append({'op': 'delete', 'collection': col, 'doc_id': doc, 'exists': True}); log.append('דף ✗ ' + k + ' (פרטית)')
+            continue
         if ha == hf: res = a
         elif hf == s: res = a                    # רק הדף השתנה
         elif ha == s: res = f                    # רק האפליקציה השתנתה
