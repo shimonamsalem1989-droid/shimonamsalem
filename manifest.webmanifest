@@ -6,8 +6,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0c1a36",
-  "theme_color": "#fbf8f1",
+  "background_color": "#06080e",
+  "theme_color": "#06080e",
   "icons": [
     {
       "src": "icon-192.png",
@@ -30,8 +30,20 @@
   ],
   "shortcuts": [
     {
-      "name": "🎤 משימה חדשה",
+      "name": "✍️ משימה חדשה",
       "short_name": "משימה חדשה",
+      "description": "כותבים משימה חדשה",
+      "url": "./?add=new",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "🎤 הוספה בקול",
+      "short_name": "הוספה בקול",
       "description": "מדברים ומוסיפים משימה",
       "url": "./?add=mic",
       "icons": [
@@ -40,6 +52,39 @@
           "sizes": "192x192"
         }
       ]
+    },
+    {
+      "name": "🛒 קניות",
+      "short_name": "קניות",
+      "description": "רשימת הקניות",
+      "url": "./?tab=shop",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "🗓 היום שלי",
+      "short_name": "היום שלי",
+      "description": "תסדר לי את היום",
+      "url": "./?day=1",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
-  ]
+  ],
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
 }

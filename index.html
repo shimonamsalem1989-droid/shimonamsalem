@@ -1435,6 +1435,13 @@ body.shopOn #sayForm,body.shopOn #reply,body.shopOn #heard,body.shopOn .bar,body
 :root.luxe .shnew{background:linear-gradient(180deg,#172036,#0f1628)!important;color:var(--gold2)!important;border:1px solid rgba(216,179,106,.35)!important}
 :root.luxe .shmv{color:var(--gold2)!important;border-color:rgba(216,179,106,.3)!important;background:transparent!important}
 :root.luxe .shnext{border-color:rgba(216,179,106,.25)!important}.shnl li .del{background:transparent!important;color:var(--mute)!important;border:0!important;box-shadow:none!important}
+#t.shin{box-shadow:0 0 0 3px var(--gold2)!important;transition:box-shadow .3s}
+:root.luxe .lockscr{background:radial-gradient(900px 500px at 50% -120px,#1a2643,#070a12 60%)!important;z-index:99999}
+:root.luxe .lockscr h2{font:700 26px "Frank Ruhl Libre",Heebo,serif;color:#f1d894!important}
+:root.luxe .lockscr input{background:#0e1320!important;color:#f4efe4!important;border:1px solid rgba(216,179,106,.45)!important;border-radius:16px!important}
+:root.luxe .lockscr button[type=submit]{background:linear-gradient(180deg,#f1d894,#b8893f)!important;color:#1b1406!important;border:0!important;border-radius:16px!important;min-height:52px;font-weight:800}
+:root.luxe .lockscr .bio{background:transparent!important;color:#d8b36a!important;border:1px solid rgba(216,179,106,.35)!important;border-radius:16px!important;min-height:48px}
+:root.luxe .lockscr p{color:#e8a0a0}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" class="srchb" id="srchBtn" aria-label="חיפוש במשימות" title="חיפוש">🔍</button><button type="button" id="gear">הגדרות</button><button type="button" class="modebtn" id="modeBtn" aria-label="מעבר למצב לילה">🌙</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -2403,7 +2410,7 @@ $('mic').onclick = () => {
   dict = window.claude ? await claude.use('dictation') : null;
   if (!dict) return;
   $('mic').hidden = false; $('vhint').hidden = false;
-  { const qa = new URLSearchParams(location.search).get('add'); if (qa && qa !== 'mic') { history.replaceState(null, '', location.pathname + location.hash); const go = () => { if (!db || !tasks) return setTimeout(go, 400); view = 'month'; $('t').value = qa.slice(0, 300); $('sayForm').requestSubmit(); }; setTimeout(go, 1200); } }
+  { const qa = new URLSearchParams(location.search).get('add'); if (qa && qa !== 'mic' && qa !== 'new') { history.replaceState(null, '', location.pathname + location.hash); const go = () => { if (!db || !tasks) return setTimeout(go, 400); view = 'month'; $('t').value = qa.slice(0, 300); $('sayForm').requestSubmit(); }; setTimeout(go, 1200); } }
   if (/[?&]add=mic/.test(location.search)) { history.replaceState(null, '', location.pathname + location.hash); view = 'month'; setTimeout(() => { window.scrollTo(0, 0); $('t').focus(); $('mic').click(); }, 600); }
   const show = () => { $('t').value = baseText + (baseText && partial ? ' ' : '') + partial; };
   dict.onPartial(({text}) => { partial = text; if (text) { gotWords = true; if ($('note').textContent.startsWith('מקשיב')) note('מקשיב… ✓ שומע אותך'); } show(); });
@@ -6161,6 +6168,24 @@ async function shNewWeek(){
   toast('🔄 שבוע חדש נפתח', async () => { for (const {id, ...old} of got) await db.collection('shop').doc(id).set(old); for (const it of nxt) await shUpd(it.id, {next: true}); setNow({shopWk: prevWk}); });
   render();
 }
+
+
+/* ---- phone3-done: שיתוף לאפליקציה · קיצורי דרך · נעילה בקוד ---- */
+(function(){
+  const q = new URLSearchParams(location.search); const keys = ['share', 'text', 'title', 'url', 'tab', 'day', 'add'];
+  if (!keys.some(k => q.has(k))) return;
+  const when = fn => { const w = () => { if (!db || !newsTick.done) return setTimeout(w, 300); fn(); }; w(); };
+  const clean = () => { try { history.replaceState(null, '', location.pathname + location.hash); } catch(e){} };
+  if (q.has('share') || q.has('text') || q.has('title') || q.has('url')) {
+    const parts = []; [q.get('title'), q.get('text'), q.get('url')].forEach(x => { x = String(x || '').trim(); if (x && !parts.some(p => p.includes(x))) parts.push(x); });
+    const txt = parts.join(' ').replace(/\s+/g, ' ').slice(0, 300); clean();
+    if (txt) when(() => { view = 'month'; render(); const t = $('t'); t.value = txt; window.scrollTo(0, 0); t.focus(); note('📤 קיבלתי משיתוף. בודקים ולוחצים "הוספה"'); t.classList.add('shin'); setTimeout(() => t.classList.remove('shin'), 2500); });
+    return;
+  }
+  if (q.get('add') === 'new') { clean(); when(() => { view = 'month'; render(); window.scrollTo(0, 0); $('t').focus(); }); return; }
+  if (q.get('tab') === 'shop') { clean(); when(() => { const b = document.querySelector('[data-tab=shop]'); if (b) b.click(); setTimeout(() => { const i = $('shopIn'); if (i) i.focus(); }, 300); }); return; }
+  if (q.has('day')) { clean(); when(() => { view = 'month'; render(); dayPlan(); }); return; }
+})();
 
 function renderBudget(){
   try { renderBills(); } catch(e){}
