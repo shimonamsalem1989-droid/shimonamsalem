@@ -1442,6 +1442,11 @@ body.shopOn #sayForm,body.shopOn #reply,body.shopOn #heard,body.shopOn .bar,body
 :root.luxe .lockscr button[type=submit]{background:linear-gradient(180deg,#f1d894,#b8893f)!important;color:#1b1406!important;border:0!important;border-radius:16px!important;min-height:52px;font-weight:800}
 :root.luxe .lockscr .bio{background:transparent!important;color:#d8b36a!important;border:1px solid rgba(216,179,106,.35)!important;border-radius:16px!important;min-height:48px}
 :root.luxe .lockscr p{color:#e8a0a0}
+@media(max-width:560px){#month .day{min-height:84px;padding:3px 2px;overflow:hidden}#month .day .chip.task,#month .day .chip.ev,#month .day .chip.dt{display:block!important;font-size:9.5px!important;line-height:1.25!important;padding:1px 3px!important;margin:1px 0 0!important;border-radius:4px!important;white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:100%;text-align:start}#month .day .bl{display:none}#month .day .more2{display:block!important;font-size:9px!important;color:var(--mute)}#month .day .dots{display:none}}
+:root.luxe #month .chip.me{background:rgba(90,150,255,.22)!important;color:#dbe7ff!important}:root.luxe #month .chip.her{background:rgba(220,90,200,.22)!important;color:#ffd9f4!important}:root.luxe #month .chip.both{background:rgba(216,179,106,.2)!important;color:#f6e6bf!important}:root.luxe #month .chip.late{background:rgba(230,80,80,.25)!important;color:#ffd6d6!important}:root.luxe #month .chip.done{background:rgba(255,255,255,.06)!important;color:#8a8f9c!important;text-decoration:line-through}
+:root.luxe .legend .lme::before{background:#5a96ff!important}:root.luxe .legend .lher::before{background:#dc5ac8!important}:root.luxe .legend span:not([class])::before{background:#d8b36a!important}:root.luxe .legend .lkid::before{background:#b478d2!important}
+.chip.kid{background:rgba(155,89,182,.18);color:inherit}.dots i.kid{background:#9b59b6}.legend .lkid::before{background:#9b59b6!important}
+:root.luxe .chip.kid{background:rgba(180,120,210,.22)!important;color:#ead6f5!important}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" class="srchb" id="srchBtn" aria-label="חיפוש במשימות" title="חיפוש">🔍</button><button type="button" id="gear">הגדרות</button><button type="button" class="modebtn" id="modeBtn" aria-label="מעבר למצב לילה">🌙</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -1767,8 +1772,8 @@ function renderMonth(list, t0){
     const hol = holiday(iso); if (hol) { const hc = document.createElement('span'); hc.className = 'hol'; hc.textContent = hol; c.append(hc); c.classList.add('isHol'); c.setAttribute('aria-label', c.getAttribute('aria-label') + ', ' + hol); }
     const dots = document.createElement('span'); dots.className = 'dots';
     items.forEach((t, k) => {
-      const cls = t.done ? 'done' : (!t.done && iso < t0 ? 'late' : t.who);
-      if (k < 3) { const ch = document.createElement('span'); ch.className = 'chip task ' + cls; ch.setAttribute('role', 'button'); ch.onclick = ev => { ev.stopPropagation(); selDay = iso; editId = t.id; render(); setTimeout(() => { const e = document.querySelector('li.edit'); if (e) e.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 60); }; ch.textContent = (!t.done && t.time && remOf(t) > 0 ? '🔔 ' : '') + t.title + (t.time ? ' · ' + t.time : ''); ch.title = t.title + (t.time ? ' · ' + t.time : ''); c.append(ch); }
+      const kc = members().find(m => m.id === t.who); const cls = t.done ? 'done' : (!t.done && iso < t0 ? 'late' : (kc ? 'kid' : t.who));
+      if (k < 3) { const ch = document.createElement('span'); ch.className = 'chip task ' + cls; ch.setAttribute('role', 'button'); ch.onclick = ev => { ev.stopPropagation(); selDay = iso; editId = t.id; render(); setTimeout(() => { const e = document.querySelector('li.edit'); if (e) e.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 60); }; ch.textContent = (kc ? kc.name + ': ' : '') + t.title + (t.time ? ' · ' + t.time : ''); if (!t.done && t.time && remOf(t) > 0) { const bl = document.createElement('span'); bl.className = 'bl'; bl.textContent = '🔔 '; ch.prepend(bl); } ch.title = t.title + (t.time ? ' · ' + t.time : ''); c.append(ch); }
       if (k < 6) { const d = document.createElement('i'); d.className = cls; dots.append(d); }
     });
     { const u = urnAt(iso); if (u) { const ch = document.createElement('span'); ch.className = 'chip urn'; ch.textContent = '🫖 מיחם ' + u; c.prepend(ch); c.prepend(dn); } }
@@ -1782,7 +1787,7 @@ function renderMonth(list, t0){
     grid.append(c);
   }
   const lg = document.createElement('div'); lg.className = 'legend';
-  lg.innerHTML = '<span class="lme">שמעון</span><span class="lher">שירן</span><span>שניכם</span><span class="lhol">חג / ראש חודש</span>';
+  lg.innerHTML = '<span class="lme">שמעון</span><span class="lher">שירן</span><span>שניכם</span><span class="lkid">הבנות</span><span class="lhol">חג / ראש חודש</span>';
   if (calOn && Object.keys(events).length) { const s = document.createElement('span'); s.className = 'lev'; s.textContent = 'מהיומן'; lg.append(s); }
   box.append(head, grid, lg);
   if (selDay) {
@@ -2182,7 +2187,7 @@ function render(){ document.body.classList.toggle('shopOn', view === 'shop');
   if (isM) {
     $('empty').hidden = true;
     if (!box.children.length) { const h = document.createElement('h3'); h.className = 'grp'; h.textContent = 'היום'; const p = document.createElement('p'); p.className = 'none'; p.style.color = 'var(--mute)'; p.textContent = 'אין משימות להיום 🎉'; box.append(h, p); }
-    renderMonth(tasks.filter(t => mine(t) && !(t.done && t.doneAt && Date.now() - t.doneAt > 864e5)), t0);
+    /* cal7-done */ renderMonth(tasks.filter(t => (kidT(t) ? !t.rep : true) && (!catF || catOf(t) === catF)), t0);
   }
   $('datesCard').hidden = !isM; if (isM) renderDates();
   applyNames();
