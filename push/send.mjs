@@ -1,6 +1,7 @@
 // שולח התראות לטלפונים של המשפחה. רץ כל 5 דקות דרך GitHub Actions.
 // קורא את המשימות מ-Firebase לפי קוד המשפחה (סוד FAMILY_CODE), ושולח Web Push לכל מכשיר רשום.
 import webpush from 'web-push';
+import {travel} from './travel.mjs';
 const KEY = 'AIzaSyAq01M6BqUYc-p_8G6anUZ-xOoZgNNysPQ', PROJECT = 'amsalem-tasks';
 const CODE = (process.env.FAMILY_CODE || '').trim();
 if (CODE.length < 24) { console.error('FAMILY_CODE חסר'); process.exit(1); }
@@ -13,6 +14,7 @@ const toFs = x => x === null || x === undefined ? {nullValue: null} : typeof x =
 async function list(col){ const out = []; let tok = ''; do { const r = await fetch(BASE + col + '?pageSize=300&key=' + KEY + (tok ? '&pageToken=' + tok : '')); const j = await r.json(); if (j.error) throw new Error(col + ': ' + j.error.message); (j.documents || []).forEach(d => out.push({id: d.name.split('/').pop(), ...obj(d.fields)})); tok = j.nextPageToken || ''; } while (tok); return out; }
 async function get(path){ const r = await fetch(BASE + path + '?key=' + KEY); if (r.status === 404) return null; const j = await r.json(); if (j.error) throw new Error(path + ': ' + j.error.message); return obj(j.fields); }
 async function put(path, o){ const r = await fetch(BASE + path + '?key=' + KEY, {method: 'PATCH', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({fields: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, toFs(v)]))})}); if (!r.ok) throw new Error('write ' + path + ' ' + r.status); }
+async function patch(path, o){ const q = Object.keys(o).map(k => 'updateMask.fieldPaths=' + encodeURIComponent(k)).join('&'); const r = await fetch(BASE + path + '?key=' + KEY + '&' + q, {method: 'PATCH', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({fields: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, toFs(v)]))})}); if (!r.ok) throw new Error('patch ' + path + ' ' + r.status); }
 async function del(path){ await fetch(BASE + path + '?key=' + KEY, {method: 'DELETE'}).catch(() => {}); }
 
 // זמן ישראל
@@ -57,6 +59,21 @@ const main = async () => {
       const mins = Math.max(1, Math.round((start - now) / 6e4));
       msgs.push({key: 't|' + t.id + '|' + t.due + '|' + t.time + '|' + rem, roles, title: '🔔 ' + t.title, body: (mins >= 1380 ? 'מחר' : mins >= 60 ? 'בעוד ' + Math.round(mins / 60 * 10) / 10 + ' שעות' : 'בעוד ' + mins + ' דקות') + ' · ' + t.time});
     }
+  }
+  // 🚗 מתי לצאת: לפי זמן הנסיעה שהאפליקציה חישבה (travM), או חישוב כאן מכתובת הבית
+  if (settings.leaveAlert !== false) for (const t of tasks) {
+    try {
+      if (t.done || t.due !== T0 || !/^\d\d:\d\d$/.test(t.time || '')) continue;
+      const place = String(t.place || '').trim(); if (!place && !(+t.travM)) continue;
+      const roles = t.who === 'me' ? ['me'] : t.who === 'her' ? ['her'] : (!t.who || t.who === 'both') ? ['me', 'her'] : [];
+      if (!roles.length) continue;
+      const start = ilToMs(t.due, t.time); if (start < now || start - now > 4 * 36e5) continue;
+      let m = +t.travM || 0;
+      if (place && settings.homeAddr && (!m || now - (+t.travAt || 0) > 3 * 36e5)) { const r = await travel(settings.homeAddr, place); if (r) { m = r; await patch('tasks/' + t.id, {travM: m, travAt: now, travO: 'home'}); } }
+      if (!m) continue;
+      const leave = start - m * 6e4;
+      if (now >= leave - 45 * 6e4 && now < start - 5 * 6e4) msgs.push({key: 'lv|' + t.id + '|' + t.due + '|' + t.time, roles, title: '🚗 לצאת ב-' + hm(leave) + (now >= leave ? ' · עכשיו!' : ''), body: t.title + (place ? ' · ' + place : '') + ' · ' + m + ' דק׳ נסיעה · מתחיל ב-' + t.time});
+    } catch(e){ console.log('leave', t.id, e.message); }
   }
   // 🆕 משימה חדשה שבן/בת הזוג הוסיפו לך, ו💬 הערה חדשה על משימה
   const other = r => r === 'me' ? 'her' : 'me';
