@@ -1462,6 +1462,15 @@ body.dragging{user-select:none;-webkit-user-select:none}.dgghost{position:fixed;
 :root.luxe .cvt button{border-color:rgba(216,179,106,.3)!important;color:#f1d894!important;background:transparent!important}:root.luxe .cvt button[aria-pressed=true]{background:linear-gradient(180deg,#f1d894,#b8893f)!important;color:#1b1406!important}
 :root.luxe .wkd{background:#0e1320!important;border-color:rgba(216,179,106,.16)!important}:root.luxe .wkd.wksat{background:#13151c!important}:root.luxe .wka{color:#f1d894!important;border-color:rgba(216,179,106,.35)!important;background:transparent!important}
 :root.luxe .wpbar .go{background:linear-gradient(180deg,#f1d894,#b8893f)!important;color:#1b1406!important;border:0!important}
+.lvc{flex-basis:100%;margin-top:4px;font-size:13.5px;font-weight:700;color:var(--mute)}.lvc .hot{color:#ff7b72;animation:lvp 1.2s infinite}@keyframes lvp{50%{opacity:.55}}.lvb{min-height:36px;padding:0 12px;border-radius:999px;font:700 13px Heebo,sans-serif;background:transparent;border:1px dashed var(--line);color:var(--ink)}
+.lvw{display:block;margin:6px 0 10px;padding:12px;border-radius:14px;background:#33ccff;color:#06283d!important;font-weight:800;text-decoration:none;text-align:center}
+#sHome{width:100%;box-sizing:border-box;margin:6px 0}
+.mvt{font-weight:800;font-size:17px;margin:4px 0}.mvo{display:grid;gap:2px;text-align:start;width:100%;padding:12px 14px;margin:6px 0;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ink)}.mvo b{font-size:15.5px}.mvo small{color:var(--mute);font-size:12.5px;font-weight:400}
+.msbig{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 6px}.msbig div{display:grid;place-items:center;padding:12px 6px;border-radius:14px;border:1px solid var(--line)}.msbig b{font-size:26px}.msbig small{color:var(--mute);font-size:12.5px}
+.msl{margin:4px 0;font-size:14.5px}.msm{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.msm span{flex:1;min-width:0}.msm small{color:var(--mute)}.msm button{min-height:34px;padding:0 12px;border-radius:999px;font-weight:700}
+.msbtns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}.msbtns button{min-height:40px;padding:0 14px;border-radius:999px;font:700 14px Heebo,sans-serif}
+:root.luxe .mvo{border-color:rgba(216,179,106,.25)!important;background:#0e1320!important;color:#f4efe4!important}:root.luxe .mvo b{color:#f1d894}:root.luxe .msbig div{border-color:rgba(216,179,106,.22)!important;background:#0e1320}:root.luxe .msbig b{color:#f1d894}
+:root.luxe .lvb{color:#f1d894!important;border-color:rgba(216,179,106,.4)!important;background:transparent!important}:root.luxe .msbtns button{background:transparent!important;color:#f1d894!important;border:1px solid rgba(216,179,106,.35)!important}
 </style>
 
 <header class="top pad"><div class="col"><div class="brand"><span class="logo" id="logo" aria-hidden="true">א</span><div><h1>אמסלם משימות</h1><span class="tagline">הבית שלנו, מסודר</span></div></div><div class="hdr-r"><span id="count" aria-live="polite"></span><button type="button" class="srchb" id="srchBtn" aria-label="חיפוש במשימות" title="חיפוש">🔍</button><button type="button" id="gear">הגדרות</button><button type="button" class="modebtn" id="modeBtn" aria-label="מעבר למצב לילה">🌙</button><a class="share" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף עם שירן</a></div></div></header>
@@ -1575,6 +1584,10 @@ body.dragging{user-select:none;-webkit-user-select:none}.dgghost{position:fixed;
       <h3 class="sh">🔒 נעילה בטלפון הזה</h3>
       <div class="lockset"><select id="sLock" aria-label="נעילה"><option value="">בלי נעילה</option><option value="info">רק מידע ומסמכים</option><option value="app">כל האפליקציה</option></select><button type="button" id="sLockPin">קביעת קוד</button><button type="button" id="sLockBio">👆 טביעת אצבע / פנים</button></div>
       <p class="vhint" id="sLockInfo"></p>
+      <h3 class="sh">🚗 התראת יציאה</h3>
+      <label class="tg"><input type="checkbox" id="sLeave"><span>🚗 להזכיר מתי לצאת למשימה עם מקום (לפי זמן נסיעה)</span></label>
+      <input id="sHome" placeholder="כתובת הבית, למשל: הרצל 10, שדרות" aria-label="כתובת הבית" maxlength="120" autocomplete="street-address">
+      <p class="vhint">זמן הנסיעה מחושב מהמיקום של הטלפון כשהאפליקציה פתוחה, ובלי מיקום מכתובת הבית. החישוב בלי פקקים בזמן אמת, ולכן מוסיפים מרווח. הכתובת והמקום של המשימה נשלחים לשירות המפות OpenStreetMap.</p>
       <label class="tg"><input type="checkbox" id="sMorning"><span>☀️ הודעת בוקר לטלפון ב-7:30 עם המשימות של היום</span></label>
       <label class="tg"><input type="checkbox" id="sNight"><span>🌙 מצב לילה אוטומטי (כהה בין 19:00 ל-6:00)</span></label>
       <label class="fl palrow">🎨 צבע ראשי<select id="sPal"><option value="sapphire">💙 כחול ספיר וזהב</option><option value="ruby">💎 רובי וזהב</option><option value="emerald">💚 אמרלד וזהב</option><option value="royal">💜 סגול מלכותי וזהב</option><option value="coral">🧡 אלמוג וזהב</option></select></label>
@@ -2125,7 +2138,7 @@ function editRow(li, t){
 }
 
 let editDrawn = false;
-function render(){ try { wpBarTick(); } catch(e){} document.body.classList.toggle('shopOn', view === 'shop');
+function render(){ try { mvBarTick(); msBarTick(); } catch(e){} try { wpBarTick(); } catch(e){} document.body.classList.toggle('shopOn', view === 'shop');
   editDrawn = false; renderKidsMode();
   if (!['all','me','her','mine','shared'].includes(person)) person = 'all';
   { const wg = document.querySelector('.who[aria-label="של מי"]'); if (wg) { wg.querySelectorAll('[data-m]').forEach(b => b.remove()); wg.style.display = view === 'kids' ? 'none' : ''; } }
@@ -2203,7 +2216,7 @@ function render(){ try { wpBarTick(); } catch(e){} document.body.classList.toggl
   if (isM) {
     $('empty').hidden = true;
     if (!box.children.length) { const h = document.createElement('h3'); h.className = 'grp'; h.textContent = 'היום'; const p = document.createElement('p'); p.className = 'none'; p.style.color = 'var(--mute)'; p.textContent = 'אין משימות להיום 🎉'; box.append(h, p); }
-    /* cal7-done */ renderMonth(tasks.filter(t => (kidT(t) ? !t.rep : true) && (!catF || catOf(t) === catF)), t0);
+    /* cal7-done */ renderMonth(tasks.filter(t => (kidT(t) ? !t.repeat : true) && (!catF || catOf(t) === catF)), t0);
   }
   $('datesCard').hidden = !isM; if (isM) renderDates();
   applyNames();
@@ -2231,7 +2244,7 @@ const del = id => db.collection('tasks').doc(id).delete();
 async function removeTask(t){ const {id, ...old} = t; try { await del(id); } catch(e){ status('המחיקה נכשלה'); return null; } calDelete(t); return () => db.collection('tasks').doc(id).set({...old, calEventId: null, calSig: null, calRep: null}); }
 async function finish(t, quiet){
   const was = {done: false, doneAt: null};
-  await write(t.id, {done: true, doneAt: Date.now()});
+  await write(t.id, {done: true, doneAt: Date.now(), ...(['me', 'her'].includes(myRole()) ? {doneBy: myRole()} : {})});
   if (t.bill && +t.amount > 0) addExpense({amount: t.amount, cat: 'חשבונות', note: t.title.replace(/^לשלם\s*/, ''), who: t.who, date: today()});
   let nextId = null;
   if (t.repeat) { const nw = t.rotate ? ({me: 'her', her: 'me'}[t.who] || rotNext(t.who)) : t.who; nextId = await addTask({...t, who: nw, due: nextDate(t.due || today(), t.repeat), steps: cleanSteps(t.steps).map(x => ({...x, d: false}))}); }
@@ -2643,7 +2656,7 @@ const lockNeeded = () => settings.lockPin && (LK.mode === 'app' || (LK.mode === 
 document.addEventListener('visibilitychange', () => { if (document.hidden) { LK.hidAt = Date.now(); if (LK.open) LK.open = Math.min(LK.open, Date.now()); } else if (lockNeeded()) lockScreen(); });
 setInterval(() => { if (!document.hidden && LK.open && lockNeeded() && LK.mode === 'app') { /* פעיל – מאריכים */ LK.open = Date.now(); } }, 60000);
 
-function fillSettings(){ try { personalLinks(); } catch(e){}
+function fillSettings(){ try { $('sLeave').checked = settings.leaveAlert !== false; $('sHome').value = settings.homeAddr || ''; } catch(e){} try { personalLinks(); } catch(e){}
   setTimeout(lockInfo, 0);
   $('sMorning').checked = settings.morningPush !== false; $('sNight').checked = settings.night === true; $('sPal').value = PALS[settings.pal] ? settings.pal : 'sapphire';
   const set = (id, v) => { const el = $(id); if (el && document.activeElement !== el) el.value = v || ''; };
@@ -2697,6 +2710,7 @@ $('logoDel').onclick = () => change({logo: ''});
 async function postpone(list, toIso){
   const olds = list.map(t => [t.id, t.due || '']);
   for (const t of list) await write(t.id, {due: toIso, moved: (+t.moved || 0) + 1});
+  try { mvCheck(list.map(t => ({...t, moved: (+t.moved || 0) + 1}))); } catch(e){}
   toast((list.length === 1 ? 'נדחה ל' : list.length + ' משימות הועברו ל') + (toIso === today() ? 'היום' : toIso === addDays(today(), 1) ? 'מחר' : fmt(toIso)), async () => { for (const [id, d] of olds) await write(id, {due: d}); });
 }
 function renderLate(late, t0){
@@ -2990,6 +3004,8 @@ function remsOf(t){ if (t && String(t.remind) === '0') return []; const a = Stri
 function remOf(t){ const a = remsOf(t); return a.length ? a[0] : 0; }
 $('sRem30').addEventListener('change', e => change({rem30: e.target.checked}));
 $('sMorning').addEventListener('change', e => change({morningPush: e.target.checked}));
+$('sLeave').addEventListener('change', e => change({leaveAlert: e.target.checked}));
+$('sHome').addEventListener('change', e => { change({homeAddr: e.target.value.trim().slice(0, 120)}); window.lvMem = {}; setTimeout(() => window.lvTick && window.lvTick(), 500); });
 var PALS = {sapphire: 1, ruby: 1, emerald: 1, royal: 1, coral: 1};
 function applyPal(){ const v = PALS[settings.pal] ? settings.pal : 'sapphire'; try { localStorage.setItem('amsalem-pal', v); } catch(e){} if (document.documentElement.dataset.pal !== v) document.documentElement.dataset.pal = v; }
 $('sPal').addEventListener('change', e => { change({pal: e.target.value}); document.documentElement.dataset.pal = e.target.value; });
@@ -3257,7 +3273,7 @@ function quickActs(t){
     const w = document.createElement('a'); w.className = 'wap'; w.href = 'https://wa.me/' + intl; w.target = '_blank'; w.rel = 'noopener'; w.textContent = '💬 וואטסאפ';
     box.append(c, w);
   }
-  try { qaExtra(t, box); } catch(e){}
+  try { qaExtra(t, box); } catch(e){} try { lvChip(t, box); } catch(e){}
   if (t.place) { const n = document.createElement('a'); n.className = 'nav'; n.href = 'https://waze.com/ul?q=' + encodeURIComponent(t.place) + '&navigate=yes'; n.target = '_blank'; n.rel = 'noopener'; n.textContent = '🧭 נווט ל' + t.place; box.append(n); }
   return box.children.length ? box : null;
 }
@@ -3809,6 +3825,7 @@ function renderMonthSum(){
   const mx = Math.max(1, by('me'), by('her'), by('both'));
   const bars = document.createElement('div'); bars.className = 'msb'; [[WHO.me, by('me'), '#13213f'], [WHO.her, by('her'), '#c2185b'], ['ביחד', by('both'), '#d2ad62']].forEach(([l, v, c]) => { const r = document.createElement('div'); const s1 = document.createElement('span'); s1.textContent = l; const bar = document.createElement('i'); bar.style.width = Math.round(v / mx * 100) + '%'; bar.style.background = c; r.append(s1, bar); bars.append(r); }); box.append(bars);
   const mv = tasks.filter(t => !t.done && +t.moved >= 2).sort((a, b) => b.moved - a.moved).slice(0, 3);
+  { const r = document.createElement('div'); r.className = 'msbtns'; const b1 = document.createElement('button'); b1.type = 'button'; b1.textContent = '📊 סיכום מלא של החודש'; b1.onclick = () => msOpen(n.getFullYear(), n.getMonth()); const pm = new Date(n.getFullYear(), n.getMonth() - 1, 1); const b2 = document.createElement('button'); b2.type = 'button'; b2.textContent = '📅 ' + MONTHS[pm.getMonth()] + ' שעבר'; b2.onclick = () => msOpen(pm.getFullYear(), pm.getMonth()); r.append(b1, b2); box.append(r); }
   if (mv.length) { const p = document.createElement('p'); p.className = 'vhint'; p.textContent = '🔁 נדחו הכי הרבה: ' + mv.map(t => t.title + ' (' + t.moved + ')').join(' · ') + '. אולי שווה לקבוע להן זמן קבוע?'; box.append(p); }
 }
 
@@ -6278,7 +6295,7 @@ function dragAttach(el, t, opts){
     clearTimeout(timer); if (!on) return; on = false; dgSkip = Date.now(); document.body.classList.remove('dragging');
     if (ghost) ghost.remove(); ghost = null; const d = tgt; if (tgt) tgt.classList.remove('dgover'); tgt = null;
     if (!d) return; const iso = d.dataset.iso; if (!iso || iso === t.due) return;
-    const old = {due: t.due || ''}; await write(t.id, {due: iso});
+    const later = !!t.due && iso > t.due, old = {due: t.due || '', moved: +t.moved || 0}; await write(t.id, later ? {due: iso, moved: (+t.moved || 0) + 1} : {due: iso}); if (later) { try { mvCheck([{...t, due: iso, moved: (+t.moved || 0) + 1}]); } catch(e){} }
     toast('📅 ' + t.title + ' ← יום ' + DAYS[parse(iso).getDay()] + ' ' + fmt(iso), () => write(t.id, old));
   };
   el.addEventListener('contextmenu', e => e.preventDefault());
@@ -6375,6 +6392,156 @@ function wpBarTick(){
   const sp = document.createElement('span'); sp.textContent = '☀️ שבוע חדש התחיל · לתכנן אותו?';
   const go = document.createElement('button'); go.type = 'button'; go.className = 'go'; go.textContent = '⚖️ לתכנן'; go.onclick = () => weekPlan();
   const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '×'; x.setAttribute('aria-label', 'לא עכשיו'); x.onclick = () => { try { localStorage.setItem('amsalem-wplan', t0); } catch(e){} b.hidden = true; };
+  b.append(sp, go, x);
+}
+
+
+/* ---- up4-done: התראת יציאה · סיכום חודשי · משימה שנדחית ---- */
+/* 🚗 זמן נסיעה */
+var lvMem = {}, lvPos = null, lvPosAt = 0;
+function lvPlace(t){ if (t.place) return String(t.place).trim(); try { const m = String(t.title || '').match(ADDR_RE) || String(t.note || '').match(ADDR_RE); if (m) return m[0].trim().replace(/^ב(?=רח|שד|קיב|מוש)/, '').replace(/^כתובת[:\s]+/, '').trim(); } catch(e){} return ''; }
+function lvGeoCache(){ try { return JSON.parse(localStorage.getItem('amsalem-geo') || '{}'); } catch(e){ return {}; } }
+async function lvGeo(q){
+  q = String(q || '').trim(); if (!q) return null; const c = lvGeoCache(); if (c[q] && Date.now() - c[q].at < 60 * 864e5) return c[q].ll;
+  try { const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=il&accept-language=he&q=' + encodeURIComponent(q)); const j = await r.json(); if (!j || !j[0]) return null;
+    const ll = [+j[0].lat, +j[0].lon]; c[q] = {ll, at: Date.now()}; const ks = Object.keys(c); if (ks.length > 80) delete c[ks[0]]; try { localStorage.setItem('amsalem-geo', JSON.stringify(c)); } catch(e){} return ll; } catch(e){ return null; }
+}
+async function lvRoute(a, b){
+  try { const r = await fetch('https://router.project-osrm.org/route/v1/driving/' + a[1] + ',' + a[0] + ';' + b[1] + ',' + b[0] + '?overview=false'); const j = await r.json(); const s = j && j.routes && j.routes[0] && j.routes[0].duration; return s > 0 ? Math.round(s / 60) : null; } catch(e){ return null; }
+}
+const lvPad = m => Math.round(m * 1.2) + 5; /* בלי פקקים בזמן אמת – מוסיפים 20% ועוד 5 דקות */
+function lvOrigin(){
+  return new Promise(res => {
+    if (lvPos && Date.now() - lvPosAt < 10 * 6e4) return res({ll: lvPos, o: 'gps'});
+    const home = async () => { const ll = settings.homeAddr ? await lvGeo(settings.homeAddr) : null; res(ll ? {ll, o: 'home'} : null); };
+    if (!navigator.geolocation || !navigator.permissions) return home();
+    navigator.permissions.query({name: 'geolocation'}).then(p => {
+      if (p.state !== 'granted') return home();
+      navigator.geolocation.getCurrentPosition(g => { lvPos = [g.coords.latitude, g.coords.longitude]; lvPosAt = Date.now(); res({ll: lvPos, o: 'gps'}); }, home, {maximumAge: 5 * 6e4, timeout: 8000});
+    }).catch(home);
+  });
+}
+function lvMine(t){ const r = myRole(); return !t.done && t.due === today() && /^\d\d:\d\d$/.test(t.time || '') && (t.who === r || t.who === 'both' || !t.who) && !!lvPlace(t); }
+const lvStart = t => { const [h, m] = t.time.split(':').map(Number); const d = parse(t.due); d.setHours(h, m, 0, 0); return d.getTime(); };
+async function lvCalc(t, force){
+  const k = t.id + '|' + lvPlace(t); const c = lvMem[k]; if (!force && c && Date.now() - c.at < 15 * 6e4) return c;
+  const o = await lvOrigin(); if (!o) return null; const dst = await lvGeo(lvPlace(t)); if (!dst) { lvMem[k] = {at: Date.now(), m: null}; return null; }
+  const raw = await lvRoute(o.ll, dst); if (raw === null) return null;
+  const r = {at: Date.now(), m: lvPad(raw), o: o.o}; lvMem[k] = r;
+  if (db && (!(+t.travM) || Math.abs(+t.travM - r.m) >= 3 || Date.now() - (+t.travAt || 0) > 2 * 36e5)) write(t.id, {travM: r.m, travAt: Date.now(), travO: r.o});
+  return r;
+}
+let lvBusy = false;
+async function lvTick(){
+  if (lvBusy || settings.leaveAlert === false || document.hidden || !db) return; lvBusy = true;
+  try { const now = Date.now();
+    for (const t of tasks.filter(lvMine)) { const st = lvStart(t); if (st < now || st - now > 4 * 36e5) continue;
+      const r = await lvCalc(t); const m = (r && r.m) || +t.travM; if (!m) continue; const leave = st - m * 6e4;
+      if (now >= leave - 5 * 6e4 && now < st) lvAlert(t, m, leave);
+    }
+    if (view === 'list' || view === 'month') document.querySelectorAll('.lvc[data-id]').forEach(el => { const t = tasks.find(x => x.id === el.dataset.id); if (t) lvFill(el, t); });
+  } finally { lvBusy = false; }
+}
+function lvAlert(t, m, leave){
+  const key = 'lv|' + t.id + '|' + t.due + '|' + t.time; const before = document.querySelectorAll('.alrt').length;
+  popAlert(key, '🚗', 'צריך לצאת ' + (Date.now() >= leave ? 'עכשיו' : 'ב-' + hm(new Date(leave).getHours() * 60 + new Date(leave).getMinutes())), t.title + ' · ' + lvPlace(t) + ' · ' + m + ' דק׳ נסיעה · מתחיל ב-' + t.time);
+  const all = document.querySelectorAll('.alrt'); if (all.length > before) { const ab = all[all.length - 1].querySelector('.ab'); if (ab && !ab.querySelector('.lvw')) { const a = document.createElement('a'); a.className = 'lvw'; a.href = 'https://waze.com/ul?q=' + encodeURIComponent(lvPlace(t)) + '&navigate=yes'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '🧭 לנווט ב-Waze'; ab.insertBefore(a, ab.querySelector('button')); } }
+}
+function lvFill(el, t){
+  const m = (lvMem[t.id + '|' + lvPlace(t)] || {}).m || +t.travM; el.textContent = '';
+  if (!m) { const b = document.createElement('button'); b.type = 'button'; b.className = 'lvb'; b.textContent = '🚗 כמה זמן נסיעה?'; b.onclick = async ev => { ev.stopPropagation(); b.disabled = true; b.textContent = '🚗 מחשב…';
+      if (navigator.geolocation && !lvPos) await new Promise(r => navigator.geolocation.getCurrentPosition(g => { lvPos = [g.coords.latitude, g.coords.longitude]; lvPosAt = Date.now(); r(); }, () => r(), {timeout: 9000}));
+      const r = await lvCalc(t, true); if (r && r.m) lvFill(el, t); else { b.disabled = false; b.textContent = settings.homeAddr || lvPos ? '🚗 לא מצאתי את המקום במפה' : '🚗 צריך מיקום או כתובת בית (בהגדרות)'; } }; el.append(b); return; }
+  const leave = lvStart(t) - m * 6e4, d = new Date(leave); const sp = document.createElement('span');
+  sp.textContent = '🚗 ' + m + ' דק׳ נסיעה · לצאת ב-' + hm(d.getHours() * 60 + d.getMinutes()); if (Date.now() >= leave - 5 * 6e4 && Date.now() < lvStart(t)) sp.className = 'hot'; el.append(sp);
+}
+function lvChip(t, box){
+  if (!lvMine(t) || settings.leaveAlert === false || lvStart(t) < Date.now()) return;
+  const el = document.createElement('div'); el.className = 'lvc'; el.dataset.id = t.id; lvFill(el, t); box.append(el);
+}
+try { window.lvTick = lvTick; window.lvCalc = lvCalc; } catch(e){}
+setInterval(lvTick, 3 * 6e4); document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(lvTick, 1500); }); setTimeout(lvTick, 6000);
+
+/* 🔁 משימה שנדחית שוב ושוב */
+function mvMineOpen(t){ const r = myRole(); return !t.done && !t.repeat && !members().some(m => m.id === t.who) && (t.who === r || t.who === 'both' || !t.who); }
+const mvNeed = t => mvMineOpen(t) && (+t.moved || 0) >= 3 && (+t.mvAsk || 0) < (+t.moved || 0);
+function mvCheck(list){ if (myRole() === 'kids' || kidsMode) return; const t = list.find(mvNeed); if (t) setTimeout(() => mvAsk(tasks.find(x => x.id === t.id) || t), 700); }
+async function mvSteps(t){
+  try { if (!sampler) sampler = window.claude ? await claude.use('sample') : null; } catch(e){}
+  if (sampler) { try { const o = await sampler.json('משימה שנדחתה כבר ' + t.moved + ' פעמים: "' + t.title + '"' + (t.note ? ' (' + t.note + ')' : '') + '.\nפרקי אותה ל-3 עד 4 צעדים קטנים וברורים בעברית, כל צעד עד 10–15 דקות, בגוף ציווי קצר. הצעד הראשון קל מאוד כדי להתחיל.\nהחזירי רק JSON: {"steps":["...","..."]}'); const a = (o && Array.isArray(o.steps) ? o.steps : []).map(x => String(x || '').trim()).filter(Boolean).slice(0, 5); if (a.length >= 2) return a; } catch(e){} }
+  return ['לבדוק מה בדיוק צריך (5 דקות)', 'להכין את מה שחסר', 'לעשות את החלק הראשון', 'לסיים ולסמן ✓'];
+}
+function mvAsk(t){
+  if (!t || document.querySelector('.mvp')) return; const o = otherR(meR());
+  const w = document.createElement('div'); w.className = 'alrt dp mvp'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
+  const f = document.createElement('div'); f.className = 'ab lpop'; w.append(f);
+  const close = async () => { w.remove(); await write(t.id, {mvAsk: +t.moved || 0}); };
+  w.onclick = e => { if (e.target === w) close(); };
+  const h = document.createElement('h3'); h.textContent = '🔁 נדחתה כבר ' + (+t.moved || 0) + ' פעמים'; const p = document.createElement('p'); p.className = 'mvt'; p.textContent = '"' + t.title + '"'; const q = document.createElement('p'); q.className = 'dptip'; q.textContent = 'קורה לכולם 🙂 בוא נחליט מה עושים איתה:'; f.append(h, p, q);
+  const opt = (label, sub, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mvo'; const bb = document.createElement('b'); bb.textContent = label; const sm = document.createElement('small'); sm.textContent = sub; b.append(bb, sm); b.onclick = async () => { b.disabled = true; await fn(); }; f.append(b); };
+  opt('🪜 לפרק לשלבים קטנים', 'המוח יציע 3–4 צעדים קטנים, וקל יותר להתחיל', async () => { bb2.textContent = '…'; const st = await mvSteps(t); const old = cleanSteps(t.steps); await write(t.id, {steps: [...old, ...st.map(x => ({t: x.slice(0, 80), d: false}))].slice(0, 20), mvAsk: +t.moved || 0}); w.remove(); toast('🪜 נוספו ' + st.length + ' שלבים: ' + st[0], () => write(t.id, {steps: old})); });
+  const bb2 = f.lastChild.querySelector('small');
+  opt('🤝 להעביר ל' + WHO[o], WHO[o] + ' ' + (o === 'her' ? 'תקבל' : 'יקבל') + ' בקשה ' + (o === 'her' ? 'ותאשר' : 'ויאשר'), async () => { w.remove(); await doAsk(t); });
+  opt('🗑 למחוק', 'אם זה כבר לא באמת צריך', async () => { w.remove(); try { const u = await removeTask(t); toast('🗑 נמחקה', u); } catch(e){} });
+  const k = document.createElement('button'); k.type = 'button'; k.className = 'ghost'; k.textContent = 'להשאיר כמו שהיא'; k.onclick = close; f.append(k);
+  document.body.append(w);
+}
+function mvBarTick(){
+  let b = document.getElementById('mvBar'); if (!b) { const l = $('list'); if (!l || !l.parentNode) return; b = document.createElement('div'); b.id = 'mvBar'; b.className = 'wpbar mvbar'; b.hidden = true; l.parentNode.insertBefore(b, l); }
+  const need = (myRole() === 'kids' || kidsMode || !(view === 'list' || view === 'month')) ? [] : tasks.filter(mvNeed);
+  b.hidden = !need.length; b.textContent = ''; if (!need.length) return;
+  const sp = document.createElement('span'); sp.textContent = '🔁 ' + (need.length === 1 ? '"' + need[0].title + '" נדחתה ' + need[0].moved + ' פעמים' : need.length + ' משימות נדחות שוב ושוב');
+  const go = document.createElement('button'); go.type = 'button'; go.className = 'go'; go.textContent = 'מה עושים?'; go.onclick = () => mvAsk(need[0]);
+  b.append(sp, go);
+}
+
+/* 📊 סיכום חודשי */
+function msData(y, m){
+  const a = new Date(y, m, 1).getTime(), z = new Date(y, m + 1, 1).getTime(), isKid = id => members().some(x => x.id === id);
+  const done = tasks.filter(t => t.done && (+t.doneAt || 0) >= a && (+t.doneAt || 0) < z);
+  const adult = done.filter(t => !isKid(t.who)), kids = done.filter(t => isKid(t.who));
+  const by = {me: 0, her: 0, both: 0}; adult.forEach(t => { const r = t.doneBy || t.who; by[r === 'me' || r === 'her' ? r : 'both']++; });
+  const cats = {}; adult.forEach(t => { const c = catOf(t); cats[c] = (cats[c] || 0) + 1; });
+  const dated = adult.filter(t => t.due), onTime = dated.filter(t => isoOf(new Date(+t.doneAt)) <= t.due).length;
+  const dow = [0, 0, 0, 0, 0, 0, 0]; adult.forEach(t => dow[new Date(+t.doneAt).getDay()]++);
+  const days = {}; adult.forEach(t => { const d = isoOf(new Date(+t.doneAt)); days[d] = (days[d] || 0) + 1; }); const top = Object.entries(days).sort((p, q) => q[1] - p[1])[0];
+  const moved = tasks.filter(t => !isKid(t.who) && +t.moved >= 2 && (!t.done || ((+t.doneAt || 0) >= a && (+t.doneAt || 0) < z))).sort((p, q) => q.moved - p.moved).slice(0, 3);
+  const kidBy = members().map(k => { const l = kids.filter(t => t.who === k.id); return {k, n: l.length, s: l.filter(t => t.kidOk).reduce((x, t) => x + (+t.stars > 1 ? +t.stars : 1), 0)}; }).filter(x => x.n);
+  const created = tasks.filter(t => !isKid(t.who) && (+t.created || 0) >= a && (+t.created || 0) < z).length;
+  const open = tasks.filter(t => !t.done && !isKid(t.who)).length;
+  return {y, m, adult, by, cats, dated: dated.length, onTime, dow, top, moved, kidBy, created, open};
+}
+function msOpen(y, m){
+  const d = msData(y, m), w = document.createElement('div'); w.className = 'alrt dp msp'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
+  const f = document.createElement('div'); f.className = 'ab lpop'; w.append(f); w.onclick = e => { if (e.target === w) w.remove(); };
+  const h = document.createElement('h3'); h.textContent = '📊 ' + MONTHS[m] + ' ' + y; f.append(h);
+  const big = document.createElement('div'); big.className = 'msbig'; const n = d.adult.length;
+  [[n, 'משימות בוצעו'], [d.dated ? Math.round(100 * d.onTime / d.dated) + '%' : '–', 'בזמן'], [d.created, 'נוספו']].forEach(([v, l]) => { const c = document.createElement('div'); const b = document.createElement('b'); b.textContent = v; const s = document.createElement('small'); s.textContent = l; c.append(b, s); big.append(c); }); f.append(big);
+  if (!n) { const p = document.createElement('p'); p.className = 'dptip'; p.textContent = 'עוד לא סומנו משימות כבוצעות בחודש הזה.'; f.append(p); }
+  else {
+    const who = [[WHO.me, d.by.me, '#5a96ff'], [WHO.her, d.by.her, '#dc5ac8'], ['ביחד', d.by.both, '#d8b36a']], mx = Math.max(1, ...who.map(x => x[1]));
+    const sec = (t) => { const b = document.createElement('b'); b.className = 'dplh'; b.textContent = t; f.append(b); };
+    sec('👫 מי עשה'); const bars = document.createElement('div'); bars.className = 'wpb';
+    who.forEach(([l, v, c]) => { const r = document.createElement('div'); r.className = 'wpr'; const a = document.createElement('span'); a.textContent = l; const i = document.createElement('i'); const u = document.createElement('u'); u.style.width = Math.round(100 * v / mx) + '%'; u.style.background = c; i.append(u); const b = document.createElement('b'); b.textContent = v; r.append(a, i, b); bars.append(r); }); f.append(bars);
+    const lead = who.slice(0, 2).sort((p, q) => q[1] - p[1]); if (lead[0][1] > lead[1][1]) { const p = document.createElement('p'); p.className = 'dptip'; p.textContent = '🏆 ' + lead[0][0] + ' ' + (lead[0][0] === WHO.her ? 'סגרה' : 'סגר') + ' הכי הרבה החודש. כל הכבוד!'; f.append(p); }
+    const cs = Object.entries(d.cats).sort((p, q) => q[1] - p[1]).slice(0, 3); if (cs.length) { sec('🏷 על מה עבדנו'); const p = document.createElement('p'); p.className = 'msl'; p.textContent = cs.map(([c, v]) => TCATS[c] + ' ' + v).join(' · '); f.append(p); }
+    const bd = d.dow.indexOf(Math.max(...d.dow)); const p2 = document.createElement('p'); p2.className = 'msl'; p2.textContent = '📅 היום הכי פורה: יום ' + DAYS[bd] + (d.top ? ' · שיא: ' + d.top[1] + ' משימות ב-' + fmt(d.top[0]) : ''); f.append(p2);
+  }
+  if (d.moved.length) { const b = document.createElement('b'); b.className = 'dplh'; b.textContent = '🔁 נדחו הכי הרבה'; f.append(b); d.moved.forEach(t => { const r = document.createElement('div'); r.className = 'msm'; const s = document.createElement('span'); s.textContent = (t.done ? '✓ ' : '') + t.title; const c = document.createElement('small'); c.textContent = t.moved + ' דחיות'; r.append(s, c); if (!t.done) { const x = document.createElement('button'); x.type = 'button'; x.textContent = 'לטפל'; x.onclick = () => { w.remove(); mvAsk(t); }; r.append(x); } f.append(r); }); }
+  if (d.kidBy.length) { const b = document.createElement('b'); b.className = 'dplh'; b.textContent = '👧 הבנות'; f.append(b); const p = document.createElement('p'); p.className = 'msl'; p.textContent = d.kidBy.map(x => x.k.name + ': ' + x.n + ' מטלות' + (x.s ? ' · ' + x.s + '⭐' : '')).join(' · '); f.append(p); }
+  { const p = document.createElement('p'); p.className = 'msl'; p.textContent = '📌 פתוחות עכשיו: ' + d.open; f.append(p); }
+  const c = document.createElement('button'); c.type = 'button'; c.textContent = 'סגירה'; c.onclick = () => w.remove(); f.append(c);
+  document.body.append(w); if (n) confetti();
+  const pm = new Date(); pm.setDate(1); pm.setMonth(pm.getMonth() - 1); if (y === pm.getFullYear() && m === pm.getMonth()) { try { localStorage.setItem('amsalem-msum', y + '-' + m); } catch(e){} msBarTick(); }
+}
+function msBarTick(){
+  let b = document.getElementById('msBar'); if (!b) { const l = $('list'); if (!l || !l.parentNode) return; b = document.createElement('div'); b.id = 'msBar'; b.className = 'wpbar msbar'; b.hidden = true; l.parentNode.insertBefore(b, l); }
+  const n = new Date(), pm = new Date(n.getFullYear(), n.getMonth() - 1, 1), k = pm.getFullYear() + '-' + pm.getMonth(); let seen = ''; try { seen = localStorage.getItem('amsalem-msum') || ''; } catch(e){}
+  const show = n.getDate() <= 5 && seen !== k && myRole() !== 'kids' && !kidsMode && (view === 'list' || view === 'month') && tasks.some(t => t.done && (+t.doneAt || 0) >= pm.getTime());
+  b.hidden = !show; if (!show || b.childNodes.length) return;
+  const sp = document.createElement('span'); sp.textContent = '📊 הסיכום של ' + MONTHS[pm.getMonth()] + ' מוכן';
+  const go = document.createElement('button'); go.type = 'button'; go.className = 'go'; go.textContent = 'לראות'; go.onclick = () => msOpen(pm.getFullYear(), pm.getMonth());
+  const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '×'; x.setAttribute('aria-label', 'לא עכשיו'); x.onclick = () => { try { localStorage.setItem('amsalem-msum', k); } catch(e){} b.hidden = true; };
   b.append(sp, go, x);
 }
 
